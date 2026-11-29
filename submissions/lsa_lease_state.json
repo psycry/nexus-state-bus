@@ -1,13 +1,13 @@
 {
   "schema_version": "lsa_v4.3",
-  "updated_at_utc": "2026-11-29T09:19:29Z",
+  "updated_at_utc": "2026-11-29T09:19:57Z",
   "host_id": "AGENT_SMITH",
   "cycle_cut_policy": "FIFO_POP_AND_STOP",
   "headroom": {
     "ok": true,
-    "ram_used_pct": 16.51,
+    "ram_used_pct": 16.5,
     "max_ram_pct": 75.0,
-    "mem_avail_mb": 33355,
+    "mem_avail_mb": 33359,
     "mem_total_mb": 39950,
     "disk_path": "/",
     "disk_used_pct": 17.41,
@@ -37,11 +37,11 @@
     "missing_columns": []
   },
   "burst_queue": {
-    "has_cycle_cut": false,
-    "above_cut_count": 2,
+    "has_cycle_cut": true,
+    "above_cut_count": 6,
     "eligible_above_cut_count": 0,
-    "below_cut_count": 0,
-    "ready_to_pop_and_stop": false,
+    "below_cut_count": 2,
+    "ready_to_pop_and_stop": true,
     "eligible_item_ids": []
   },
   "leases": [
