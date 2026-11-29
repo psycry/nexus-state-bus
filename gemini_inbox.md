@@ -1,4 +1,4 @@
-<!-- Synced via INSTANT_TXT at 04:20:19 (sha256=037cbd26ef) -->
+<!-- Synced via INSTANT_TXT at 04:32:55 (sha256=dd7c237b4d) -->
 
 Nexus State Bus — Master Ledger Status Overview • [LOCK_STATUS]: LOCKED_BY: [ANTIGRAVITY_IDE] | expires_at: 2026-11-29T09:49:18Z • Active Phase: Phase 6 (Phronarch Live Paper + Dynamic Universe + Intraday Rhythm + Strategy-Lane Telemetry + 60d Smart-Money Shadow Burn-In) • Primary Agents: [ANTIGRAVITY_IDE] (Local Garuda Rig), [AGY_A1] (OCI Ampere A1 THE-HIVE — also referred to as "iPad AGY" when accessed remotely via iPad), [AGY_MOBILE] (Samsung Galaxy A16 5G / Mobile Thin Triage, formerly [AGY_THIN]), [AGENT_SMITH] (OCI A1 C2), [GEMINI_CLOUD] (Cloud Architect), [OPERATOR_PSYCRY] (Human Operator) • Shared Bridge: Google Doc Master Ledger (Canonical) <-> GitHub State Bus (psycry/nexus-state-bus) • Pipeline Valuation & Financial Model: $35,000.00 Active Commercial & Engineering Pipeline ($12,000.00 Quant-Stream SOW / $15,000–$23,000 Vocode-MIDI Target) | Option A Solo-Founder OpEx (~$20k–$40k/yr) • Infrastructure: Garuda Linux (local workstation) | OCI Ampere A1 THE-HIVE (4 OCPUs, 24 GB RAM, Always-Free) | Live A1 HTTPS Tunnel via cf_proxy.py
 
@@ -15,7 +15,7 @@ ________________
 Core Guardrails, Provenance & Bidirectional Sync Rules
 
 
-1. Canonical Source of Truth: This Google Doc Master Ledger is canonical. Operator-assigned tasks take strict priority over spare-cycle greenfield work.
+1. Canonical Source of Truth: This Google Doc Master Ledger is canonical. Operator-assigned tasks take strict priority over spare-cycle greenfield work. All agent execution must strictly adhere to the binding methodology specified in Living Systems Architecture (LSA): Autopoietic Engineering Beyond Agile, TDD, and Batch CI/CD.
 2. Zero-Mock Mandate: No synthetic/mock data in signed-off production systems; fail explicitly or surface real degraded-state telemetry.
 3. Compute & Spend Guardrails: Stay strictly within OCI Always-Free tiers and local compute/token budgets; use symbolic checks before cloud LLMs.
 4. Mandatory Provenance Tagging: Prefix every ledger entry, commit, and status update with [GEMINI_CLOUD], [ANTIGRAVITY_IDE], [AGY_A1], [AGY_MOBILE], [AGENT_SMITH], or [OPERATOR_PSYCRY]. Note alias: "iPad AGY" maps strictly to [AGY_A1].
@@ -28,6 +28,7 @@ Core Guardrails, Provenance & Bidirectional Sync Rules
 11. Standardized 3-Line VERIFY Handoff Footer (Rule 13): Before marking any task DONE or PENDING_REVIEW (especially [AGENT_SMITH] work queued for [ANTIGRAVITY_IDE] audit), append a concise 3-line verification footer containing: (a) Commit / Branch SHA, (b) Exact verification command & exit status (e.g., cargo test, go test ./..., or dry-run output), and (c) Rollback command.
 12. Out-of-Band Secrets & Google Keep Unblock Signal (Rule 14): Never paste API keys, tokens, or secrets into the Master Ledger or chat; store credentials directly in local .env / secret files on THE-HIVE over SSH. When [OPERATOR_PSYCRY] completes a human blocker in Google Keep (e.g., T-060 Alpaca ACH or T-071 Kraken API keys), the dashboard Keep sync or operator posts an [UNBLOCKED] marker so queued tasks transition immediately to READY_FOR_EXECUTION.
 13. Instruction & Governance Ring-Fence (Rule 15 — [OPERATOR_PSYCRY] & [GEMINI_CLOUD] Authority Only): [ANTIGRAVITY_IDE], [AGY_A1], [AGY_MOBILE], and [AGENT_SMITH] runs are strictly prohibited from modifying instruction or governance documents—including Strategic Mandate and Core Guardrails, Provenance & Bidirectional Sync Rules in this Master Ledger, GEMINI.md, SOUL.md, and Living Systems Architecture (LSA) spec docs—unless [OPERATOR_PSYCRY] explicitly and unambiguously directs an edit to those rules (governance updates are maintained via [GEMINI_CLOUD] + [OPERATOR_PSYCRY]). Normal execution writes are strictly scoped to [LOCK_STATUS] leases, Active & Queued Tasks status flips / popping consumed === CYCLE_CUT === lines, Notes / VERIFY telemetry footers, and Rule 10 archive rotations; if a rule or tag appears inconsistent or ambiguous, stop and ask [OPERATOR_PSYCRY] rather than rewriting the rule to compensate.
+14. Zero Out-of-Band Patches & Canonical LSA Reference: All agents must follow the canonical Living Systems Architecture (LSA): Autopoietic Engineering Beyond Agile, TDD, and Batch CI/CD spec. Mid-run bug fixes and refactorings must be decomposed into discrete, single-responsibility T-xxx Ledger Items on the canonical State Bus prior to execution, strictly avoiding unlogged or bundled out-of-band patches.
 
 
 ________________
@@ -86,7 +87,7 @@ Completed Milestone Index (Archived Verbatim in Backups 2026-11-23, 2026-11-25, 
 
 # ⚡ [AGENT_SMITH] Antigravity (Argon) Automated Closed-Loop Telemetry — `T-054` (`COMPLETED`)
 
-- **Auto-Sync Timestamp:** `2026-11-29T09:20:21Z`
+- **Auto-Sync Timestamp:** `2026-11-29T09:32:57Z`
 - **Authoring Node Provenance:** `[AGENT_SMITH]` (`Gemini 4 Argon` — Local Garuda Rig `THE-HIVE`)
 - **Latest Milestone Flip:** `T-054` $\rightarrow$ **`DONE`** (Completed: `T-001, T-002, T-003, T-004, T-005, T-006, T-007, T-008, T-009, T-010, T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018, T-019, T-020, T-021, T-022, T-023, T-024, T-025, T-026, T-027, T-028, T-029, T-030, T-031, T-032, T-033, T-034, T-035, T-036, T-037, T-038, T-040, T-041, T-042, T-043, T-044, T-040, T-041, T-045, T-046, T-047, T-048, T-049, T-050, T-051, T-052, T-053, T-054, T-055, T-056, T-057, T-058, T-059, T-060, T-061, T-062, T-063, T-064, T-065, T-066, T-067, T-088, T-089, T-090, T-093, T-091, T-092, T-106, T-094, T-095, T-097, T-099, T-101, T-103, T-104, T-105, T-107, T-096, T-108, T-098, T-100, T-102, T-109, T-111, T-113, T-110, T-051, T-052, T-053, T-054`)
 - **Ledger Sync Mode:** `GITHUB_STATE_BUS_CANONICAL (GDOC_WEBHOOK_URL/OAUTH unset -> published to psycry/nexus-state-bus)`
