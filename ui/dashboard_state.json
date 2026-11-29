@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T15:43:15Z",
+  "generated_at": "2026-11-29T15:50:52Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -130,6 +130,7 @@
     "T-139",
     "T-140",
     "T-141",
+    "T-142",
     "T-051",
     "T-052",
     "T-053",
@@ -974,6 +975,13 @@
       "timestamp": "2026-11-29 10:42",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Custom Crypto Symbol Support in Manual Ticket (`phronarch@7845a95`): removed `<datalist>` dropdown from the Manual Crypto Ticket input so it accepts any free-form ticker, and added live CCXT `fetchTicker(sym)` fallback in `POST /crypto/manual-buy` so arbitrary crypto pairs not in the pre-tracked `prices` map can be priced and bought immediately; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-142",
+      "timestamp": "2026-11-29 10:50",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Default Crypto Manual Ticket Symbol to `BTC` (`phronarch@5fa2047`): changed initial `cryptoBuySym` state from `'BTC/USD'` to `'BTC'` (backend auto-normalizes to `BTC/USD`); deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
