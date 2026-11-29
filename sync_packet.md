@@ -1,7 +1,7 @@
 # 📡 Antigravity <-> Gemini Sync Packet (`sync_packet.md`)
 
-- **Timestamp:** `2026-11-29T08:40:51Z`
-- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `93`)
+- **Timestamp:** `2026-11-29T08:42:35Z`
+- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `97`)
 - **System Status:** `ONLINE` (`agent-smith-pgvector` healthy on `:5432`, `claw-mcp-server` v0.2.0 + `models/gemini-embedding-001` 768-dim active, `nexus-state-bus.service` polling, `agent-smith-dashboard.service` active on `http://127.0.0.1:8787`, **\$0.00** contracted revenue — **Unsubmitted SBIR Ceilings: \$405,000.00** / **Uncontracted SOW Placeholders: \$20,500.00**)
 - **Public State Bus Endpoints:**
   - `https://raw.githubusercontent.com/psycry/nexus-state-bus/main/MASTER_LEDGER_FEEDBACK.json`
@@ -18,7 +18,7 @@
 
 ## 1. Recent Milestone Completions
 
-- **`T-102`** (Phase 6 — `2026-11-28 23:36`): `[ANTIGRAVITY_IDE]` Phase D Nightly Replay, EOD Digest, Dead-Man's-Switch Heartbeat, Tax CSV, Capital Tiers & Scope Check (`phronarch` `37002f6` + `agent_smith`): shipped `ops_governance.ts`, `nightly_replay_harness.ts`, `engine/phronarch_ops.py` (`16:15 ET` EOD digest + `60s` `/health` `>90s` stall auto-restart), append-only monthly CSV tax exports in `T-090` OCI backups, `PAPER->$100->$250->$500` gates, and boot-time withdrawal-denied scope verification $\rightarrow$ **`DONE`**
+- **`T-110`** (Phase 6 — `2026-11-29 03:42`): `[ANTIGRAVITY_IDE]` LSA v4.3 Control-Plane Upgrade (`engine/lsa_leases.py`, `sync_ledger.py`, `push_state_bus.sh`, `claw-mcp-server/src/core/router.rs`, `hive@46e70c6`): shipped PostgreSQL `lsa_item_leases` + optional local Redis CAS with monotonic `fencing_epoch` (`STALE_FENCING_TOKEN` guard) + `environment` schema auto-remediation, host-affinity routing (`HOST_AFFINITY_MISMATCH` guard), single-node `<75%` RAM / `<80%` disk headroom pre-flight check (`0` extra instances/containers/ports), and Rule 6 **FIFO Pop-and-Stop** `CYCLE_CUT` execution $\rightarrow$ **`DONE`**
 - **`T-051`** (`phronarch` — `P1`): Verify & commit `[SPOT_GUARD]` multi-exchange patch (`coinbase`/`kraken`/`binanceus` + `MARGIN_TRADING_ENABLED`), run `npx tsc --noEmit` + `verify_t040.ts`, and log local vs. A1 deployment diff $\rightarrow$ **`DONE`**
 - **`T-052`** (`agent_smith` — `P1`): Pre-flight verify all 4 staged packages (`MCP-RUST-ORCH-2026-01`, `QUANT-STREAM-OFI-2026-02`, `SBIR-2026-CIVIC-SHELTER-01` due `12/16/2026`, `NSF-SBIR-2026-AGENTIC-AI`) & upstream PR wedge issue states (`HTTP 200` / still open) into a 1-page operator review checklist $\rightarrow$ **`DONE`**
 - **`T-053`** (`agent_smith` — `P2`): Add regression tests for `router_bridge.py` + `discord`/`agent.rs` conversational fallback & plain-text unwrapping so raw JSON never leaks to Discord C2 $\rightarrow$ **`DONE`**

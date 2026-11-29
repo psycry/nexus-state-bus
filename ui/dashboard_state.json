@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T08:40:52Z",
+  "generated_at": "2026-11-29T08:42:36Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -99,6 +99,10 @@
     "T-098",
     "T-100",
     "T-102",
+    "T-109",
+    "T-111",
+    "T-113",
+    "T-110",
     "T-051",
     "T-052",
     "T-053",
@@ -726,6 +730,34 @@
       "timestamp": "2026-11-28 23:36",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Phase D Nightly Replay, EOD Digest, Dead-Man's-Switch Heartbeat, Tax CSV, Capital Tiers & Scope Check (`phronarch` `37002f6` + `agent_smith`): shipped `ops_governance.ts`, `nightly_replay_harness.ts`, `engine/phronarch_ops.py` (`16:15 ET` EOD digest + `60s` `/health` `>90s` stall auto-restart), append-only monthly CSV tax exports in `T-090` OCI backups, `PAPER->$100->$250->$500` gates, and boot-time withdrawal-denied scope verification",
+      "status": "DONE"
+    },
+    {
+      "id": "T-109",
+      "timestamp": "2026-11-29 03:00",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Completed **Phases A\u2013D + Directive 6 cleanup (`0d256e0`)** AND **2026-11-29 Deep-Dive Conformance Audit & Remediation (`phronarch@a45334b` live on `THE-HIVE`)**: armed 60-day `smart_money_shadow` burn-in (`R4.2` negative-IR mature funds floored at `w_ft=0.0`, `186` Redis ticker scores), remediated `T-107` systemic scout feeds to **`6/6 OK`**, wired `T-104` dynamic crypto WS streaming (`ZEC/USD` live, `ZERO_PRICED: []`), restored `40 bps` RT `OBSERVER` paper fee schedule, wired `T-096..T-108` guards, synced `43/45` Alpaca `strategy_orders` to `filled`, reclaimed `THE-HIVE` `/` disk **`94% -> 76%`** (`/mnt/phronarch-data/backups` cap `8`), refreshed `84`-cell `phronarch_alpha_audit.json`, purged `docs/T-109_PLAN.md`, mirrored `Backup 2026-11-29`, and verified `18/18` TS + Go `scout` + Vite + `5/5` `filings_intel` + `45/45` Python + `13/13` Rust PASS",
+      "status": "DONE"
+    },
+    {
+      "id": "T-111",
+      "timestamp": "2026-11-29 03:42",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phronarch Dashboard Market Headlines Panel Audit & Restore (`phronarch@2315adf`): diagnosed unmounted `analytics.recentHeadlines` in `App.tsx`, mirrored `phronarch-scout` stream to Redis `phronarch:scout:headlines:recent` (`LPUSH` + `LTRIM 0 99` + `pubsub`), added `GET /api/headlines` + enriched `/analytics` (`40` SQLite headlines + active Alpaca `/v1beta1/news` `CATALYST_SWING` signals + `T-107` `6/6` feed badge), and restored the dedicated filterable (`ALL / EQUITIES / CRYPTO / TRADED`) Market Headlines & Catalyst Stream UI panel (`14/14` `verify_t111_t112.ts` + Vite `493ms` PASS)",
+      "status": "DONE"
+    },
+    {
+      "id": "T-113",
+      "timestamp": "2026-11-29 03:42",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Master Ledger Lock-Header Sanitization & Atomic Line-Anchor Parser (`engine/ledger_lock.py`, `sync_ledger.py`, `poll_bus.py`, `gdoc_ledger.py`, `ledger_sync.py`): anchored strictly on the top Status Overview line (`Nexus State Bus \u2014 Master Ledger Status Overview ... \u2022 Active Phase:`), repairing spliced fragments (`UNLOLOCKUNLOCKED`), auto-clearing expired TTL locks on read, enforcing conflict prompts, and preserving adjacent fields + Rule 12 body text untouched",
+      "status": "DONE"
+    },
+    {
+      "id": "T-110",
+      "timestamp": "2026-11-29 03:42",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` LSA v4.3 Control-Plane Upgrade (`engine/lsa_leases.py`, `sync_ledger.py`, `push_state_bus.sh`, `claw-mcp-server/src/core/router.rs`, `hive@46e70c6`): shipped PostgreSQL `lsa_item_leases` + optional local Redis CAS with monotonic `fencing_epoch` (`STALE_FENCING_TOKEN` guard) + `environment` schema auto-remediation, host-affinity routing (`HOST_AFFINITY_MISMATCH` guard), single-node `<75%` RAM / `<80%` disk headroom pre-flight check (`0` extra instances/containers/ports), and Rule 6 **FIFO Pop-and-Stop** `CYCLE_CUT` execution",
       "status": "DONE"
     },
     {

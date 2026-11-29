@@ -1,18 +1,18 @@
 {
   "schema_version": "lsa_v4.3",
-  "updated_at_utc": "2026-11-29T08:40:51Z",
+  "updated_at_utc": "2026-11-29T08:42:35Z",
   "host_id": "AGENT_SMITH",
   "cycle_cut_policy": "FIFO_POP_AND_STOP",
   "headroom": {
     "ok": true,
-    "ram_used_pct": 17.64,
+    "ram_used_pct": 17.44,
     "max_ram_pct": 75.0,
-    "mem_avail_mb": 32904,
+    "mem_avail_mb": 32981,
     "mem_total_mb": 39950,
     "disk_path": "/",
     "disk_used_pct": 17.4,
     "max_disk_pct": 80.0,
-    "disk_free_gb": 767.67,
+    "disk_free_gb": 767.74,
     "single_node_profile": {
       "in_process_only": true,
       "new_oci_instances_allowed": 0,
@@ -51,10 +51,10 @@
     {
       "item_id": "T-998-TEST",
       "host_id": "ANTIGRAVITY_IDE",
-      "fencing_epoch": 2,
+      "fencing_epoch": 4,
       "lease_status": "RELEASED",
-      "expires_at": "2026-11-29 08:39:48.425688+00",
-      "updated_at": "2026-11-29 08:39:48.425688+00",
+      "expires_at": "2026-11-29 08:41:38.002535+00",
+      "updated_at": "2026-11-29 08:41:38.002535+00",
       "environment": "ANTIGRAVITY_IDE",
       "is_active": false
     }
