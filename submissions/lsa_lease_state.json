@@ -1,18 +1,18 @@
 {
   "schema_version": "lsa_v4.3",
-  "updated_at_utc": "2026-11-29T12:13:16Z",
+  "updated_at_utc": "2026-11-29T12:14:44Z",
   "host_id": "AGENT_SMITH",
   "cycle_cut_policy": "FIFO_POP_AND_STOP",
   "headroom": {
     "ok": true,
-    "ram_used_pct": 22.51,
+    "ram_used_pct": 22.6,
     "max_ram_pct": 75.0,
-    "mem_avail_mb": 30956,
+    "mem_avail_mb": 30919,
     "mem_total_mb": 39950,
     "disk_path": "/",
     "disk_used_pct": 17.41,
     "max_disk_pct": 80.0,
-    "disk_free_gb": 767.63,
+    "disk_free_gb": 767.64,
     "single_node_profile": {
       "in_process_only": true,
       "new_oci_instances_allowed": 0,
