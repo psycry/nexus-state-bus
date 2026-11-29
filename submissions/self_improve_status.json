@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-29T09:50:36Z",
+  "generated_at": "2026-11-29T11:51:36Z",
   "ok": true,
   "returncode": 0,
   "repo": "/home/psycry/Projects/agent_smith",
-  "prefer": "agy",
-  "gate_reason": "offloading important code work to agy (2/3 today)",
+  "prefer": "local",
+  "gate_reason": "daily token/cloud cap reached (3/3)",
   "agy_cli_available": true,
-  "agy_dispatched": true,
-  "agy_output_tail": "number\", opp_id)` yields `None` if `\"number\": null` is present in JSON (use `hit.get(\"number\") or opp_id`).\n- **GitHub API auth ([L291-L297](file:///home/psycry/Projects/agent_smith/engine/ingest.py#L291-L297)):** Optionally attach `Authorization: Bearer $GITHUB_TOKEN` when set in env to avoid 60 req/hr unauthenticated rate limits.\n\n#### Suggested Verification Plan (for `[ANTIGRAVITY_IDE]` execution)\n- Add unit tests in `tests/` mocking `httpx.Client` for `fetchOpportunity` HTML stripping + `award_ceiling_usd` extraction and malformed RemoteOK salary handling.\n- Run `make test` after refactor.",
+  "agy_dispatched": false,
+  "agy_output_tail": "",
   "cloud_runs_date": "2026-11-29",
   "cloud_runs_today": 3,
   "max_cloud_per_day": 3,
   "phronarch_alpha_audit": {
-    "generated_at": "2026-11-29T09:51:49Z",
+    "generated_at": "2026-11-29T11:51:46Z",
     "ok": false,
     "tokens_spent": 0,
     "api_url": "http://127.0.0.1:3000",
@@ -22,7 +22,7 @@
     "iteration": {
       "ok": true,
       "verify_ok": true,
-      "diff_hash": "57acd3c3447e2d42",
+      "diff_hash": "bf1f563953a6c564",
       "scans": [
         {
           "repo": "agent_smith",
@@ -107,17 +107,17 @@
         "ok": true,
         "provider": "ollama",
         "model": "qwen2.5-coder:1.5b",
-        "latency_ms": 9958,
+        "latency_ms": 9030,
         "fallback_used": false
       },
-      "proposal_preview": "```python\n# Patch to optimize ingest_lane1_fast_cashflow\ndef optimize_ingest_lane1_fast_cashflow(self):\n    # Simplify logic to reduce branch nodes\n    if self.condition:\n        # Simplified logic\n        self.process_data()\n    else:\n    "
+      "proposal_preview": "```python\n# Patch: Reduce complexity of ingest_lane1_fast_cashflow\ndef ingest_lane1_fast_cashflow(self):\n    # Simplify the logic to reduce branch nodes\n    if self.check_cashflow():\n        self.process_cashflow()\n    else:\n        self.lo"
     },
     "worktree_test": {
       "ok": true,
       "repo": "agent_smith",
       "branch": "hive/auto-wt-check",
       "verify": {
-        "repo": "smith-wt-wt-check-1769604",
+        "repo": "smith-wt-wt-check-2208760",
         "ok": true,
         "checks": [
           {
