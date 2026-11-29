@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-11-29T13:15:14Z",
+  "timestamp": "2026-11-29T13:30:29Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
   "latest_milestone": "T-054",
   "status": "COMPLETED",
@@ -247,25 +247,28 @@
   "lsa_control_plane": {
     "cycle_cut_policy": "FIFO_POP_AND_STOP",
     "burst_queue": {
-      "has_cycle_cut": false,
+      "has_cycle_cut": true,
       "above_cut_count": 2,
-      "eligible_above_cut_count": 0,
-      "below_cut_count": 0,
+      "eligible_above_cut_count": 2,
+      "below_cut_count": 2,
       "ready_to_pop_and_stop": false,
-      "eligible_item_ids": []
+      "eligible_item_ids": [
+        "T-126",
+        "T-127"
+      ]
     },
     "headroom": {
       "ok": true,
       "lsa_conformance_version": "v4.4.1",
-      "ram_used_pct": 22.3,
+      "ram_used_pct": 20.17,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 31041,
+      "mem_avail_mb": 31892,
       "mem_total_mb": 39950,
       "disk_path": "/",
       "disk_used_pct": 17.41,
       "data_disk_used_pct": null,
       "max_disk_pct": 80.0,
-      "disk_free_gb": 767.61,
+      "disk_free_gb": 767.6,
       "single_node_profile": {
         "in_process_only": true,
         "new_oci_instances_allowed": 0,
