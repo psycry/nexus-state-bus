@@ -1,7 +1,7 @@
 # 📡 Antigravity <-> Gemini Sync Packet (`sync_packet.md`)
 
-- **Timestamp:** `2026-11-29T16:06:11Z`
-- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `126`)
+- **Timestamp:** `2026-11-29T16:37:48Z`
+- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `127`)
 - **System Status:** `ONLINE` (`agent-smith-pgvector` healthy on `:5432`, `claw-mcp-server` v0.2.0 + `models/gemini-embedding-001` 768-dim active, `nexus-state-bus.service` polling, `agent-smith-dashboard.service` active on `http://127.0.0.1:8787`, **\$0.00** contracted revenue — **Unsubmitted SBIR Ceilings: \$405,000.00** / **Uncontracted SOW Placeholders: \$20,500.00**)
 - **Public State Bus Endpoints:**
   - `https://raw.githubusercontent.com/psycry/nexus-state-bus/main/MASTER_LEDGER_FEEDBACK.json`
@@ -18,7 +18,7 @@
 
 ## 1. Recent Milestone Completions
 
-- **`T-143`** (Phase 6 — `2026-11-29 11:05`): `[ANTIGRAVITY_IDE]` Expand Dynamic Crypto Universe to 18 Slots (`phronarch@12877db`): bumped `maxTotalSlots` from `9` to `18` in `execution/src/index.ts` and widened `clamp(..., 4, 24)` in `execution/src/dynamic_crypto_universe.ts` (safe under Coinbase's sequential `1500ms` rate-limited poller); deployed & verified on `THE-HIVE` $\rightarrow$ **`DONE`**
+- **`T-144`** (Phase 6 — `2026-11-29 11:37`): `[ANTIGRAVITY_IDE]` ML & Market Data Recovery, Non-Destructive Balance Reset, Unified Bayesian Log-Odds Ensemble (`ensemble.ts`) & Continuous 15m Counterfactual Learning (`phronarch@285f440`): (1) Restored wiped pre-reset ML & market intelligence from Git backup `4dd91ec` + `2dd9d4a` (`344` `edge_signals`, `27` learned `edge_weights` incl. `lane_half_kelly` `1.1236x` `17/22` & `mtf_alignment` `1.0466x` `6/8`, `231` `headlines`, `40` `markout_telemetry`, `0` wiped paper `trades` restored); (2) Protected `resetTradingStats()` so paper resets only clear non-LIVE `trades` & `crypto_equity_snapshots` and disabled boot-time `repairShadowPollutedEdgeWeights()` wipe; (3) Built `execution/src/ensemble.ts` (`P_win = σ(∑ w_i · s_i)`, net-of-friction `E[netEdgeBps]`, pre-order Ensemble Half-Kelly × Streak × Lane Weight × Drawdown Governor sizing across Crypto & Alpaca); (4) Added SQLite-persisted 15m `"What-If"` counterfactual evaluation (`0.25x` core LR / `1.0x` scout warmup LR) + live dashboard `P_win` & `15m What-If Queue` pills; deployed & verified on `THE-HIVE` $\rightarrow$ **`DONE`**
 - **`T-051`** (`phronarch` — `P1`): Verify & commit `[SPOT_GUARD]` multi-exchange patch (`coinbase`/`kraken`/`binanceus` + `MARGIN_TRADING_ENABLED`), run `npx tsc --noEmit` + `verify_t040.ts`, and log local vs. A1 deployment diff $\rightarrow$ **`DONE`**
 - **`T-052`** (`agent_smith` — `P1`): Pre-flight verify all 4 staged packages (`MCP-RUST-ORCH-2026-01`, `QUANT-STREAM-OFI-2026-02`, `SBIR-2026-CIVIC-SHELTER-01` due `12/16/2026`, `NSF-SBIR-2026-AGENTIC-AI`) & upstream PR wedge issue states (`HTTP 200` / still open) into a 1-page operator review checklist $\rightarrow$ **`DONE`**
 - **`T-053`** (`agent_smith` — `P2`): Add regression tests for `router_bridge.py` + `discord`/`agent.rs` conversational fallback & plain-text unwrapping so raw JSON never leaks to Discord C2 $\rightarrow$ **`DONE`**
