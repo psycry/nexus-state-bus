@@ -1,27 +1,27 @@
 {
   "schema_version": "lsa_v4.4.1",
   "lsa_conformance_version": "v4.4.1",
-  "master_ledger_lsa_spec_version": "v4.4.1",
-  "spec_drift": false,
-  "spec_drift_warning": null,
-  "last_issued_task_id": "T-146",
+  "master_ledger_lsa_spec_version": "v5.0",
+  "spec_drift": true,
+  "spec_drift_warning": "SPEC_DRIFT: code v4.4.1 < Master Ledger [LSA_SPEC_VERSION] v5.0",
+  "last_issued_task_id": "T-149",
   "lease_authority": "THE-HIVE",
   "fail_closed": true,
-  "updated_at_utc": "2026-11-29T17:23:08Z",
+  "updated_at_utc": "2026-11-29T17:24:15Z",
   "host_id": "ANTIGRAVITY_IDE",
   "cycle_cut_policy": "FIFO_POP_AND_STOP",
   "headroom": {
     "ok": true,
     "lsa_conformance_version": "v4.4.1",
-    "ram_used_pct": 24.27,
+    "ram_used_pct": 25.16,
     "max_ram_pct": 75.0,
-    "mem_avail_mb": 30256,
+    "mem_avail_mb": 29898,
     "mem_total_mb": 39950,
     "disk_path": "/",
     "disk_used_pct": 17.43,
     "data_disk_used_pct": null,
     "max_disk_pct": 80.0,
-    "disk_free_gb": 767.45,
+    "disk_free_gb": 767.46,
     "single_node_profile": {
       "in_process_only": true,
       "new_oci_instances_allowed": 0,
@@ -36,12 +36,14 @@
   },
   "burst_queue": {
     "has_cycle_cut": true,
-    "above_cut_count": 1,
-    "eligible_above_cut_count": 1,
+    "above_cut_count": 3,
+    "eligible_above_cut_count": 3,
     "below_cut_count": 2,
     "ready_to_pop_and_stop": false,
     "eligible_item_ids": [
-      "T-146"
+      "T-147",
+      "T-148",
+      "T-149"
     ]
   },
   "leases": []
