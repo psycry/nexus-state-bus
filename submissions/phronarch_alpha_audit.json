@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-29T04:05:10Z",
+  "generated_at": "2026-11-29T07:53:35Z",
   "api_url": "http://127.0.0.1:3000",
   "ok": true,
   "tokens_spent": 0,
-  "active_regime": "CHOP",
-  "total_weights": 60,
+  "active_regime": "TREND",
+  "total_weights": 84,
   "sampled_weights": 23,
   "shadow_signals_count": 275,
   "bottom_quartile": [
@@ -76,6 +76,16 @@
     }
   ],
   "failure_modes_by_lane_sha_regime": [
+    {
+      "strategyLane": "CORE_REGIME",
+      "gitSha": "0d256e0",
+      "regime": "HIGH_VOL_NEWS",
+      "signals": 1,
+      "liveSignals": 1,
+      "shadowSignals": 0,
+      "avgNetRewardBps": -109.752,
+      "losingSignals": 1
+    },
     {
       "strategyLane": "CORE_REGIME",
       "gitSha": "2d1d118",
@@ -167,7 +177,7 @@
       "losingSignals": 0
     }
   ],
-  "failing_groups_count": 6,
+  "failing_groups_count": 7,
   "proposed_candidates": [
     {
       "name": "t074-volatility_parity-chop-tight",
