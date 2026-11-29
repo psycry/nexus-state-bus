@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T14:23:04Z",
+  "generated_at": "2026-11-29T14:26:13Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -120,6 +120,7 @@
     "T-128",
     "T-129",
     "T-130",
+    "T-131",
     "T-051",
     "T-052",
     "T-053",
@@ -894,6 +895,13 @@
       "timestamp": "2026-11-29 09:22",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Phronarch Dashboard `@tailwindcss/vite` v4 Pipeline & Draggable Portal Stock Modal (`phronarch@32349e1`): fixed missing Tailwind v4 Vite plugin (`@tailwindcss/vite` + `@import \"tailwindcss\"` + `@config \"../tailwind.config.js\"` \u2014 restoring all Bento grid columns, chart sizing, and `fixed inset-0` overlay styling from `2.87 kB` -> `64.40 kB` CSS), moved Stock Chart Modal into `createPortal(..., document.body)` with `cursor-grab` pointer drag handle (`translate3d`), and added `\"Pop Out \u2197\"` trigger on Alpaca 15m chart; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-131",
+      "timestamp": "2026-11-29 09:26",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phronarch SEC Filings `W(f,t)` Inline Modal Inspector (`phronarch@9192ad3`): extracted `renderFilingInspectorPanel()` and removed the premature `setStockModalSym(null)` close so clicking `SEC Filings W(f,t)` inside the Stock Chart Modal renders SEC EDGAR Form 4 / 13F / 13D Bayesian credibility `W(f,t)` & `S(i,t)` telemetry directly inside the popup; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
