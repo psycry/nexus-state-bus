@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T15:23:19Z",
+  "generated_at": "2026-11-29T15:34:28Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -127,6 +127,7 @@
     "T-135",
     "T-137",
     "T-138",
+    "T-139",
     "T-051",
     "T-052",
     "T-053",
@@ -950,6 +951,13 @@
       "timestamp": "2026-11-29 10:22",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Crypto Manual Buy Ticket (`phronarch@f33e6de`): added `POST /crypto/manual-buy` (supporting `BTC` or `BTC/USD`, `$` notional, `SWING`/`SCALP` strategy, fee-adjusted `OBSERVER` fills and `LIVE` CCXT market buys) and rendered the matching Manual Ticket bar inside the Crypto Open Positions card with symbol autocomplete, `$` input, strategy selector, and inline confirmation banner; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-139",
+      "timestamp": "2026-11-29 10:34",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Indicator Weights & Sizing Multipliers Dashboard Card (`phronarch@2b3895b`): exposed `edgeDetails` (`weight`, `win_count`, `sample_count`, `ewma_net_bps`) inside `/status` `adaptiveEdges` and rendered the full-width **Indicator Weights & Sizing Multipliers** Bento card showing every indicator's EWMA weight (`0.20x\u20132.00x`), win rate, EWMA net reward (bps), Half-Kelly adaptive multiplier, Crypto/Alpaca streak tiers, strategy lane weights, and Drawdown Governor scales; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
