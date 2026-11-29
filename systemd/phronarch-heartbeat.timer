@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Phronarch T-102 Dead-Man's-Switch Heartbeat Check Every 60s
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=60s
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

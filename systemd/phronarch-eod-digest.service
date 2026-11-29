@@ -1,0 +1,11 @@
+[Unit]
+Description=Phronarch T-102 Daily 16:15 ET EOD Digest Poster
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/agent_smith
+ExecStart=/usr/bin/python3 -m engine.phronarch_ops --eod-digest
+
+[Install]
+WantedBy=multi-user.target

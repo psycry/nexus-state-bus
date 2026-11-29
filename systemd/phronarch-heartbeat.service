@@ -1,0 +1,11 @@
+[Unit]
+Description=Phronarch T-102 60s Dead-Man's-Switch /health Heartbeat Guard
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/agent_smith
+ExecStart=/usr/bin/python3 -m engine.phronarch_ops --heartbeat-check
+
+[Install]
+WantedBy=multi-user.target

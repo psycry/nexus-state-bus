@@ -1,0 +1,9 @@
+[Unit]
+Description=Run Phronarch T-102 Daily EOD Digest at 16:15 America/New_York (Mon-Fri)
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 16:15:00 America/New_York
+Persistent=true
+
+[Install]
+WantedBy=timers.target
