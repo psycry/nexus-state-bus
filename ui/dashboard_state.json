@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T13:34:02Z",
+  "generated_at": "2026-11-29T13:43:30Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -115,6 +115,8 @@
     "T-123",
     "T-124",
     "T-125",
+    "T-126",
+    "T-127",
     "T-051",
     "T-052",
     "T-053",
@@ -854,6 +856,20 @@
       "timestamp": "2026-11-29 07:32",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Reactive LSA Spec-Drift Telemetry, Credential Redaction & `v4.4.1` Conformance Attestation: added `config/lsa_state_bus.json` (`lsa_conformance_version: \"v4.4.1\"`), exposed `lsaConformance` (`SPEC_DRIFT` detector) on Phronarch `/health` + `/status` and `engine.lsa_leases`, updated active runtime/lease references to `v4.4.1`, scrubbed historical plaintext Alpaca credentials from `nexus-state-bus/archives/`, and verified `verify_zero_plaintext_credentials` (`0` leaks)",
+      "status": "DONE"
+    },
+    {
+      "id": "T-126",
+      "timestamp": "2026-11-29 08:41",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phronarch UI Vite Stdin-EOF Zombie, `the-hive-cf` Tunnel & `OBSERVER` Auth Fix (`phronarch@4efd13f`): replaced background `npx vite` (which exited on Docker `stdin` `EOF` as zombie PID 20) with `CI=true ./node_modules/.bin/vite preview --host 0.0.0.0 --port 5173 --strictPort </dev/null`, routed `phronarch-ui.sh` over `the-hive-cf` while purging stale `:5173`/`:3000` SSH tunnels before bind, scoped the non-default `DASHBOARD_PASSWORD` `403` guard strictly to Crypto/Alpaca `LIVE` modes (`isAnyLiveMode`) so Cloudflare `OBSERVER` requests succeed (`HTTP 200`), silenced `cf_proxy.py` client disconnect tracebacks, and added `DashboardErrorBoundary` + `apiError` banner",
+      "status": "DONE"
+    },
+    {
+      "id": "T-127",
+      "timestamp": "2026-11-29 08:41",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` `THE-HIVE` `phronarch-backup.service` `203/EXEC` SELinux Fix & `BUILD_INFO` SHA Sync (`phronarch@4efd13f`): restored `100755` `+x` mode on `scripts/backup_phronarch.sh` and `scripts/run_filings_intel.sh`, tracked `systemd/phronarch-backup.service` with `ExecStart=/usr/bin/bash /root/phronarch/scripts/backup_phronarch.sh` (verified `Result=success` on Oracle Linux 9 SELinux `admin_home_t` with max-8 local archive cap), and synced `PHRONARCH_GIT_SHA`/`PHRONARCH_DEPLOY_TS` in `/root/phronarch/.env`",
       "status": "DONE"
     },
     {
