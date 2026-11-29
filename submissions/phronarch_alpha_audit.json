@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-11-29T13:52:26Z",
+  "generated_at": "2026-11-29T15:52:24Z",
   "api_url": "http://127.0.0.1:3000",
   "ok": true,
   "tokens_spent": 0,
-  "active_regime": "TREND",
+  "active_regime": "CHOP",
   "total_weights": 84,
   "sampled_weights": 0,
   "shadow_signals_count": 0,

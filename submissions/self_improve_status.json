@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T13:52:07Z",
+  "generated_at": "2026-11-29T15:52:07Z",
   "ok": true,
   "returncode": 0,
   "repo": "/home/psycry/Projects/agent_smith",
@@ -12,11 +12,11 @@
   "cloud_runs_today": 3,
   "max_cloud_per_day": 3,
   "phronarch_alpha_audit": {
-    "generated_at": "2026-11-29T13:52:26Z",
+    "generated_at": "2026-11-29T15:52:24Z",
     "api_url": "http://127.0.0.1:3000",
     "ok": true,
     "tokens_spent": 0,
-    "active_regime": "TREND",
+    "active_regime": "CHOP",
     "total_weights": 84,
     "sampled_weights": 0,
     "shadow_signals_count": 0,
@@ -34,7 +34,7 @@
     "iteration": {
       "ok": true,
       "verify_ok": true,
-      "diff_hash": "070741c811a8be2c",
+      "diff_hash": "feb474e5927beb11",
       "scans": [
         {
           "repo": "agent_smith",
@@ -119,17 +119,17 @@
         "ok": true,
         "provider": "ollama",
         "model": "qwen2.5-coder:1.5b",
-        "latency_ms": 17770,
+        "latency_ms": 15027,
         "fallback_used": false
       },
-      "proposal_preview": "```python\n# Patch to optimize ingest_lane1_fast_cashflow\ndef optimize_ingest_lane1_fast_cashflow(self):\n    # Reduce the number of branch nodes\n    if self.condition1:\n        # Simplify the logic\n        if self.condition2:\n            # S"
+      "proposal_preview": "```python\n# Patch: optimize ingest_lane1_fast_cashflow to reduce complexity and branch nodes\n\ndef optimize_ingest_lane1_fast_cashflow(self):\n    # Simplify logic to reduce branch nodes\n    if self.condition:\n        # Simplified logic\n     "
     },
     "worktree_test": {
       "ok": true,
       "repo": "agent_smith",
       "branch": "hive/auto-wt-check",
       "verify": {
-        "repo": "smith-wt-wt-check-2632526",
+        "repo": "smith-wt-wt-check-3067133",
         "ok": true,
         "checks": [
           {
