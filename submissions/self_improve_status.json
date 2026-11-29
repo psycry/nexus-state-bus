@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-29T07:50:34Z",
+  "generated_at": "2026-11-29T09:50:36Z",
   "ok": true,
   "returncode": 0,
   "repo": "/home/psycry/Projects/agent_smith",
-  "prefer": "local",
-  "gate_reason": "downgraded to local (force_local=True, scale_mode=CONSERVE_LOCAL_FIRST)",
+  "prefer": "agy",
+  "gate_reason": "offloading important code work to agy (2/3 today)",
   "agy_cli_available": true,
-  "agy_dispatched": false,
-  "agy_output_tail": "",
+  "agy_dispatched": true,
+  "agy_output_tail": "number\", opp_id)` yields `None` if `\"number\": null` is present in JSON (use `hit.get(\"number\") or opp_id`).\n- **GitHub API auth ([L291-L297](file:///home/psycry/Projects/agent_smith/engine/ingest.py#L291-L297)):** Optionally attach `Authorization: Bearer $GITHUB_TOKEN` when set in env to avoid 60 req/hr unauthenticated rate limits.\n\n#### Suggested Verification Plan (for `[ANTIGRAVITY_IDE]` execution)\n- Add unit tests in `tests/` mocking `httpx.Client` for `fetchOpportunity` HTML stripping + `award_ceiling_usd` extraction and malformed RemoteOK salary handling.\n- Run `make test` after refactor.",
   "cloud_runs_date": "2026-11-29",
-  "cloud_runs_today": 2,
+  "cloud_runs_today": 3,
   "max_cloud_per_day": 3,
   "phronarch_alpha_audit": {
-    "generated_at": "2026-11-29T07:50:47Z",
+    "generated_at": "2026-11-29T09:51:49Z",
     "ok": false,
     "tokens_spent": 0,
     "api_url": "http://127.0.0.1:3000",
@@ -22,13 +22,13 @@
     "iteration": {
       "ok": true,
       "verify_ok": true,
-      "diff_hash": "5f5d25b4267416ae",
+      "diff_hash": "57acd3c3447e2d42",
       "scans": [
         {
           "repo": "agent_smith",
-          "python_files": 42,
-          "rust_files": 24,
-          "hotspots_found": 38,
+          "python_files": 46,
+          "rust_files": 25,
+          "hotspots_found": 45,
           "top_hotspots": [
             {
               "file": "engine/ingest.py",
@@ -62,8 +62,8 @@
               "symbol": "update_ledger_and_state_files",
               "line": 205,
               "kind": "py_complexity",
-              "score": 227.5,
-              "detail": "157 lines, 6 branch nodes",
+              "score": 253.5,
+              "detail": "171 lines, 8 branch nodes",
               "weight": 1.3
             },
             {
@@ -95,7 +95,7 @@
           "checks": [
             {
               "check": "py_compile",
-              "files": 42,
+              "files": 46,
               "ok": true,
               "returncode": 0,
               "output": ""
@@ -107,22 +107,22 @@
         "ok": true,
         "provider": "ollama",
         "model": "qwen2.5-coder:1.5b",
-        "latency_ms": 11472,
+        "latency_ms": 9958,
         "fallback_used": false
       },
-      "proposal_preview": "```python\n# Patch: Optimize ingest_lane1_fast_cashflow to reduce complexity and improve performance\ndef ingest_lane1_fast_cashflow(data):\n    # Simplify data processing\n    cleaned_data = [item for item in data if item > 0]\n    \n    # Effic"
+      "proposal_preview": "```python\n# Patch to optimize ingest_lane1_fast_cashflow\ndef optimize_ingest_lane1_fast_cashflow(self):\n    # Simplify logic to reduce branch nodes\n    if self.condition:\n        # Simplified logic\n        self.process_data()\n    else:\n    "
     },
     "worktree_test": {
       "ok": true,
       "repo": "agent_smith",
       "branch": "hive/auto-wt-check",
       "verify": {
-        "repo": "smith-wt-wt-check-1319898",
+        "repo": "smith-wt-wt-check-1769604",
         "ok": true,
         "checks": [
           {
             "check": "py_compile",
-            "files": 42,
+            "files": 46,
             "ok": true,
             "returncode": 0,
             "output": ""
