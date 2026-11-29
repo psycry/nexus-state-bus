@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T17:35:17Z",
+  "generated_at": "2026-11-29T17:37:53Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -135,6 +135,7 @@
     "T-144",
     "T-145",
     "T-146",
+    "T-147",
     "T-051",
     "T-052",
     "T-053",
@@ -1014,6 +1015,13 @@
       "timestamp": "2026-11-29 12:20",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Clickable Crypto Headline Chart Popouts, Dynamic Altcoin Routing & Alpaca Stock News Persistence (`phronarch@03bde33`): (1) Wired crypto badges inside `Market Headlines & Catalyst Stream` (`App.tsx`) to `openStockModal(h.symbol)` (`SYM \u2197`) with live CCXT `fetchOHLCV` fallback in `GET /api/market/chart` so any crypto coin badge pops open its live candlestick chart; (2) Expanded `symbolMap` to 30+ specific altcoins ordered ahead of `BTC/USD` + dynamic `dynamicCryptoUniverseState` ticker matching and persisted crypto headlines before Hold-Buying/cooldown gates; (3) Added boot + 15m `syncHeldAndWatchlistAlpacaHeadlines()` persisting Alpaca `/v1beta1/news` articles for held & tracked equities (`AAPL`, `META`, `MSFT`, `NVDA`, `TSLA`, watchlist) into SQLite `headlines` (`80`-row stream window) and updated the `TRADED` filter tab to include held/traded portfolio assets; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-147",
+      "timestamp": "2026-11-29 12:38",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Alpaca-Parity Full-Width Crypto Active Exposure Layout & Single-Position Close Endpoint (`execution/src/index.ts`, `execution/dashboard/src/App.tsx`): (1) Expanded the Bitcoin & Crypto Spot panel (`col-span-full`) to match Alpaca's exact layout: header + 24/7 posture/regime/fee strip, 2-column Equity Curve + 1m Candlestick charts (`280px`), 6-column `All Crypto Market Model` grid (`xl:grid-cols-6`), `lg:col-span-2` `Crypto Active Exposure & Positions` panel with inline Manual Ticket + allocation bar + full-detail position cards (`P_win`, `adaptive_multiplier`, `TRAIL ARMED`, `+ Buy`, `Chart \u2197`, `Sell`), and `lg:col-span-1` `Recent Crypto Executions` + `L1/L2 TA`; (2) Added `POST /crypto/close-position` for single-trade OBSERVER/LIVE exits and streamlined the Row-1 Crypto KPI summary card to mirror `Alpaca Paper`; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {

@@ -1,7 +1,7 @@
 # 📡 Antigravity <-> Gemini Sync Packet (`sync_packet.md`)
 
-- **Timestamp:** `2026-11-29T17:35:16Z`
-- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `129`)
+- **Timestamp:** `2026-11-29T17:37:52Z`
+- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `130`)
 - **System Status:** `ONLINE` (`agent-smith-pgvector` healthy on `:5432`, `claw-mcp-server` v0.2.0 + `models/gemini-embedding-001` 768-dim active, `nexus-state-bus.service` polling, `agent-smith-dashboard.service` active on `http://127.0.0.1:8787`, **\$0.00** contracted revenue — **Unsubmitted SBIR Ceilings: \$405,000.00** / **Uncontracted SOW Placeholders: \$20,500.00**)
 - **Public State Bus Endpoints:**
   - `https://raw.githubusercontent.com/psycry/nexus-state-bus/main/MASTER_LEDGER_FEEDBACK.json`
@@ -18,7 +18,7 @@
 
 ## 1. Recent Milestone Completions
 
-- **`T-146`** (Phase 6 — `2026-11-29 12:20`): `[ANTIGRAVITY_IDE]` Clickable Crypto Headline Chart Popouts, Dynamic Altcoin Routing & Alpaca Stock News Persistence (`phronarch@03bde33`): (1) Wired crypto badges inside `Market Headlines & Catalyst Stream` (`App.tsx`) to `openStockModal(h.symbol)` (`SYM ↗`) with live CCXT `fetchOHLCV` fallback in `GET /api/market/chart` so any crypto coin badge pops open its live candlestick chart; (2) Expanded `symbolMap` to 30+ specific altcoins ordered ahead of `BTC/USD` + dynamic `dynamicCryptoUniverseState` ticker matching and persisted crypto headlines before Hold-Buying/cooldown gates; (3) Added boot + 15m `syncHeldAndWatchlistAlpacaHeadlines()` persisting Alpaca `/v1beta1/news` articles for held & tracked equities (`AAPL`, `META`, `MSFT`, `NVDA`, `TSLA`, watchlist) into SQLite `headlines` (`80`-row stream window) and updated the `TRADED` filter tab to include held/traded portfolio assets; deployed & verified on `THE-HIVE` $\rightarrow$ **`DONE`**
+- **`T-147`** (Phase 6 — `2026-11-29 12:38`): `[ANTIGRAVITY_IDE]` Alpaca-Parity Full-Width Crypto Active Exposure Layout & Single-Position Close Endpoint (`execution/src/index.ts`, `execution/dashboard/src/App.tsx`): (1) Expanded the Bitcoin & Crypto Spot panel (`col-span-full`) to match Alpaca's exact layout: header + 24/7 posture/regime/fee strip, 2-column Equity Curve + 1m Candlestick charts (`280px`), 6-column `All Crypto Market Model` grid (`xl:grid-cols-6`), `lg:col-span-2` `Crypto Active Exposure & Positions` panel with inline Manual Ticket + allocation bar + full-detail position cards (`P_win`, `adaptive_multiplier`, `TRAIL ARMED`, `+ Buy`, `Chart ↗`, `Sell`), and `lg:col-span-1` `Recent Crypto Executions` + `L1/L2 TA`; (2) Added `POST /crypto/close-position` for single-trade OBSERVER/LIVE exits and streamlined the Row-1 Crypto KPI summary card to mirror `Alpaca Paper`; deployed & verified on `THE-HIVE` $\rightarrow$ **`DONE`**
 - **`T-051`** (`phronarch` — `P1`): Verify & commit `[SPOT_GUARD]` multi-exchange patch (`coinbase`/`kraken`/`binanceus` + `MARGIN_TRADING_ENABLED`), run `npx tsc --noEmit` + `verify_t040.ts`, and log local vs. A1 deployment diff $\rightarrow$ **`DONE`**
 - **`T-052`** (`agent_smith` — `P1`): Pre-flight verify all 4 staged packages (`MCP-RUST-ORCH-2026-01`, `QUANT-STREAM-OFI-2026-02`, `SBIR-2026-CIVIC-SHELTER-01` due `12/16/2026`, `NSF-SBIR-2026-AGENTIC-AI`) & upstream PR wedge issue states (`HTTP 200` / still open) into a 1-page operator review checklist $\rightarrow$ **`DONE`**
 - **`T-053`** (`agent_smith` — `P2`): Add regression tests for `router_bridge.py` + `discord`/`agent.rs` conversational fallback & plain-text unwrapping so raw JSON never leaks to Discord C2 $\rightarrow$ **`DONE`**
