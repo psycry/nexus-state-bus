@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T18:36:13Z",
+  "generated_at": "2026-11-29T18:48:41Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -139,6 +139,8 @@
     "T-150",
     "T-152",
     "T-154",
+    "T-155",
+    "T-156",
     "T-051",
     "T-052",
     "T-053",
@@ -1046,6 +1048,20 @@
       "timestamp": "2026-11-29 13:30",
       "phase": "Phase 6",
       "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Consolidate Duplicate Crypto KPI Card into Editable `Crypto Paper` Card + `Combined Portfolio` KPI (`phronarch@070ae25` \u2014 `execution/dashboard/src/App.tsx`): Merged `Available Cash`, `Active Exposure`, and the editable `Paper Seed $ [100] Set` control into a single `Crypto Paper (LOCAL SIM \u00b7 CB FEED)` Row-1 card, replaced the read-only duplicate 4th card with `Combined Portfolio (ALPACA + CRYPTO)` showing total equity/cash/invested across both books, and clarified `PAPER SIM \u00b7 COINBASE FEED` labeling; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-155",
+      "timestamp": "2026-11-29 13:47",
+      "phase": "Phase 6",
+      "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Canonical Crypto Equity/Cash Sync & Dedicated Alpaca Equities `Prediction Precision` Telemetry (`phronarch@f97902d` \u2014 `execution/src/db.ts`, `execution/src/index.ts`): Eliminated legacy Card-4 `2 \u00d7 unrealizedPnl` double-count & custom-ticker `NaN` hazards by anchoring `getCurrentFunds()`, `/status` `unrealizedPnl`, and `/positions` strictly on SQLite `getTradeStats()` + `computeCryptoCashLedger()`, and added `getAlpacaTradeStats()` (`alpacaDbStats` on `GET /status`) over closed `equity_sub_lots`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-156",
+      "timestamp": "2026-11-29 13:47",
+      "phase": "Phase 6",
+      "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Symmetric Alpaca vs. Crypto Dashboard Layout, Dual `Prediction Precision` Cards & Stripped-Down Bitcoin Paper Seed Reset Strip (`phronarch@f97902d` \u2014 `execution/dashboard/src/App.tsx`): Paired `Alpaca Paper` + `Alpaca Prediction Precision` (`ALPACA EQUITIES`) side-by-side above the Alpaca Equities panel, moved `Crypto Paper \u00b7 COINBASE` (`COINBASE \u00b7 PAPER SIM`) down to the Bitcoin/Crypto section paired side-by-side with `Crypto Prediction Precision` (`CRYPTO \u00b7 COINBASE`), and placed a compact stripped-down `Crypto Paper Seed & Sim Reset` bar in the Bitcoin area with presets (`$50..$1000`), live conservation math, and a 2-click accidental-reset confirmation guard; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
