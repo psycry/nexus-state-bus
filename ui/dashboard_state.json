@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T09:38:18Z",
+  "generated_at": "2026-11-29T09:47:32Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -776,30 +776,30 @@
     },
     {
       "id": "T-115",
-      "timestamp": "2026-11-29 04:35",
+      "timestamp": "2026-11-29 04:46",
       "phase": "Phase 6",
-      "description": "`[ANTIGRAVITY_IDE]` Pre-Live Cutover Statistical Readiness Scorecard & Mode Guard (`phronarch@90c0b2e`): built `evaluatePreLiveReadinessGate()` (`execution/src/readiness_gate.ts`) evaluating `>=5` post-epoch trading days, `>=30` resolved trades across `TREND` + `CHOP`, positive net-of-fee expectancy + 2s/1m markouts, and rolling-10 implementation shortfall `<=8.0 bps`; exposed `GET /api/readiness-gate` + `/status.readinessGate`, rendered `LIVE GATE` pill in `App.tsx`, and enforced `HTTP 409` on `POST /toggle-mode` unless `confirmStatisticalOverride: true`",
+      "description": "`[ANTIGRAVITY_IDE]` Pre-Live Cutover Statistical Readiness Scorecard & Mode Guard (`phronarch@42c5296`): built `evaluatePreLiveReadinessGate()` (`execution/src/readiness_gate.ts`) evaluating `>=5` post-epoch trading days, `>=30` resolved trades across `TREND` + `CHOP`, positive net-of-fee expectancy + 2s/1m markouts, and rolling-10 implementation shortfall `<=8.0 bps`; exposed `GET /api/readiness-gate` + `/status.readinessGate`, rendered `LIVE GATE` pill in `App.tsx`, and enforced `HTTP 409` on `POST /toggle-mode` unless `confirmStatisticalOverride: true`",
       "status": "DONE"
     },
     {
       "id": "T-116",
-      "timestamp": "2026-11-29 04:35",
+      "timestamp": "2026-11-29 04:46",
       "phase": "Phase 6",
-      "description": "`[ANTIGRAVITY_IDE]` Multi-Entity Equity Ticker Detection & Startup Redis Headline Backfill (`phronarch@90c0b2e`): added display-only `<=24h` startup Redis seeding (`phronarch:scout:headlines:recent` up to 4 items/feed without dispatching stale `>2h` gRPC trades) in `scout/main.go`, expanded `EQUITY_RSS_KEYWORD_MAP` (`NVDA`/`Blackwell`/`Rubin`, `AVGO`, `NFLX`, `SMCI`, `IBIT`, `SPYM`, `GLD`, `TLT` + dynamic universe regex), and ran equity ticker persistence unconditionally on dual crypto+equity headlines and while `Hold Buying` is active",
+      "description": "`[ANTIGRAVITY_IDE]` Multi-Entity Equity Ticker Detection & Startup Redis Headline Backfill (`phronarch@42c5296`): added display-only `<=24h` startup Redis seeding (`phronarch:scout:headlines:recent` `bufferedCount=26` verified live on `THE-HIVE` without dispatching stale `>2h` gRPC trades) in `scout/main.go`, fixed lowercase `ioredis` `llen`/`lindex` in `/api/headlines`, expanded `EQUITY_RSS_KEYWORD_MAP` (`NVDA`/`Blackwell`/`Rubin`, `AVGO`, `NFLX`, `SMCI`, `IBIT`, `SPYM`, `GLD`, `TLT` + dynamic universe regex), and ran equity ticker persistence unconditionally on dual crypto+equity headlines and while `Hold Buying` is active",
       "status": "DONE"
     },
     {
       "id": "T-117",
-      "timestamp": "2026-11-29 04:35",
+      "timestamp": "2026-11-29 04:46",
       "phase": "Phase 6",
-      "description": "`[ANTIGRAVITY_IDE]` RTH-Gated Single-Connection Alpaca `trade_updates` & IEX Quote WebSocket (`phronarch@90c0b2e`): kept existing `10s`/`45s` RTH + `15m` off-hours REST rate-limit guards (`200 req/min` ceiling) 100% intact while adding `AlpacaRealtimeStream` (`execution/src/alpaca_ws.ts`: `0` REST quota burn, `<=25` active IEX quote symbols, `250ms` debounced `trade_updates` fill refresh, automatic `OFF_HOURS_SLEEP` when `!clock.is_open`, `15m` `REST_FALLBACK_406` circuit breaker on Alpaca single-connection conflict, zero-REST `/api/market/chart` quote fast-path, and `ALPACA WS` UI pill)",
+      "description": "`[ANTIGRAVITY_IDE]` RTH-Gated Single-Connection Alpaca `trade_updates` & IEX Quote WebSocket (`phronarch@42c5296`): kept existing `10s`/`45s` RTH + `15m` off-hours REST rate-limit guards (`200 req/min` ceiling) 100% intact while adding `AlpacaRealtimeStream` (`execution/src/alpaca_ws.ts`: `0` REST quota burn, `<=25` active IEX quote symbols, `250ms` debounced `trade_updates` fill refresh, automatic `OFF_HOURS_SLEEP` when `!clock.is_open`, `15m` `REST_FALLBACK_406` circuit breaker on Alpaca single-connection conflict, zero-REST `/api/market/chart` quote fast-path, and `ALPACA WS` UI pill)",
       "status": "DONE"
     },
     {
       "id": "T-118",
-      "timestamp": "2026-11-29 04:35",
+      "timestamp": "2026-11-29 04:46",
       "phase": "Phase 6",
-      "description": "`[ANTIGRAVITY_IDE]` Phronarch Dockerfile Layer Optimization & Vite 8 Vendor Code-Splitting (`phronarch@90c0b2e`): added `execution/.dockerignore`, eliminated `21s` / `650 MB` duplicate-layer `RUN chown -R node:node /app` in `execution/Dockerfile`, and split `recharts`, `lightweight-charts`, `lucide-react`, and `react` chunks in `execution/dashboard/vite.config.ts` (main `index.js` cut from **`910.94 kB -> 107.08 kB` / `24.35 kB` gzip**, `0` chunk warnings, `411ms` build)",
+      "description": "`[ANTIGRAVITY_IDE]` Phronarch Dockerfile Layer Optimization & Vite 8 Vendor Code-Splitting (`phronarch@42c5296`): added `execution/.dockerignore`, eliminated `21s` / `650 MB` duplicate-layer `RUN chown -R node:node /app` in `execution/Dockerfile`, and split `recharts`, `lightweight-charts`, `lucide-react`, and `react` chunks in `execution/dashboard/vite.config.ts` (main `index.js` cut from **`910.94 kB -> 107.05 kB` / `24.35 kB` gzip**, `0` chunk warnings, `435ms` ARM64 build)",
       "status": "DONE"
     },
     {
