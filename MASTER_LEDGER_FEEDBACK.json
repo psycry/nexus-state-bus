@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-11-29T03:18:53Z",
+  "timestamp": "2026-11-29T03:19:17Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
-  "latest_milestone": "T-109",
+  "latest_milestone": "T-054",
   "status": "COMPLETED",
   "completed_milestones": [
     "T-001",
@@ -218,6 +218,6 @@
       "Rebuilt release binary target/release/claw-mcp-server and verified clean JSON-RPC stdio handshake + systemd service reload."
     ]
   },
-  "note": "[ANTIGRAVITY_IDE] Completed & deployed T-109 Phase B (filings_intel sidecar, 5yr SIP backfill, Bayesian W(f,t), 186 Redis 36h scores) @ phronarch 2d1d118 + agent_smith 964ec62",
+  "note": "T-014 Harness IPC Diagnostic & Pipe Unblock resolved; concurrent async stdio drain + stdin null isolation verified.",
   "gdoc_push_mode": "GITHUB_STATE_BUS_CANONICAL (GDOC_WEBHOOK_URL/OAUTH unset -> published to psycry/nexus-state-bus)"
 }
