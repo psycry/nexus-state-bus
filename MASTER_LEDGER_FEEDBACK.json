@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-11-29T12:24:42Z",
+  "timestamp": "2026-11-29T12:29:52Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
   "latest_milestone": "T-054",
   "status": "COMPLETED",
@@ -244,20 +244,19 @@
     "burst_queue": {
       "has_cycle_cut": true,
       "above_cut_count": 5,
-      "eligible_above_cut_count": 2,
+      "eligible_above_cut_count": 1,
       "below_cut_count": 2,
       "ready_to_pop_and_stop": false,
       "eligible_item_ids": [
-        "T-124",
         "T-125"
       ]
     },
     "headroom": {
       "ok": true,
       "lsa_conformance_version": "v4.4.1",
-      "ram_used_pct": 22.35,
+      "ram_used_pct": 22.74,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 31022,
+      "mem_avail_mb": 30864,
       "mem_total_mb": 39950,
       "disk_path": "/",
       "disk_used_pct": 17.41,
