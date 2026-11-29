@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-11-29T07:19:51Z",
+  "timestamp": "2026-11-29T07:45:27Z",
   "region": "us-ashburn-1",
   "zero_overage_compliant": true,
   "a1_ocpus_used": 4.0,
   "a1_ocpus_limit": 4.0,
   "a1_ram_gb_used": 24.0,
   "a1_ram_gb_limit": 24.0,
-  "storage_gb_used": 0.0,
+  "storage_gb_used": 177.0,
   "storage_gb_limit": 200.0,
   "headroom": {
     "ocpus_free": 0.0,
     "ram_gb_free": 0.0,
-    "storage_gb_free": 200.0
+    "storage_gb_free": 23.0
   },
   "scaling_policy": {
     "scale_mode": "CONSERVE_LOCAL_FIRST",
