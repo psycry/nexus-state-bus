@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T18:26:34Z",
+  "generated_at": "2026-11-29T18:31:07Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -138,6 +138,7 @@
     "T-147",
     "T-150",
     "T-152",
+    "T-153",
     "T-051",
     "T-052",
     "T-053",
@@ -1038,6 +1039,13 @@
       "timestamp": "2026-11-29 13:18",
       "phase": "Phase 6",
       "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Phronarch Asymmetric Trough-to-Peak Synthesis Engine (\"PACE\" \u2014 `execution/src/reversal_harvest.ts`, `ensemble.ts`, `dynamic_crypto_universe.ts`, `index.ts` \u2014 `phronarch@eaa70fd`): (1) Built 6-pillar `evaluateCapitulationBottom` (drawdown depth, VWAP/Bollinger/RSI divergence exhaustion, RVOL + lower-wick buyer absorption, OFI/TFI order-flow inflection with hard freefall/sell-pressure veto, and contrarian perp funding / SEC filing priors); (2) Built 3-stage `evaluatePatienceRecoveryRatchet` protecting bottom-bought `DIP_SWING` positions from 90m scalp/chop choke-outs while climbing toward the 80% structural recovery target (`early_tp_price`); (3) Built 5-pillar `evaluateClimaxPeakHarvest` scaling out 50% / harvesting 100% into overbought upper-band + flow-exhaustion peaks across both Crypto and Alpaca, plus `-3.5%..-18%` liquid drop priority boost in `dynamic_crypto_universe.ts`; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-153",
+      "timestamp": "2026-11-29 13:30",
+      "phase": "Phase 6",
+      "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Consolidate Duplicate Crypto KPI Card into Editable `Crypto Paper` Card + `Combined Portfolio` KPI (`phronarch@070ae25` \u2014 `execution/dashboard/src/App.tsx`): Merged `Available Cash`, `Active Exposure`, and the editable `Paper Seed $ [100] Set` control into a single `Crypto Paper (LOCAL SIM \u00b7 CB FEED)` Row-1 card, replaced the read-only duplicate 4th card with `Combined Portfolio (ALPACA + CRYPTO)` showing total equity/cash/invested across both books, and clarified `PAPER SIM \u00b7 COINBASE FEED` labeling; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
