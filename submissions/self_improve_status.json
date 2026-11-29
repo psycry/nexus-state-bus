@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T11:51:36Z",
+  "generated_at": "2026-11-29T13:52:07Z",
   "ok": true,
   "returncode": 0,
   "repo": "/home/psycry/Projects/agent_smith",
@@ -12,23 +12,35 @@
   "cloud_runs_today": 3,
   "max_cloud_per_day": 3,
   "phronarch_alpha_audit": {
-    "generated_at": "2026-11-29T11:51:46Z",
-    "ok": false,
-    "tokens_spent": 0,
+    "generated_at": "2026-11-29T13:52:26Z",
     "api_url": "http://127.0.0.1:3000",
-    "error": "Phronarch /edge-weights unreachable: <urlopen error [Errno -2] Name or service not known>"
+    "ok": true,
+    "tokens_spent": 0,
+    "active_regime": "TREND",
+    "total_weights": 84,
+    "sampled_weights": 0,
+    "shadow_signals_count": 0,
+    "bottom_quartile": [],
+    "failure_modes_by_lane_sha_regime": [],
+    "failing_groups_count": 0,
+    "proposed_candidates": [],
+    "existing_candidates_count": 0,
+    "submitted_candidates": [],
+    "replay_evaluation": {
+      "skipped": true
+    }
   },
   "result": {
     "iteration": {
       "ok": true,
       "verify_ok": true,
-      "diff_hash": "bf1f563953a6c564",
+      "diff_hash": "070741c811a8be2c",
       "scans": [
         {
           "repo": "agent_smith",
-          "python_files": 46,
+          "python_files": 51,
           "rust_files": 25,
-          "hotspots_found": 45,
+          "hotspots_found": 54,
           "top_hotspots": [
             {
               "file": "engine/ingest.py",
@@ -58,6 +70,24 @@
               "weight": 1.0
             },
             {
+              "file": "engine/ledger_lock.py",
+              "symbol": "run_revision_fenced_gdoc_checkpoint",
+              "line": 399,
+              "kind": "py_complexity",
+              "score": 262.0,
+              "detail": "169 lines, 31 branch nodes",
+              "weight": 1.0
+            },
+            {
+              "file": "engine/lsa_leases.py",
+              "symbol": "drain_nexus_inbox",
+              "line": 1100,
+              "kind": "py_complexity",
+              "score": 257.0,
+              "detail": "182 lines, 25 branch nodes",
+              "weight": 1.0
+            },
+            {
               "file": "engine/ledger_sync.py",
               "symbol": "update_ledger_and_state_files",
               "line": 205,
@@ -65,24 +95,6 @@
               "score": 253.5,
               "detail": "171 lines, 8 branch nodes",
               "weight": 1.3
-            },
-            {
-              "file": "engine/dossier.py",
-              "symbol": "generate_submission_package_markdown",
-              "line": 290,
-              "kind": "py_complexity",
-              "score": 180.6,
-              "detail": "126 lines, 1 branch nodes",
-              "weight": 1.4
-            },
-            {
-              "file": "engine/dossier.py",
-              "symbol": "generate_dossier_markdown",
-              "line": 201,
-              "kind": "py_complexity",
-              "score": 172.2,
-              "detail": "87 lines, 12 branch nodes",
-              "weight": 1.4
             }
           ],
           "recent_errors": []
@@ -95,7 +107,7 @@
           "checks": [
             {
               "check": "py_compile",
-              "files": 46,
+              "files": 51,
               "ok": true,
               "returncode": 0,
               "output": ""
@@ -107,22 +119,22 @@
         "ok": true,
         "provider": "ollama",
         "model": "qwen2.5-coder:1.5b",
-        "latency_ms": 9030,
+        "latency_ms": 17770,
         "fallback_used": false
       },
-      "proposal_preview": "```python\n# Patch: Reduce complexity of ingest_lane1_fast_cashflow\ndef ingest_lane1_fast_cashflow(self):\n    # Simplify the logic to reduce branch nodes\n    if self.check_cashflow():\n        self.process_cashflow()\n    else:\n        self.lo"
+      "proposal_preview": "```python\n# Patch to optimize ingest_lane1_fast_cashflow\ndef optimize_ingest_lane1_fast_cashflow(self):\n    # Reduce the number of branch nodes\n    if self.condition1:\n        # Simplify the logic\n        if self.condition2:\n            # S"
     },
     "worktree_test": {
       "ok": true,
       "repo": "agent_smith",
       "branch": "hive/auto-wt-check",
       "verify": {
-        "repo": "smith-wt-wt-check-2208760",
+        "repo": "smith-wt-wt-check-2632526",
         "ok": true,
         "checks": [
           {
             "check": "py_compile",
-            "files": 46,
+            "files": 51,
             "ok": true,
             "returncode": 0,
             "output": ""

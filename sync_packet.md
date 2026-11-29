@@ -1,7 +1,7 @@
 # 📡 Antigravity <-> Gemini Sync Packet (`sync_packet.md`)
 
-- **Timestamp:** `2026-11-29T13:45:15Z`
-- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `111`)
+- **Timestamp:** `2026-11-29T14:13:18Z`
+- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `112`)
 - **System Status:** `ONLINE` (`agent-smith-pgvector` healthy on `:5432`, `claw-mcp-server` v0.2.0 + `models/gemini-embedding-001` 768-dim active, `nexus-state-bus.service` polling, `agent-smith-dashboard.service` active on `http://127.0.0.1:8787`, **\$0.00** contracted revenue — **Unsubmitted SBIR Ceilings: \$405,000.00** / **Uncontracted SOW Placeholders: \$20,500.00**)
 - **Public State Bus Endpoints:**
   - `https://raw.githubusercontent.com/psycry/nexus-state-bus/main/MASTER_LEDGER_FEEDBACK.json`
@@ -18,7 +18,7 @@
 
 ## 1. Recent Milestone Completions
 
-- **`T-127`** (Phase 6 — `2026-11-29 08:41`): `[ANTIGRAVITY_IDE]` `THE-HIVE` `phronarch-backup.service` `203/EXEC` SELinux Fix & `BUILD_INFO` SHA Sync (`phronarch@4efd13f`): restored `100755` `+x` mode on `scripts/backup_phronarch.sh` and `scripts/run_filings_intel.sh`, tracked `systemd/phronarch-backup.service` with `ExecStart=/usr/bin/bash /root/phronarch/scripts/backup_phronarch.sh` (verified `Result=success` on Oracle Linux 9 SELinux `admin_home_t` with max-8 local archive cap), and synced `PHRONARCH_GIT_SHA`/`PHRONARCH_DEPLOY_TS` in `/root/phronarch/.env` $\rightarrow$ **`DONE`**
+- **`T-128`** (Phase 6 — `2026-11-29 09:12`): `[ANTIGRAVITY_IDE]` Phronarch Dashboard Bento Grid Alignment, Uniform Chart Heights & Centered Popup Stock Chart Modal (`phronarch@08bf2aa`): fixed empty right-column Bento grid gaps across breakpoints (`lg:grid-cols-4` wrapper + `md:grid-cols-3` rankings row + `flex-1` stacked right sidebar), unified Alpaca Equity Curve & 15m Chart heights (`280px`) and Intelligence Grid (`320px`), and wired all equity ticker buttons/cards (`openStockModal`) to pop up the centered stock chart modal (`justify-center`) instead of loading only inline $\rightarrow$ **`DONE`**
 - **`T-051`** (`phronarch` — `P1`): Verify & commit `[SPOT_GUARD]` multi-exchange patch (`coinbase`/`kraken`/`binanceus` + `MARGIN_TRADING_ENABLED`), run `npx tsc --noEmit` + `verify_t040.ts`, and log local vs. A1 deployment diff $\rightarrow$ **`DONE`**
 - **`T-052`** (`agent_smith` — `P1`): Pre-flight verify all 4 staged packages (`MCP-RUST-ORCH-2026-01`, `QUANT-STREAM-OFI-2026-02`, `SBIR-2026-CIVIC-SHELTER-01` due `12/16/2026`, `NSF-SBIR-2026-AGENTIC-AI`) & upstream PR wedge issue states (`HTTP 200` / still open) into a 1-page operator review checklist $\rightarrow$ **`DONE`**
 - **`T-053`** (`agent_smith` — `P2`): Add regression tests for `router_bridge.py` + `discord`/`agent.rs` conversational fallback & plain-text unwrapping so raw JSON never leaks to Discord C2 $\rightarrow$ **`DONE`**

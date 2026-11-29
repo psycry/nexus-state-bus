@@ -1,7 +1,19 @@
 {
-  "generated_at": "2026-11-29T11:51:46Z",
-  "ok": false,
-  "tokens_spent": 0,
+  "generated_at": "2026-11-29T13:52:26Z",
   "api_url": "http://127.0.0.1:3000",
-  "error": "Phronarch /edge-weights unreachable: <urlopen error [Errno -2] Name or service not known>"
+  "ok": true,
+  "tokens_spent": 0,
+  "active_regime": "TREND",
+  "total_weights": 84,
+  "sampled_weights": 0,
+  "shadow_signals_count": 0,
+  "bottom_quartile": [],
+  "failure_modes_by_lane_sha_regime": [],
+  "failing_groups_count": 0,
+  "proposed_candidates": [],
+  "existing_candidates_count": 0,
+  "submitted_candidates": [],
+  "replay_evaluation": {
+    "skipped": true
+  }
 }
