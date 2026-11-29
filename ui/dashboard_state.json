@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T02:19:40Z",
+  "generated_at": "2026-11-29T02:23:34Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -80,6 +80,17 @@
     "T-067",
     "T-088",
     "T-089",
+    "T-090",
+    "T-093",
+    "T-091",
+    "T-092",
+    "T-106",
+    "T-094",
+    "T-095",
+    "T-097",
+    "T-099",
+    "T-101",
+    "T-103",
     "T-051",
     "T-052",
     "T-053",
@@ -575,6 +586,90 @@
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Daytime Live-Tape Forensics (`09:08Z\u201317:20Z`, Alpaca `+2.05%` peak / `+0.94%` live alpha vs SPY) & Deep-Dive v4 + Scout ASN-403 Fix: (1) Fixed `T-074` `alpha^2` double-EWMA bug (`3,200`-trade -> true `30\u201350`-trade half-life), deferred live trade attribution until `closeTrade`, and ran live `t089_edge_weights_recal_v4` (`mtf_alignment -> 1.21x`, `lane_half_kelly -> 1.23x`, `oversold_rsi_dip -> 0.88x`); (2) Blocked `SWING`+`SCALP` same-symbol stacking (`#95+#96 ETH` fix), stamped crypto cooldown at EXIT with `45m`/`3h` 2-loss circuit breaker, tightened severe-selloff altcoin waterfall & BTC RSI<=24 gates; (3) Accelerated monitor loop `10s -> 3s`, guarded `BREAKEVEN_GUARD` against crystallizing fee losses (`#93 BTC` fix), added neutral-TFI anti-flicker + `-0.18%` gate to `BBO_QUEUE_COLLAPSE` (`#94 ETH` fix); (4) Added explicit Alpaca `ENTRY SKIPPED` reasons + `/alpaca/market` quote-mid fallback (`SETH` `$46.93` verified live), fixed `sync_ledger.py` Python 3.9 `__future__.annotations` + rebase auto-push (`8ffdafb` verified), and added Reddit OAuth `client_credentials` + unauthenticated cloud-ASN `403` skip/circuit-breaker in `scout/main.go`",
       "status": "DONE"
+    },
+    {
+      "id": "T-090",
+      "timestamp": "2026-11-28 20:28",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A0 Storage Expansion & OCI Backup (`phronarch` `4a56530`, `agent_smith` `dc35006`): attached Always-Free `80 GB` block volume `/mnt/phronarch-data` (`177/200 GB` `$0/mo`), created OCI bucket `phronarch-backups` (`30d/60d/180d` lifecycle + `24 GB` watermark), enabled daily `phronarch-backup.timer`, and verified live `zstd` `rclone` SQLite (`integrity=ok`) + Postgres (`toc=57`) restore",
+      "status": "DONE"
+    },
+    {
+      "id": "T-093",
+      "timestamp": "2026-11-28 20:30",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A0 Port-443 Firewall Bypass (`agent_smith` `dc35006`): deployed `hive-cf-ssh.service`, `hive-cf-api.service`, and loopback `127.0.0.1:7681` `hive-ttyd.service`, stripped unauthenticated public ports `80/3000/5173/8000/8080` from VCN Security List & `firewalld`, wired `Host the-hive-cf` `ProxyCommand`, and verified `ssh the-hive-cf` (`exit 0`) + unauth `HTTP 401`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-091",
+      "timestamp": "2026-11-28 20:51",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A1 Dynamic `/v2/clock` + `/v2/calendar` UTC Session Bounds & 100% UTC Migration (`phronarch` `ec3656b`, `agent_smith` `eff81a3`): purged hardcoded ET session constants, added 45m pre-holiday/early-close thin-liquidity gate, streamed pre-migration `zstd` backup to OCI Object Storage, and migrated SQLite + Postgres to canonical UTC + `session_date_et` with 100% row/join parity",
+      "status": "DONE"
+    },
+    {
+      "id": "T-092",
+      "timestamp": "2026-11-28 20:59",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A2 Crypto Sim Fill Realism, Dynamic Venue Discovery & `BITI`/`SETH` Gap Audit (`phronarch` `6358a44`): added `evaluateSimFillRealism` (`PASSIVE_MAKER` / `BLENDED_MARKETABLE` / `THIN_BOOK_TAKER` / `UNFILLABLE_WIDE_BOOK`), live Coinbase/Kraken product & fee-tier discovery (`venue_discovery.ts`), and Black Friday `BITI`/`SETH` opening gap & small-cap whole-share headroom audit",
+      "status": "DONE"
+    },
+    {
+      "id": "T-106",
+      "timestamp": "2026-11-28 20:59",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A2 Hexagonal `StrategyCore`, Venue Ports & Redis AOF (`phronarch` `6358a44`): extracted `US_EQUITY_PROFILE` / `CRYPTO_SPOT_PROFILE`, `MarketDataPort` / `ExecutionPort` adapters, generic `UniverseScanner<T>` (`$5.00` & `$5M` 20d ADDV `R1` gate), `R2`/`R4`/`R5` sleeve sizing & mutexes, and persistent Redis AOF (`/mnt/phronarch-data/redis`) + `6 req/s` SEC EDGAR Lua bucket",
+      "status": "DONE"
+    },
+    {
+      "id": "T-094",
+      "timestamp": "2026-11-28 21:07",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A3 Multi-Slot Scaling, Correlation Cluster Caps & Maker-First Ladder (`phronarch` `cb41169`): shipped 4-tier `R1` bankroll slot/tranche scaling + RTH `day` fractional `limit` orders (`allowFractional: true` to 6 decimals), max-2 sector/beta correlation cluster caps, and passive maker-first execution ladder (`portfolio_risk.ts`)",
+      "status": "DONE"
+    },
+    {
+      "id": "T-095",
+      "timestamp": "2026-11-28 21:07",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A3 Alpaca Cash-Account Mode & 2-Bucket T+1 Settled-Cash Water-Level Allocator (`phronarch` `cb41169`): wired dynamic `/v2/account` Cash vs Margin detection, FINRA sub-`$25k` Margin PDT guard, and `session_date_et` 50% Bucket A / Bucket B settled-cash water-level tracker",
+      "status": "DONE"
+    },
+    {
+      "id": "T-097",
+      "timestamp": "2026-11-28 21:07",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A3 Portfolio HWM Drawdown Circuit Breaker & Inverse-ATR Sizing (`phronarch` `cb41169`): wired intraday & rolling 7d HWM circuit breakers (`-2.5%` -> `50%` throttle, `-4.0%` -> session halt) across Alpaca & Crypto plus inverse-ATR dollar-volatility slot sizing",
+      "status": "DONE"
+    },
+    {
+      "id": "T-099",
+      "timestamp": "2026-11-28 21:19",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A4 Execution & Microstructure Hardening (`phronarch` `391f5b6`): deterministic SHA-256 `client_order_id`, unified `VACUUM INTO` -> `/v2/corporate_actions` -> `MANUAL_LOCK` startup/interval reconciler (`R5`), `2,000ms`/`5,000ms` stale-quote gate, partial-fill/dust sweeper, and `X-RateLimit-Remaining` adaptive governor (`execution_hardening.ts`)",
+      "status": "DONE"
+    },
+    {
+      "id": "T-101",
+      "timestamp": "2026-11-28 21:19",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A4 Broker-Level Risk, Breakeven Stop Ratchet, Friction Hurdle & Wash-Sale Ledger (`phronarch` `391f5b6`): `R6` LTCG/`MANUAL_LOCK`-exempt daily loss kill-switch, hard broker `STOP_LIMIT` + `R6` synthetic `reserved_qty` breakeven stop ratchet, `>= 2.5x RT fee + 0.5x spread` hurdle, and 30-day `wash_sale_ledger`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-103",
+      "timestamp": "2026-11-28 21:19",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phase A4 Dashboard Execution Controls Overhaul (`phronarch` `391f5b6`): stripped legacy `Safe/Auto/Focus` + standalone `Reset Circuit Breaker`, shipped 4-control global master bar (`Engine: Running/Paused`, `Hold Buying`, unified Crypto+Alpaca `Liquidate All` preserving `MANUAL_LOCK` default per `R3`, `Observer/Live`), folded sim reset into `Baseline Seed`, and verified Vite production build",
+      "status": "DONE"
+    },
+    {
+      "id": "T-109",
+      "timestamp": "2026-11-28 21:23",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Completed & deployed all of **Phase A (`A0 -> A4`: `T-090, T-093, T-091, T-092, T-106, T-094, T-095, T-097, T-099, T-101, T-103`)** per locked `PLAN.md` `v2.3` (`R1\u2013R8`) (`phronarch` `391f5b6`, `agent_smith` `eff81a3`, `13/13` Phronarch suites + `40/40` Python + `13/13` Rust suites PASS, deployed live on `THE-HIVE`); ready for `Phase B` (`filings_intel.db` 3\u20135 yr backfill)",
+      "status": "PHASE_A_DONE"
     },
     {
       "id": "T-051",
