@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-29T00:58:11Z",
-  "hours_since_operator": 79.59,
+  "generated_at": "2026-11-29T01:03:02Z",
+  "hours_since_operator": 0.06,
   "continuity": {
-    "mode": "DEEP_AUTONOMY_SAFE_MODE",
-    "force_local_only": true,
-    "max_cloud_burst": false
+    "mode": "ACTIVE_COLLAB",
+    "force_local_only": false,
+    "max_cloud_burst": true
   },
   "systemd_units": {
     "nexus-state-bus.service": "active",

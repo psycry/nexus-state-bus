@@ -1,7 +1,7 @@
 # Operator Sanity-Check & Continuity Checklist
 
-- **Generated At:** `2026-11-29T00:58:11Z`
-- **Continuity Mode:** `DEEP_AUTONOMY_SAFE_MODE` (`hours_since_operator=79.59h` | `force_local_only=True` | `max_cloud_burst=False`)
+- **Generated At:** `2026-11-29T01:03:02Z`
+- **Continuity Mode:** `ACTIVE_COLLAB` (`hours_since_operator=0.06h` | `force_local_only=False` | `max_cloud_burst=True`)
 - **QA Gate Summary:** `4` packages checked (`FAIL=0`, `WARN=0`)
 - **OCI Free-Tier Guard:** `zero_overage_compliant=True` | `scale_mode=CONSERVE_LOCAL_FIRST`
 
