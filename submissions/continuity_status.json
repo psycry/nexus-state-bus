@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-28T03:35:12Z",
-  "hours_since_operator": 58.2,
+  "generated_at": "2026-11-29T00:00:37Z",
+  "hours_since_operator": 78.63,
   "continuity": {
-    "mode": "AUTONOMOUS_CONTINUITY",
-    "force_local_only": false,
-    "max_cloud_burst": true
+    "mode": "DEEP_AUTONOMY_SAFE_MODE",
+    "force_local_only": true,
+    "max_cloud_burst": false
   },
   "systemd_units": {
     "nexus-state-bus.service": "active",
@@ -20,7 +20,7 @@
       "external_id": "SBIR-2026-CIVIC-SHELTER-01",
       "solicitation": "HHS-2027-ACL-NIDILRR-BISA-0308",
       "deadline": "2026-12-16",
-      "days_remaining": 18,
+      "days_remaining": 17,
       "ceiling_usd": 100000.0,
       "qa_status": "PASS"
     },
@@ -28,7 +28,7 @@
       "external_id": "NSF-SBIR-2026-AGENTIC-AI",
       "solicitation": "NSF 26-510",
       "deadline": "2027-03-04",
-      "days_remaining": 96,
+      "days_remaining": 95,
       "ceiling_usd": 305000.0,
       "qa_status": "PASS"
     }
