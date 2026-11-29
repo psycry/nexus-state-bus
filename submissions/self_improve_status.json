@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-29T00:03:42Z",
+  "generated_at": "2026-11-29T02:03:54Z",
   "ok": true,
   "returncode": 0,
   "repo": "/home/psycry/Projects/agent_smith",
-  "prefer": "local",
-  "gate_reason": "downgraded to local (force_local=True, scale_mode=CONSERVE_LOCAL_FIRST)",
+  "prefer": "agy",
+  "gate_reason": "offloading important code work to agy (0/3 today)",
   "agy_cli_available": true,
-  "agy_dispatched": false,
-  "agy_output_tail": "",
+  "agy_dispatched": true,
+  "agy_output_tail": "98) into focused helpers: `_fetch_remoteok_leads()`, `_fetch_github_oss_targets()`, `_fetch_grants_gov_leads()`, and `_fetch_grants_gov_detail()`.\n4. Add unit tests in `tests/` mocking `httpx.Client` for `fetchOpportunity` HTML-stripping + `awardCeiling` parsing and degraded-HTTP error logging.\n\n#### 4. Verification Plan (Post-Edit on `[ANTIGRAVITY_IDE]`)\n- Run `make test` in `/home/psycry/Projects/agent_smith` and `python -m py_compile engine/ingest.py`.\n- Run a targeted Grants.gov `fetchOpportunity` parse test verifying `synopsis_snippet` and `award_ceiling_usd` populate without `NameError`.",
   "cloud_runs_date": "2026-11-29",
-  "cloud_runs_today": 0,
+  "cloud_runs_today": 1,
   "max_cloud_per_day": 3,
   "phronarch_alpha_audit": {
-    "generated_at": "2026-11-29T00:04:10Z",
+    "generated_at": "2026-11-29T02:05:17Z",
     "api_url": "http://127.0.0.1:3000",
     "ok": true,
     "tokens_spent": 0,
@@ -261,13 +261,13 @@
     "iteration": {
       "ok": true,
       "verify_ok": true,
-      "diff_hash": "e3595556148204ac",
+      "diff_hash": "2773a6d703eddf4e",
       "scans": [
         {
           "repo": "agent_smith",
-          "python_files": 37,
+          "python_files": 38,
           "rust_files": 24,
-          "hotspots_found": 29,
+          "hotspots_found": 36,
           "top_hotspots": [
             {
               "file": "engine/ingest.py",
@@ -334,7 +334,7 @@
           "checks": [
             {
               "check": "py_compile",
-              "files": 37,
+              "files": 38,
               "ok": true,
               "returncode": 0,
               "output": ""
@@ -346,22 +346,22 @@
         "ok": true,
         "provider": "ollama",
         "model": "qwen2.5-coder:1.5b",
-        "latency_ms": 25596,
+        "latency_ms": 12244,
         "fallback_used": false
       },
-      "proposal_preview": "```python\n# Patch to reduce complexity and improve database separation\ndef ingest_lane1_fast_cashflow(self):\n    # Simplify logic to reduce branch nodes\n    if self.is_valid_cashflow():\n        # Simplify logic to reduce branch nodes\n      "
+      "proposal_preview": "```python\n# Patch to optimize ingest_lane1_fast_cashflow\ndef optimize_ingest_lane1_fast_cashflow(self):\n    # Reduce complexity by refactoring logic\n    # Example: Use a dictionary to map cashflow types to functions\n    cashflow_types = {\n "
     },
     "worktree_test": {
       "ok": true,
       "repo": "agent_smith",
       "branch": "hive/auto-wt-check",
       "verify": {
-        "repo": "smith-wt-wt-check-41260",
+        "repo": "smith-wt-wt-check-464238",
         "ok": true,
         "checks": [
           {
             "check": "py_compile",
-            "files": 37,
+            "files": 38,
             "ok": true,
             "returncode": 0,
             "output": ""
