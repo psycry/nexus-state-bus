@@ -1,18 +1,25 @@
 {
-  "schema_version": "lsa_v4.3",
-  "updated_at_utc": "2026-11-29T12:19:06Z",
-  "host_id": "AGENT_SMITH",
+  "schema_version": "lsa_v4.4.1",
+  "lsa_conformance_version": "v4.4.1",
+  "master_ledger_lsa_spec_version": "v4.4.1",
+  "spec_drift_warning": null,
+  "last_issued_task_id": "T-125",
+  "lease_authority": "THE-HIVE",
+  "fail_closed": true,
+  "updated_at_utc": "2026-11-29T12:24:46Z",
+  "host_id": "ANTIGRAVITY_IDE",
   "cycle_cut_policy": "FIFO_POP_AND_STOP",
   "headroom": {
     "ok": true,
-    "ram_used_pct": 22.44,
+    "lsa_conformance_version": "v4.4.1",
+    "ram_used_pct": 22.41,
     "max_ram_pct": 75.0,
-    "mem_avail_mb": 30983,
+    "mem_avail_mb": 30997,
     "mem_total_mb": 39950,
     "disk_path": "/",
     "disk_used_pct": 17.41,
     "max_disk_pct": 80.0,
-    "disk_free_gb": 767.64,
+    "disk_free_gb": 767.63,
     "single_node_profile": {
       "in_process_only": true,
       "new_oci_instances_allowed": 0,
@@ -22,38 +29,19 @@
   },
   "schema_verification": {
     "ok": true,
-    "table": "lsa_item_leases",
-    "verified_columns": [
-      "acquired_at",
-      "environment",
-      "expires_at",
-      "fencing_epoch",
-      "host_id",
-      "item_id",
-      "lease_status",
-      "updated_at"
-    ],
-    "remediated_columns": [],
-    "missing_columns": []
+    "authority": "THE-HIVE",
+    "fail_closed_remote_mode": true
   },
   "burst_queue": {
     "has_cycle_cut": true,
     "above_cut_count": 5,
-    "eligible_above_cut_count": 0,
+    "eligible_above_cut_count": 2,
     "below_cut_count": 2,
-    "ready_to_pop_and_stop": true,
-    "eligible_item_ids": []
+    "ready_to_pop_and_stop": false,
+    "eligible_item_ids": [
+      "T-124",
+      "T-125"
+    ]
   },
-  "leases": [
-    {
-      "item_id": "T-998-TEST",
-      "host_id": "ANTIGRAVITY_IDE",
-      "fencing_epoch": 8,
-      "lease_status": "RELEASED",
-      "expires_at": "2026-11-29 09:34:08.567491+00",
-      "updated_at": "2026-11-29 09:34:08.567491+00",
-      "environment": "ANTIGRAVITY_IDE",
-      "is_active": false
-    }
-  ]
+  "leases": []
 }
