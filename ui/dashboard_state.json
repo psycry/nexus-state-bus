@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T14:45:56Z",
+  "generated_at": "2026-11-29T14:49:56Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -123,6 +123,7 @@
     "T-131",
     "T-132",
     "T-133",
+    "T-134",
     "T-051",
     "T-052",
     "T-053",
@@ -918,6 +919,13 @@
       "timestamp": "2026-11-29 09:45",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Phronarch Embedded Alpaca Chart Ticker Buttons (`phronarch@581bbe6`): switched the ticker button strip inside `Alpaca 15m Chart` to call `setAlpacaChartSym(sym)` (updating the embedded chart inline) while keeping `Pop Out \u2197` and Market Model / watchlist triggers opening the floating window; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-134",
+      "timestamp": "2026-11-29 09:50",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Remove Alpaca `Reset Paper` Virtual Budget Input UI (`phronarch@dcca8c8`): removed `alpacaBudgetInput`, `alpacaResetting`, `resetAlpacaPaper`, and the `Cap: $... Clear` / `$[100] [Reset Paper]` controls from the Alpaca strip since Alpaca's API does not reset real paper account balances; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
