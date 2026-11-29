@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-11-29T18:23:17Z",
+  "timestamp": "2026-11-29T18:23:48Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
   "latest_milestone": "T-054",
   "status": "COMPLETED",
@@ -271,14 +271,11 @@
     "cycle_cut_policy": "FIFO_POP_AND_STOP",
     "burst_queue": {
       "has_cycle_cut": true,
-      "above_cut_count": 6,
-      "eligible_above_cut_count": 6,
+      "above_cut_count": 3,
+      "eligible_above_cut_count": 3,
       "below_cut_count": 2,
       "ready_to_pop_and_stop": false,
       "eligible_item_ids": [
-        "T-150",
-        "T-151",
-        "T-152",
         "T-147",
         "T-148",
         "T-149"
@@ -287,9 +284,9 @@
     "headroom": {
       "ok": true,
       "lsa_conformance_version": "v4.4.1",
-      "ram_used_pct": 26.02,
+      "ram_used_pct": 26.11,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 29553,
+      "mem_avail_mb": 29520,
       "mem_total_mb": 39950,
       "disk_path": "/",
       "disk_used_pct": 17.43,
