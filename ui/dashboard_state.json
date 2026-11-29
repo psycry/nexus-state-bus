@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T14:14:50Z",
+  "generated_at": "2026-11-29T14:16:51Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -118,6 +118,7 @@
     "T-126",
     "T-127",
     "T-128",
+    "T-129",
     "T-051",
     "T-052",
     "T-053",
@@ -878,6 +879,13 @@
       "timestamp": "2026-11-29 09:12",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Phronarch Dashboard Bento Grid Alignment, Uniform Chart Heights & Centered Popup Stock Chart Modal (`phronarch@08bf2aa`): fixed empty right-column Bento grid gaps across breakpoints (`lg:grid-cols-4` wrapper + `md:grid-cols-3` rankings row + `flex-1` stacked right sidebar), unified Alpaca Equity Curve & 15m Chart heights (`280px`) and Intelligence Grid (`320px`), and wired all equity ticker buttons/cards (`openStockModal`) to pop up the centered stock chart modal (`justify-center`) instead of loading only inline",
+      "status": "DONE"
+    },
+    {
+      "id": "T-129",
+      "timestamp": "2026-11-29 09:16",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phronarch `ChartComponent` Height Pin & In-Place `.setData()` Updates (`phronarch@7fc21ee`): pinned `style={{ height, minHeight: height }}` on `chartContainerRef` so Lightweight Charts never collapses to `0px`, kept `createChart(...)` in a structural `useEffect([height, showVolume])`, and moved candlestick/VWAP/band/volume `.setData(...)` + `priceLines` reconciliation into an in-place data `useEffect` instead of tearing down and recreating the chart on every 3s/10s poll; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
