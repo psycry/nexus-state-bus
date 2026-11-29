@@ -433,15 +433,15 @@ impl TaskRouter {
 - **2\. Cash Settlement & Availability Verification**: Verify full cash settlement and cleared buying power availability in the live account prior to arming live order execution.  
 - **3\. Live Execution Mode & Whole-Share Sizing Flags**: Transition environment configuration to `ALPACA_PAPER=false` and `LIVE_TRADING_ENABLED=true`, ensuring `ALPACA_SMALL_ACCOUNT_FLOOR=true` is active for strict whole-share order sizing on small balances.  
 - **4\. Settlement Guardrails & Limit Order Discipline**: Enforce strict T+1 cash settlement tracking to prevent Good Faith Violations (GFVs) alongside mandatory limit-order routing across all trades.  
-- **5\. Live API Key Staging & Environment Provisioning**: Agent Smith and Antigravity (agy) are instructed to ingest the Alpaca Live Trading API Key ID (`AKS3FHNXPQWVWI6XFPGOAHGRYM`) and Secret Key (`4kKujnP73jUrnRe6MVE3exTr9D44aWEKHu1MqhcWY9cs`) from the Credentials & Backup Codes section into Phronarch's local `.env` file immediately, while keeping `ALPACA_PAPER=true` and `LIVE_TRADING_ENABLED=false` (with `ALPACA_SMALL_ACCOUNT_FLOOR=true` staged) until the ACH funding transfer settles and is manually armed. (Status: Shelved until next laptop/terminal session due to mobile browser OAuth/Plaid session resets; paper safety gates remain active).
+- **5\. Live API Key Staging & Environment Provisioning**: Agent Smith and Antigravity (agy) are instructed to ingest the Alpaca Live Trading API Key ID (`[REDACTED_ALPACA_KEY_ID]`) and Secret Key (`[REDACTED_ALPACA_SECRET]`) from the Credentials & Backup Codes section into Phronarch's local `.env` file immediately, while keeping `ALPACA_PAPER=true` and `LIVE_TRADING_ENABLED=false` (with `ALPACA_SMALL_ACCOUNT_FLOOR=true` staged) until the ACH funding transfer settles and is manually armed. (Status: Shelved until next laptop/terminal session due to mobile browser OAuth/Plaid session resets; paper safety gates remain active).
 
 ---
 
 ## Credentials & Backup Codes
 
-- **Alpaca Backup Authenticator Code**: `a9dc9e8c-d87f-41e9-a1a0-220d758ad27d` (Added November 20, 2026\)  
-- **Alpaca Live Trading API Key ID**: `AKS3FHNXPQWVWI6XFPGOAHGRYM` (Added November 20, 2026\)  
-- **Alpaca Live Trading Secret Key**: `4kKujnP73jUrnRe6MVE3exTr9D44aWEKHu1MqhcWY9cs` (Added November 20, 2026\)
+- **Alpaca Backup Authenticator Code**: `[REDACTED_RECOVERY_CODE]` (Added November 20, 2026\)  
+- **Alpaca Live Trading API Key ID**: `[REDACTED_ALPACA_KEY_ID]` (Added November 20, 2026\)  
+- **Alpaca Live Trading Secret Key**: `[REDACTED_ALPACA_SECRET]` (Added November 20, 2026\)
 
 ---
 

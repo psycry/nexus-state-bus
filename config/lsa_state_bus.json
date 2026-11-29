@@ -1,0 +1,12 @@
+{
+  "lsa_conformance_version": "v4.4.1",
+  "lease_authority": "THE-HIVE",
+  "fail_closed": true,
+  "execution_lease_ttl_seconds": 1800,
+  "doc_checkpoint_ttl_seconds": 90,
+  "inbox_default_placement": "NEXT_BURST",
+  "inbox_folder_id": "1E4hwzS2-U6gecXd5XKwppDPFvWGFZ3vw",
+  "archives_folder_id": "1-YhtW4gy5MfS4hNL24neusUi2aTn6oSr",
+  "master_ledger_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
+  "lsa_spec_doc_id": "1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE"
+}

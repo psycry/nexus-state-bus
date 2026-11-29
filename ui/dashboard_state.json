@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T12:29:53Z",
+  "generated_at": "2026-11-29T12:39:36Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -110,6 +110,11 @@
     "T-118",
     "T-119",
     "T-120",
+    "T-121",
+    "T-122",
+    "T-123",
+    "T-124",
+    "T-125",
     "T-051",
     "T-052",
     "T-053",
@@ -814,6 +819,41 @@
       "timestamp": "2026-11-29 04:38",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Mirrored Updated Canonical Master Ledger Rules (Rule 1 [LSA Spec v4.3](https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit) Link & Rule 14 Zero Out-of-Band Patches) to GitHub State Bus (`psycry/nexus-state-bus`): upgraded `poll_bus.py` (`_hydrate_markdown_links`) so named Google Doc hyperlinks in Rule 1, Rule 14, and Notes are preserved verbatim across `INSTANT_TXT` syncs without escaping `[LOCK_STATUS]` tokens, added the canonical LSA Spec & Master Ledger links to `scripts/push_state_bus.sh` (`README.md`), and published to `psycry/nexus-state-bus` with a Rule 13 3-line `VERIFY` footer",
+      "status": "DONE"
+    },
+    {
+      "id": "T-121",
+      "timestamp": "2026-11-29 07:08",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Heterogeneous Cross-Family Adversarial Audit Gate (`hive@65e372d`, `agent_smith@41d1836` \u2014 LSA v4.4.1 Law 5 & Sec. 4): built `hive/adversarial_audit.py` + `engine/adversarial_audit.py` enforcing deterministic compiler/schema pre-flight checks (`0` tokens on failure) followed by clean-context 6-vector hostile audits with zero new paid API spend (`Claude <-> Gemini` via `agy_cli` in `[ANTIGRAVITY_IDE]`, `qwen2.5-coder:1.5b <-> deepseek-coder:1.3b` live on `THE-HIVE`, failing closed to `PENDING_REVIEW [AUDIT_PROVIDER_UNAVAILABLE]` rather than self-auditing or mocking)",
+      "status": "DONE"
+    },
+    {
+      "id": "T-122",
+      "timestamp": "2026-11-29 07:15",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Dead-Letter Poison-Pill Quarantine & Circuit-Breaker Hysteresis (`phronarch@e31e478`, `hive@dac5ca9`, `agent_smith@e2a4b4b` \u2014 LSA v4.4.1 Law 2 & Sec. 7.5): built `execution/src/poison_quarantine.ts` and `hive/quarantine.py` decoupling `EXTERNAL_POISON_PILL` payloads into SQLite/Redis/JSONL dead-letter sinks across Phronarch scout feeds, Hive JSON-RPC, and Agent Smith mesh handoffs while enforcing 3-state `CLOSED -> OPEN -> HALF_OPEN -> CLOSED` dwell + exponential anti-oscillation hysteresis on intrinsic code regressions",
+      "status": "DONE"
+    },
+    {
+      "id": "T-123",
+      "timestamp": "2026-11-29 07:22",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Single-Authority Leases, Revision-CAS Doc Sync, `PLACEMENT` Inbox Drain & Deploy Mutex (`agent_smith@193e6d1` \u2014 LSA v4.4.1 Sec. 5 & Rule 8): hardened `engine/lsa_leases.py` + `engine/ledger_lock.py` enforcing `THE-HIVE` as sole fail-closed lease/sequence authority over `the-hive-cf`, 2-3s `writeControl.requiredRevisionId` Google Doc checkpoints (`90s` crash-TTL), `[EOF_READY]` `Nexus State Bus Inbox` draining (`>15s` age, SHA-256 deduped, defaulting missing `PLACEMENT` headers to `NEXT_BURST`, monotonic ID minting), UTC SQL migration validation, `scope:shared/contracts`, and `lease:deploy:<service>` mutex (`10/10` live `THE-HIVE` tests PASS)",
+      "status": "DONE"
+    },
+    {
+      "id": "T-124",
+      "timestamp": "2026-11-29 07:26",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Idempotency Keys & Compensating Guards on Irreversible Broker Ports (`phronarch@5f8bc7e` \u2014 LSA v4.4.1 Sec. 7): built `execution/src/broker_idempotency.ts` enforcing deterministic `client_order_id` + 31-bit Kraken `userref` idempotency keys, pre-commit `broker_idempotency_ledger` invariant locks, and explicit ambiguous-timeout cancel/adopt compensating transitions across all Alpaca and CCXT Kraken/Coinbase execution ports",
+      "status": "DONE"
+    },
+    {
+      "id": "T-125",
+      "timestamp": "2026-11-29 07:32",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Reactive LSA Spec-Drift Telemetry, Credential Redaction & `v4.4.1` Conformance Attestation: added `config/lsa_state_bus.json` (`lsa_conformance_version: \"v4.4.1\"`), exposed `lsaConformance` (`SPEC_DRIFT` detector) on Phronarch `/health` + `/status` and `engine.lsa_leases`, updated active runtime/lease references to `v4.4.1`, scrubbed historical plaintext Alpaca credentials from `nexus-state-bus/archives/`, and verified `verify_zero_plaintext_credentials` (`0` leaks)",
       "status": "DONE"
     },
     {
