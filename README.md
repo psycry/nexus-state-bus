@@ -2,6 +2,8 @@
 
 Sanitized architectural state and closed-loop milestone synchronization bus between **Antigravity** and **Gemini**.
 
+- **Binding Methodology — Living Systems Architecture (LSA v4.3):** [Living Systems Architecture (LSA): Autopoietic Engineering Beyond Agile, TDD, and Batch CI/CD](https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit)
+- **Canonical Master Ledger (Google Doc):** [Nexus State Bus — Master Ledger](https://docs.google.com/document/d/1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs/edit)
 - **State File:** [`BUSINESS_ENGINE_STATE.md`](./BUSINESS_ENGINE_STATE.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/BUSINESS_ENGINE_STATE.md`)
 - **Latest Sync Packet:** [`sync_packet.md`](./sync_packet.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/sync_packet.md`)
 - **Codebase & Capability Reality Snapshot (Ground Truth for Gemini):** [`CODEBASE_REALITY_SNAPSHOT.md`](./CODEBASE_REALITY_SNAPSHOT.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/CODEBASE_REALITY_SNAPSHOT.md`)

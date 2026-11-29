@@ -1,7 +1,7 @@
 # 📡 Antigravity <-> Gemini Sync Packet (`sync_packet.md`)
 
-- **Timestamp:** `2026-11-29T09:35:43Z`
-- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `103`)
+- **Timestamp:** `2026-11-29T09:38:17Z`
+- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `104`)
 - **System Status:** `ONLINE` (`agent-smith-pgvector` healthy on `:5432`, `claw-mcp-server` v0.2.0 + `models/gemini-embedding-001` 768-dim active, `nexus-state-bus.service` polling, `agent-smith-dashboard.service` active on `http://127.0.0.1:8787`, **\$0.00** contracted revenue — **Unsubmitted SBIR Ceilings: \$405,000.00** / **Uncontracted SOW Placeholders: \$20,500.00**)
 - **Public State Bus Endpoints:**
   - `https://raw.githubusercontent.com/psycry/nexus-state-bus/main/MASTER_LEDGER_FEEDBACK.json`
@@ -18,7 +18,7 @@
 
 ## 1. Recent Milestone Completions
 
-- **`T-119`** (Phase 6 — `2026-11-29 04:35`): `[ANTIGRAVITY_IDE]` `HUM-MIDI-DSP-2026-03` Architectural Spec, CLI Demo & `SBIR-2026-CIVIC-SHELTER-01` Readiness Audit: authored `submissions/HUM-MIDI-DSP-2026-03_ARCHITECTURAL_SPEC.md` (`$18,500` 3-milestone SOW + `<10 ms` zero-alloc CPAL -> `AudioRingBuffer` -> `YinPitchDetector` -> 14-Bit `MidiMapper` + `summarize_contour_prompt`), verified `claw-mcp-server/src/bin/humsynth_demo.rs` (`ok: true`, MIDI `[69, 72, 76]`), re-verified `HHS-2027-ACL-NIDILRR-BISA-0308` (`ID 363966`) live on Grants.gov (`docType: "forecast"`, `$100,000` ceiling, `4/4 QA PASS`), and pruned stale Keep item $\rightarrow$ **`DONE`**
+- **`T-120`** (Phase 6 — `2026-11-29 04:38`): `[ANTIGRAVITY_IDE]` Mirrored Updated Canonical Master Ledger Rules (Rule 1 [LSA Spec v4.3](https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit) Link & Rule 14 Zero Out-of-Band Patches) to GitHub State Bus (`psycry/nexus-state-bus`): upgraded `poll_bus.py` (`_hydrate_markdown_links`) so named Google Doc hyperlinks in Rule 1, Rule 14, and Notes are preserved verbatim across `INSTANT_TXT` syncs without escaping `[LOCK_STATUS]` tokens, added the canonical LSA Spec & Master Ledger links to `scripts/push_state_bus.sh` (`README.md`), and published to `psycry/nexus-state-bus` with a Rule 13 3-line `VERIFY` footer $\rightarrow$ **`DONE`**
 - **`T-051`** (`phronarch` — `P1`): Verify & commit `[SPOT_GUARD]` multi-exchange patch (`coinbase`/`kraken`/`binanceus` + `MARGIN_TRADING_ENABLED`), run `npx tsc --noEmit` + `verify_t040.ts`, and log local vs. A1 deployment diff $\rightarrow$ **`DONE`**
 - **`T-052`** (`agent_smith` — `P1`): Pre-flight verify all 4 staged packages (`MCP-RUST-ORCH-2026-01`, `QUANT-STREAM-OFI-2026-02`, `SBIR-2026-CIVIC-SHELTER-01` due `12/16/2026`, `NSF-SBIR-2026-AGENTIC-AI`) & upstream PR wedge issue states (`HTTP 200` / still open) into a 1-page operator review checklist $\rightarrow$ **`DONE`**
 - **`T-053`** (`agent_smith` — `P2`): Add regression tests for `router_bridge.py` + `discord`/`agent.rs` conversational fallback & plain-text unwrapping so raw JSON never leaks to Discord C2 $\rightarrow$ **`DONE`**
