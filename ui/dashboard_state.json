@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T14:27:13Z",
+  "generated_at": "2026-11-29T14:40:18Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -121,6 +121,7 @@
     "T-129",
     "T-130",
     "T-131",
+    "T-132",
     "T-051",
     "T-052",
     "T-053",
@@ -902,6 +903,13 @@
       "timestamp": "2026-11-29 09:26",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Phronarch SEC Filings `W(f,t)` Inline Modal Inspector (`phronarch@9192ad3`): extracted `renderFilingInspectorPanel()` and removed the premature `setStockModalSym(null)` close so clicking `SEC Filings W(f,t)` inside the Stock Chart Modal renders SEC EDGAR Form 4 / 13F / 13D Bayesian credibility `W(f,t)` & `S(i,t)` telemetry directly inside the popup; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-132",
+      "timestamp": "2026-11-29 09:40",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Phronarch Crypto Equity Curve, Clickable Crypto Popouts & Non-Blackout Floating Window (`phronarch@e859f06`): added `crypto_equity_snapshots` + `GET /crypto/history` (`1D`/`1W` `AreaChart` alongside `Intelligence Grid` 1m chart), extended `GET /api/market/chart` and `openStockModal` to support crypto pairs (`BTC/USD`, `ETH/USD`, etc.) with clickable `All Crypto Market Model` cards & `Pop Out \u2197`, and replaced the dark `bg-black/75` modal backdrop with a `pointer-events-none` overlay so the floating chart window sits over the live dashboard without blacking it out; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
