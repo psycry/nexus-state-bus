@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T14:51:09Z",
+  "generated_at": "2026-11-29T14:55:17Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -124,6 +124,7 @@
     "T-132",
     "T-133",
     "T-134",
+    "T-135",
     "T-051",
     "T-052",
     "T-053",
@@ -926,6 +927,13 @@
       "timestamp": "2026-11-29 09:50",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Remove Alpaca `Reset Paper` Virtual Budget Input UI (`phronarch@dcca8c8`): removed `alpacaBudgetInput`, `alpacaResetting`, `resetAlpacaPaper`, and the `Cap: $... Clear` / `$[100] [Reset Paper]` controls from the Alpaca strip since Alpaca's API does not reset real paper account balances; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-135",
+      "timestamp": "2026-11-29 09:55",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Clickable Crypto Open Positions Symbols (`phronarch@b002719`): made the crypto ticker label inside the Open Positions card a clickable `openStockModal(pos.symbol)` button (`BTC \u2197`, `ETH \u2197`, etc.) opening the floating popout chart; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
