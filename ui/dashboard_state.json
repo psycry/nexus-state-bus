@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T15:40:57Z",
+  "generated_at": "2026-11-29T15:42:34Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -129,6 +129,7 @@
     "T-138",
     "T-139",
     "T-140",
+    "T-141",
     "T-051",
     "T-052",
     "T-053",
@@ -966,6 +967,13 @@
       "timestamp": "2026-11-29 10:40",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Alpaca Embedded Chart Reload & Crypto Traded-Asset Button Strip (`phronarch@68c5ddd`): split `/alpaca/bars/:symbol` into its own fast `useEffect` (clearing stale bars immediately on ticker switch instead of waiting on `/alpaca/market`), added `key={alpacaChartSym}` and `key={selectedChartSymbol}` on embedded `ChartComponent`s so price/time scales snap cleanly on ticker switch, and replaced the Crypto `<select>` dropdown with a live button strip populated from tracked + held crypto assets; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-141",
+      "timestamp": "2026-11-29 10:42",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Custom Crypto Symbol Support in Manual Ticket (`phronarch@7845a95`): removed `<datalist>` dropdown from the Manual Crypto Ticket input so it accepts any free-form ticker, and added live CCXT `fetchTicker(sym)` fallback in `POST /crypto/manual-buy` so arbitrary crypto pairs not in the pre-tracked `prices` map can be priced and bought immediately; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
