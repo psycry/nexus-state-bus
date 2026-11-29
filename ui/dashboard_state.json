@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T15:18:26Z",
+  "generated_at": "2026-11-29T15:22:19Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -126,6 +126,7 @@
     "T-134",
     "T-135",
     "T-137",
+    "T-138",
     "T-051",
     "T-052",
     "T-053",
@@ -942,6 +943,13 @@
       "timestamp": "2026-11-29 10:17",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Consistent Liquidate Buttons & Equity Curve Hover Tooltips (`phronarch@232b2c8`): aligned Liquidate grid to `Alpaca`, `Alpaca+Portfolio`, `Crypto`, `Crypto+Portfolio`, `All`, `All+Portfolio`, `Cancel`, and added Recharts `<Tooltip />` scrubbing value + P&L readout on both Alpaca and Crypto Equity Curves; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-138",
+      "timestamp": "2026-11-29 10:22",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Crypto Manual Buy Ticket (`phronarch@f33e6de`): added `POST /crypto/manual-buy` (supporting `BTC` or `BTC/USD`, `$` notional, `SWING`/`SCALP` strategy, fee-adjusted `OBSERVER` fills and `LIVE` CCXT market buys) and rendered the matching Manual Ticket bar inside the Crypto Open Positions card with symbol autocomplete, `$` input, strategy selector, and inline confirmation banner; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
