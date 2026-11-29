@@ -7,15 +7,15 @@
   "last_issued_task_id": "T-145",
   "lease_authority": "THE-HIVE",
   "fail_closed": true,
-  "updated_at_utc": "2026-11-29T17:13:27Z",
+  "updated_at_utc": "2026-11-29T17:15:20Z",
   "host_id": "ANTIGRAVITY_IDE",
   "cycle_cut_policy": "FIFO_POP_AND_STOP",
   "headroom": {
     "ok": true,
     "lsa_conformance_version": "v4.4.1",
-    "ram_used_pct": 24.06,
+    "ram_used_pct": 24.11,
     "max_ram_pct": 75.0,
-    "mem_avail_mb": 30338,
+    "mem_avail_mb": 30317,
     "mem_total_mb": 39950,
     "disk_path": "/",
     "disk_used_pct": 17.43,
@@ -35,14 +35,12 @@
     "fail_closed_remote_mode": true
   },
   "burst_queue": {
-    "has_cycle_cut": true,
-    "above_cut_count": 1,
-    "eligible_above_cut_count": 1,
-    "below_cut_count": 2,
+    "has_cycle_cut": false,
+    "above_cut_count": 2,
+    "eligible_above_cut_count": 0,
+    "below_cut_count": 0,
     "ready_to_pop_and_stop": false,
-    "eligible_item_ids": [
-      "T-145"
-    ]
+    "eligible_item_ids": []
   },
   "leases": []
 }
