@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-29T02:05:17Z",
+  "generated_at": "2026-11-29T04:05:10Z",
   "api_url": "http://127.0.0.1:3000",
   "ok": true,
   "tokens_spent": 0,
-  "active_regime": "TREND",
+  "active_regime": "CHOP",
   "total_weights": 60,
   "sampled_weights": 23,
-  "shadow_signals_count": 270,
+  "shadow_signals_count": 275,
   "bottom_quartile": [
     {
       "edge_id": "volatility_parity",
@@ -16,7 +16,8 @@
       "sample_count": 26,
       "win_count": 6,
       "last_reward_bps": -29.356,
-      "updated_at": "2026-11-28 09:03:11"
+      "updated_at": "2026-11-28T09:03:11.000Z",
+      "environment": "AGY_A1"
     },
     {
       "edge_id": "regime_filter",
@@ -26,7 +27,8 @@
       "sample_count": 24,
       "win_count": 5,
       "last_reward_bps": -49.518,
-      "updated_at": "2026-11-28 08:44:41"
+      "updated_at": "2026-11-28T08:44:41.000Z",
+      "environment": "AGY_A1"
     },
     {
       "edge_id": "volatility_parity",
@@ -36,7 +38,8 @@
       "sample_count": 24,
       "win_count": 5,
       "last_reward_bps": -49.518,
-      "updated_at": "2026-11-28 08:44:41"
+      "updated_at": "2026-11-28T08:44:41.000Z",
+      "environment": "AGY_A1"
     },
     {
       "edge_id": "mtf_alignment",
@@ -46,7 +49,8 @@
       "sample_count": 6,
       "win_count": 2,
       "last_reward_bps": 22.603,
-      "updated_at": "2026-11-27 22:13:42"
+      "updated_at": "2026-11-27T22:13:42.000Z",
+      "environment": "AGY_A1"
     },
     {
       "edge_id": "oversold_rsi_dip",
@@ -56,7 +60,8 @@
       "sample_count": 8,
       "win_count": 2,
       "last_reward_bps": -49.518,
-      "updated_at": "2026-11-28 08:44:41"
+      "updated_at": "2026-11-28T08:44:41.000Z",
+      "environment": "AGY_A1"
     },
     {
       "edge_id": "swing_4h_trend",
@@ -66,10 +71,21 @@
       "sample_count": 7,
       "win_count": 3,
       "last_reward_bps": 22.603,
-      "updated_at": "2026-11-27 22:13:42"
+      "updated_at": "2026-11-27T22:13:42.000Z",
+      "environment": "AGY_A1"
     }
   ],
   "failure_modes_by_lane_sha_regime": [
+    {
+      "strategyLane": "CORE_REGIME",
+      "gitSha": "2d1d118",
+      "regime": "TREND",
+      "signals": 5,
+      "liveSignals": 0,
+      "shadowSignals": 5,
+      "avgNetRewardBps": null,
+      "losingSignals": 0
+    },
     {
       "strategyLane": "CORE_REGIME",
       "gitSha": "68c20ae",
