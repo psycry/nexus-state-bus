@@ -1,13 +1,13 @@
 {
   "schema_version": "lsa_v4.3",
-  "updated_at_utc": "2026-11-29T08:51:06Z",
-  "host_id": "AGENT_SMITH",
+  "updated_at_utc": "2026-11-29T08:51:17Z",
+  "host_id": "ANTIGRAVITY_IDE",
   "cycle_cut_policy": "FIFO_POP_AND_STOP",
   "headroom": {
     "ok": true,
-    "ram_used_pct": 17.39,
+    "ram_used_pct": 17.42,
     "max_ram_pct": 75.0,
-    "mem_avail_mb": 33004,
+    "mem_avail_mb": 32991,
     "mem_total_mb": 39950,
     "disk_path": "/",
     "disk_used_pct": 17.4,
