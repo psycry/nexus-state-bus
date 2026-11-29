@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-11-29T08:50:48Z",
+  "timestamp": "2026-11-29T08:51:01Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
   "latest_milestone": "T-054",
   "status": "COMPLETED",
@@ -244,14 +244,14 @@
     },
     "headroom": {
       "ok": true,
-      "ram_used_pct": 17.09,
+      "ram_used_pct": 17.37,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 33123,
+      "mem_avail_mb": 33010,
       "mem_total_mb": 39950,
       "disk_path": "/",
       "disk_used_pct": 17.4,
       "max_disk_pct": 80.0,
-      "disk_free_gb": 767.69,
+      "disk_free_gb": 767.68,
       "single_node_profile": {
         "in_process_only": true,
         "new_oci_instances_allowed": 0,
