@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T01:03:45Z",
+  "generated_at": "2026-11-29T01:04:12Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -575,13 +575,6 @@
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Daytime Live-Tape Forensics (`09:08Z\u201317:20Z`, Alpaca `+2.05%` peak / `+0.94%` live alpha vs SPY) & Deep-Dive v4 + Scout ASN-403 Fix: (1) Fixed `T-074` `alpha^2` double-EWMA bug (`3,200`-trade -> true `30\u201350`-trade half-life), deferred live trade attribution until `closeTrade`, and ran live `t089_edge_weights_recal_v4` (`mtf_alignment -> 1.21x`, `lane_half_kelly -> 1.23x`, `oversold_rsi_dip -> 0.88x`); (2) Blocked `SWING`+`SCALP` same-symbol stacking (`#95+#96 ETH` fix), stamped crypto cooldown at EXIT with `45m`/`3h` 2-loss circuit breaker, tightened severe-selloff altcoin waterfall & BTC RSI<=24 gates; (3) Accelerated monitor loop `10s -> 3s`, guarded `BREAKEVEN_GUARD` against crystallizing fee losses (`#93 BTC` fix), added neutral-TFI anti-flicker + `-0.18%` gate to `BBO_QUEUE_COLLAPSE` (`#94 ETH` fix); (4) Added explicit Alpaca `ENTRY SKIPPED` reasons + `/alpaca/market` quote-mid fallback (`SETH` `$46.93` verified live), fixed `sync_ledger.py` Python 3.9 `__future__.annotations` + rebase auto-push (`8ffdafb` verified), and added Reddit OAuth `client_credentials` + unauthenticated cloud-ASN `403` skip/circuit-breaker in `scout/main.go`",
       "status": "DONE"
-    },
-    {
-      "id": "T-109",
-      "timestamp": "2026-11-28 19:52",
-      "phase": "Phase 6",
-      "description": "`[ANTIGRAVITY_IDE]` Mandatory Carbon-High 6-Vector Read-Only Pre-Execution Audit (`submissions/T-109_PRE_EXECUTION_AUDIT.md`): calibrated 4-tier bankroll/fractional RTH `day` limit rules for `$99.97` `PA3EWBDW6`, reconciled `T-103` 2-tier UI + `/liquidate-all` Alpaca bug + `T-106`/`T-108` orthogonal `strategy_lane x sleeve`, flagged `THE-HIVE` `94%` `/` disk blocker (`T-090` Phase A0), resolved Alpaca FIFO split/wash-sale hazard, & mirrored `2026-11-27` Drive backup to `psycry/nexus-state-bus/archives/`",
-      "status": "AWAITING_APPROVAL"
     },
     {
       "id": "T-051",
