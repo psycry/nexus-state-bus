@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T17:15:47Z",
+  "generated_at": "2026-11-29T17:20:29Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -134,6 +134,7 @@
     "T-143",
     "T-144",
     "T-145",
+    "T-146",
     "T-051",
     "T-052",
     "T-053",
@@ -1006,6 +1007,13 @@
       "timestamp": "2026-11-29 12:12",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Two-Stage Quant Meta-Learner (`execution/src/meta_learner.ts`, `ensemble.ts`, `db.ts`, `ops_governance.ts`, `index.ts`, `App.tsx` \u2014 `phronarch@62b083b`): (1) Built Stage-1 Online Bayesian Kalman-Laplace Contextual Logistic Model (`196` posterior $(\\mu_{i,m}, \\sigma_{i,m}^2)$ states across 28 indicators \u00d7 7 standardized market contexts `[bias, adx, atr, rvol, friction, sessionLiquidity, macroBreadth]`, MacKay variance moderation $\\kappa(\\sigma_z^2) = 1/\\sqrt{1 + \\frac{\\pi}{8}\\sigma_z^2}$, and $1/\\sqrt{N_{\\text{cluster}}}$ simultaneous-bar correlation de-weighting); (2) Built Stage-2 Purged + Embargoed Walk-Forward Depth-3 Gradient Boosted Decision Tree Meta-Labeler (`30m` purge/embargo gap, training-only quantile thresholds, L2 leaf Hessian regularization, and 4-way OOS promotion gate requiring beat over BOTH Stage-1 AND Naive 50/50 baseline + Sharpe >= 0.50 + >= 75% 200-iteration paired bootstrap confidence); (3) Auto-migrated `edge_signals.context_json`, warm-started Stage 1 & Stage 2 from historical resolved signals on boot + 2h periodic OOS sweep + `POST /ops/retrain-meta`, and rendered live Stage-1/Stage-2 Meta-Learner Scoreboards in `App.tsx`; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-146",
+      "timestamp": "2026-11-29 12:20",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Clickable Crypto Headline Chart Popouts, Dynamic Altcoin Routing & Alpaca Stock News Persistence (`phronarch@03bde33`): (1) Wired crypto badges inside `Market Headlines & Catalyst Stream` (`App.tsx`) to `openStockModal(h.symbol)` (`SYM \u2197`) with live CCXT `fetchOHLCV` fallback in `GET /api/market/chart` so any crypto coin badge pops open its live candlestick chart; (2) Expanded `symbolMap` to 30+ specific altcoins ordered ahead of `BTC/USD` + dynamic `dynamicCryptoUniverseState` ticker matching and persisted crypto headlines before Hold-Buying/cooldown gates; (3) Added boot + 15m `syncHeldAndWatchlistAlpacaHeadlines()` persisting Alpaca `/v1beta1/news` articles for held & tracked equities (`AAPL`, `META`, `MSFT`, `NVDA`, `TSLA`, watchlist) into SQLite `headlines` (`80`-row stream window) and updated the `TRADED` filter tab to include held/traded portfolio assets; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
