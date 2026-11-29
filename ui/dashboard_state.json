@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-29T15:36:19Z",
+  "generated_at": "2026-11-29T15:40:00Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -128,6 +128,7 @@
     "T-137",
     "T-138",
     "T-139",
+    "T-140",
     "T-051",
     "T-052",
     "T-053",
@@ -958,6 +959,13 @@
       "timestamp": "2026-11-29 10:34",
       "phase": "Phase 6",
       "description": "`[ANTIGRAVITY_IDE]` Indicator Weights & Sizing Multipliers Dashboard Card (`phronarch@2b3895b`): exposed `edgeDetails` (`weight`, `win_count`, `sample_count`, `ewma_net_bps`) inside `/status` `adaptiveEdges` and rendered the full-width **Indicator Weights & Sizing Multipliers** Bento card showing every indicator's EWMA weight (`0.20x\u20132.00x`), win rate, EWMA net reward (bps), Half-Kelly adaptive multiplier, Crypto/Alpaca streak tiers, strategy lane weights, and Drawdown Governor scales; deployed & verified on `THE-HIVE`",
+      "status": "DONE"
+    },
+    {
+      "id": "T-140",
+      "timestamp": "2026-11-29 10:40",
+      "phase": "Phase 6",
+      "description": "`[ANTIGRAVITY_IDE]` Alpaca Embedded Chart Reload & Crypto Traded-Asset Button Strip (`phronarch@68c5ddd`): split `/alpaca/bars/:symbol` into its own fast `useEffect` (clearing stale bars immediately on ticker switch instead of waiting on `/alpaca/market`), added `key={alpacaChartSym}` and `key={selectedChartSymbol}` on embedded `ChartComponent`s so price/time scales snap cleanly on ticker switch, and replaced the Crypto `<select>` dropdown with a live button strip populated from tracked + held crypto assets; deployed & verified on `THE-HIVE`",
       "status": "DONE"
     },
     {
