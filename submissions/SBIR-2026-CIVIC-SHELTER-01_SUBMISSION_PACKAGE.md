@@ -12,10 +12,10 @@
 - **Grant Award Ceiling:** `\$100,000.00` (Award Floor: `\$95,000.00`; 6-Month Phase I Execution; 11 Expected Awards; No Cost Sharing)
 - **Close Date:** 12/16/2026 (Estimated Application Response Date; Estimated Synopsis Posting Date: 10/16/2026)
 - **Full Technical Dossier:** [`dossiers/HIGH_TICKET_GRANT_RFP/SBIR-2026-CIVIC-SHELTER-01.md`](../dossiers/HIGH_TICKET_GRANT_RFP/SBIR-2026-CIVIC-SHELTER-01.md)
-- **Package Status:** `STAGED_LIVE_SOLICITATION_T034`
+- **Package Status:** `STAGED_LIVE_SOLICITATION_T034` (`Re-verified 2026-11-29 via T-119: Grants.gov docType="forecast", hasSynopsis=false, $100,000 ceiling intact`)
 
 > [!NOTE]
-> All solicitation metadata (`HHS-2027-ACL-NIDILRR-BISA-0308`, Grants.gov ID `363966`, `$100,000` ceiling, `$95,000` floor, 6-month period, 11 awards, contact Brian Bard, and `12/16/2026` estimated response date) was verified directly from the live Grants.gov `fetchOpportunity` API on `2026-11-05` (`T-034`). Because this notice is currently in `forecasted` status on Grants.gov, confirm the final posted NOFO package and exact submission deadline on Grants.gov once the synopsis transitions from `forecasted` to `posted`.
+> All solicitation metadata (`HHS-2027-ACL-NIDILRR-BISA-0308`, Grants.gov ID `363966`, `$100,000` ceiling, `$95,000` floor, 6-month period, 11 awards, contact Brian Bard, and `12/16/2026` estimated response date) was verified directly from the live Grants.gov `fetchOpportunity` API on `2026-11-05` (`T-034`) and re-verified live on `2026-11-29` (`T-119`, `docType: "forecast"`, `hasSynopsis: false`). Because this notice remains in `forecast` status on Grants.gov (`17` days before estimated `12/16/2026` window), confirm the final posted NOFO package and exact submission deadline on Grants.gov once the synopsis transitions from `forecast` to `posted`.
 
 ---
 
