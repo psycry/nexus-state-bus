@@ -1,13 +1,13 @@
 {
   "schema_version": "lsa_v4.3",
-  "updated_at_utc": "2026-11-29T08:44:26Z",
+  "updated_at_utc": "2026-11-29T08:50:54Z",
   "host_id": "AGENT_SMITH",
   "cycle_cut_policy": "FIFO_POP_AND_STOP",
   "headroom": {
     "ok": true,
-    "ram_used_pct": 17.22,
+    "ram_used_pct": 17.33,
     "max_ram_pct": 75.0,
-    "mem_avail_mb": 33070,
+    "mem_avail_mb": 33027,
     "mem_total_mb": 39950,
     "disk_path": "/",
     "disk_used_pct": 17.4,
@@ -37,24 +37,21 @@
     "missing_columns": []
   },
   "burst_queue": {
-    "has_cycle_cut": true,
-    "above_cut_count": 5,
-    "eligible_above_cut_count": 2,
-    "below_cut_count": 2,
+    "has_cycle_cut": false,
+    "above_cut_count": 2,
+    "eligible_above_cut_count": 0,
+    "below_cut_count": 0,
     "ready_to_pop_and_stop": false,
-    "eligible_item_ids": [
-      "T-110",
-      "T-045"
-    ]
+    "eligible_item_ids": []
   },
   "leases": [
     {
       "item_id": "T-998-TEST",
       "host_id": "ANTIGRAVITY_IDE",
-      "fencing_epoch": 4,
+      "fencing_epoch": 6,
       "lease_status": "RELEASED",
-      "expires_at": "2026-11-29 08:41:38.002535+00",
-      "updated_at": "2026-11-29 08:41:38.002535+00",
+      "expires_at": "2026-11-29 08:46:26.819909+00",
+      "updated_at": "2026-11-29 08:46:26.819909+00",
       "environment": "ANTIGRAVITY_IDE",
       "is_active": false
     }
