@@ -1,6 +1,6 @@
 # 📡 Antigravity <-> Gemini Sync Packet (`sync_packet.md`)
 
-- **Timestamp:** `2026-11-29T02:35:41Z`
+- **Timestamp:** `2026-11-29T03:14:59Z`
 - **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `85`)
 - **System Status:** `ONLINE` (`agent-smith-pgvector` healthy on `:5432`, `claw-mcp-server` v0.2.0 + `models/gemini-embedding-001` 768-dim active, `nexus-state-bus.service` polling, `agent-smith-dashboard.service` active on `http://127.0.0.1:8787`, **\$0.00** contracted revenue — **Unsubmitted SBIR Ceilings: \$405,000.00** / **Uncontracted SOW Placeholders: \$20,500.00**)
 - **Public State Bus Endpoints:**
@@ -18,7 +18,7 @@
 
 ## 1. Recent Milestone Completions
 
-- **`T-109`** (Phase 6 — `2026-11-28 21:23`): `[ANTIGRAVITY_IDE]` Completed & deployed all of **Phase A (`A0 -> A4`: `T-090, T-093, T-091, T-092, T-106, T-094, T-095, T-097, T-099, T-101, T-103`)** per locked `PLAN.md` `v2.3` (`R1–R8`) (`phronarch` `391f5b6`, `agent_smith` `eff81a3`, `13/13` Phronarch suites + `40/40` Python + `13/13` Rust suites PASS, deployed live on `THE-HIVE`); ready for `Phase B` (`filings_intel.db` 3–5 yr backfill) $\rightarrow$ **`PHASE_A_DONE`**
+- **`T-109`** (Phase 6 — `2026-11-28 22:14`): `[ANTIGRAVITY_IDE]` Completed & deployed **Phase A (`A0 -> A4`)** (`phronarch` `391f5b6`) and **Phase B (Decoupled SEC Filing Sidecar & 5-Yr Backfill)** (`phronarch` `2d1d118`): built `filings_intel/` writing exclusively to `/mnt/phronarch-data/filings_intel/filings_intel.db` (`50.5 MB` WAL, `busy_timeout=5000`, Rule 9 `environment` auto-remediation), `R7` shared `6 req/s` Redis SEC EDGAR token bucket + fail-closed `SEC_EDGAR_USER_AGENT`, point-in-time `cusip_cik_ticker_map` (`10,472` symbols + delisted `terminal_price`), Form 4 / concentrated 13F (`7/8` qualified, `80` quarters, `3,624` snapshots) / Schedule 13D parsers (`502` events, `0` look-ahead violations), 90d `10%+` owner dedup, `237,446` `adjustment=all` SIP daily bars, Two-Tier Bayesian `W(f,t)`, `186` daily `S(i,t)` Redis keys (`36h` TTL, `1.0x` shadow), daily `phronarch-filings-intel.timer`, and `T-090` `zstd` OCI backup verify (`14/14` TS + `5/5` `filings_intel` + `41/41` Python + `13/13` Rust PASS); ready for `Phase C` $\rightarrow$ **`PHASE_B_DONE`**
 - **`T-051`** (`phronarch` — `P1`): Verify & commit `[SPOT_GUARD]` multi-exchange patch (`coinbase`/`kraken`/`binanceus` + `MARGIN_TRADING_ENABLED`), run `npx tsc --noEmit` + `verify_t040.ts`, and log local vs. A1 deployment diff $\rightarrow$ **`DONE`**
 - **`T-052`** (`agent_smith` — `P1`): Pre-flight verify all 4 staged packages (`MCP-RUST-ORCH-2026-01`, `QUANT-STREAM-OFI-2026-02`, `SBIR-2026-CIVIC-SHELTER-01` due `12/16/2026`, `NSF-SBIR-2026-AGENTIC-AI`) & upstream PR wedge issue states (`HTTP 200` / still open) into a 1-page operator review checklist $\rightarrow$ **`DONE`**
 - **`T-053`** (`agent_smith` — `P2`): Add regression tests for `router_bridge.py` + `discord`/`agent.rs` conversational fallback & plain-text unwrapping so raw JSON never leaks to Discord C2 $\rightarrow$ **`DONE`**

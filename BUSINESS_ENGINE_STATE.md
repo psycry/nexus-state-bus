@@ -2,7 +2,7 @@
 
 > **Entity:** Digital Nomad LLC  
 > **Primary Operator:** PsyCry (Jasper)  
-> **Last Updated:** 2026-11-28 21:23 EST  
+> **Last Updated:** 2026-11-28 22:14 EST  
 > **Operational Mandate:** Read `BUSINESS_ENGINE_STATE.md` and `gemini_inbox.md` at the start of every workflow, verify `poll_bus.py` (`nexus-state-bus.service`) is actively polling the published Google Doc ledger and syncing state packets to `psycry/nexus-state-bus`, automatically update `BUSINESS_ENGINE_STATE.md`, `sync_packet.md`, and `gemini_inbox.md` whenever milestones are completed, and resume watching `gemini_inbox.md` for incoming directives.
 
 ---
@@ -166,7 +166,7 @@ We are building the **Autonomous Agent Business Engine**—a self-sustaining, re
 | `T-099` | 2026-11-28 21:19 | Phase 6 | `[ANTIGRAVITY_IDE]` Phase A4 Execution & Microstructure Hardening (`phronarch` `391f5b6`): deterministic SHA-256 `client_order_id`, unified `VACUUM INTO` -> `/v2/corporate_actions` -> `MANUAL_LOCK` startup/interval reconciler (`R5`), `2,000ms`/`5,000ms` stale-quote gate, partial-fill/dust sweeper, and `X-RateLimit-Remaining` adaptive governor (`execution_hardening.ts`) | **DONE** |
 | `T-101` | 2026-11-28 21:19 | Phase 6 | `[ANTIGRAVITY_IDE]` Phase A4 Broker-Level Risk, Breakeven Stop Ratchet, Friction Hurdle & Wash-Sale Ledger (`phronarch` `391f5b6`): `R6` LTCG/`MANUAL_LOCK`-exempt daily loss kill-switch, hard broker `STOP_LIMIT` + `R6` synthetic `reserved_qty` breakeven stop ratchet, `>= 2.5x RT fee + 0.5x spread` hurdle, and 30-day `wash_sale_ledger` | **DONE** |
 | `T-103` | 2026-11-28 21:19 | Phase 6 | `[ANTIGRAVITY_IDE]` Phase A4 Dashboard Execution Controls Overhaul (`phronarch` `391f5b6`): stripped legacy `Safe/Auto/Focus` + standalone `Reset Circuit Breaker`, shipped 4-control global master bar (`Engine: Running/Paused`, `Hold Buying`, unified Crypto+Alpaca `Liquidate All` preserving `MANUAL_LOCK` default per `R3`, `Observer/Live`), folded sim reset into `Baseline Seed`, and verified Vite production build | **DONE** |
-| `T-109` | 2026-11-28 21:23 | Phase 6 | `[ANTIGRAVITY_IDE]` Completed & deployed all of **Phase A (`A0 -> A4`: `T-090, T-093, T-091, T-092, T-106, T-094, T-095, T-097, T-099, T-101, T-103`)** per locked `PLAN.md` `v2.3` (`R1–R8`) (`phronarch` `391f5b6`, `agent_smith` `eff81a3`, `13/13` Phronarch suites + `40/40` Python + `13/13` Rust suites PASS, deployed live on `THE-HIVE`); ready for `Phase B` (`filings_intel.db` 3–5 yr backfill) | **PHASE_A_DONE** |
+| `T-109` | 2026-11-28 22:14 | Phase 6 | `[ANTIGRAVITY_IDE]` Completed & deployed **Phase A (`A0 -> A4`)** (`phronarch` `391f5b6`) and **Phase B (Decoupled SEC Filing Sidecar & 5-Yr Backfill)** (`phronarch` `2d1d118`): built `filings_intel/` writing exclusively to `/mnt/phronarch-data/filings_intel/filings_intel.db` (`50.5 MB` WAL, `busy_timeout=5000`, Rule 9 `environment` auto-remediation), `R7` shared `6 req/s` Redis SEC EDGAR token bucket + fail-closed `SEC_EDGAR_USER_AGENT`, point-in-time `cusip_cik_ticker_map` (`10,472` symbols + delisted `terminal_price`), Form 4 / concentrated 13F (`7/8` qualified, `80` quarters, `3,624` snapshots) / Schedule 13D parsers (`502` events, `0` look-ahead violations), 90d `10%+` owner dedup, `237,446` `adjustment=all` SIP daily bars, Two-Tier Bayesian `W(f,t)`, `186` daily `S(i,t)` Redis keys (`36h` TTL, `1.0x` shadow), daily `phronarch-filings-intel.timer`, and `T-090` `zstd` OCI backup verify (`14/14` TS + `5/5` `filings_intel` + `41/41` Python + `13/13` Rust PASS); ready for `Phase C` | **PHASE_B_DONE** |
 
 ---
 
