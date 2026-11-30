@@ -1,110 +1,110 @@
 {
-  "generated_at": "2026-11-30T12:19:50Z",
-  "api_url": "https://insulin-may-anime-cos.trycloudflare.com",
+  "generated_at": "2026-11-30T14:20:07Z",
+  "api_url": "http://127.0.0.1:3000",
   "ok": true,
   "tokens_spent": 0,
-  "active_regime": "CHOP",
+  "active_regime": "TREND",
   "total_weights": 84,
   "sampled_weights": 34,
-  "shadow_signals_count": 858,
+  "shadow_signals_count": 920,
   "bottom_quartile": [
-    {
-      "edge_id": "scout_crypto_panic",
-      "regime": "TREND",
-      "weight": 0,
-      "ewma_net_bps": -12.416,
-      "sample_count": 399,
-      "win_count": 125,
-      "last_reward_bps": 36.232,
-      "updated_at": "2026-11-30T12:16:26.596Z",
-      "environment": "AGY_A1"
-    },
-    {
-      "edge_id": "scout_crypto_panic",
-      "regime": "CHOP",
-      "weight": 0,
-      "ewma_net_bps": -11.555,
-      "sample_count": 186,
-      "win_count": 53,
-      "last_reward_bps": 18.361,
-      "updated_at": "2026-11-30T12:06:23.563Z",
-      "environment": "AGY_A1"
-    },
     {
       "edge_id": "regime_filter",
       "regime": "TREND",
-      "weight": 0.8614,
-      "ewma_net_bps": -10.565,
-      "sample_count": 606,
-      "win_count": 181,
-      "last_reward_bps": -36.232,
-      "updated_at": "2026-11-30T12:16:26.596Z",
-      "environment": "AGY_A1"
-    },
-    {
-      "edge_id": "oversold_rsi_dip",
-      "regime": "TREND",
-      "weight": 0.8986,
-      "ewma_net_bps": -10.275,
-      "sample_count": 337,
-      "win_count": 84,
-      "last_reward_bps": 35.739,
-      "updated_at": "2026-11-30T11:51:17.517Z",
+      "weight": 0.8877,
+      "ewma_net_bps": -11.363,
+      "sample_count": 654,
+      "win_count": 322,
+      "last_reward_bps": -31.544,
+      "updated_at": "2026-11-30T14:18:04.690Z",
       "environment": "AGY_A1"
     },
     {
       "edge_id": "mtf_alignment",
       "regime": "HIGH_VOL_NEWS",
       "weight": 0.9625,
-      "ewma_net_bps": -8.768,
+      "ewma_net_bps": -11.001,
       "sample_count": 11,
       "win_count": 3,
-      "last_reward_bps": -65.223,
-      "updated_at": "2026-11-30T10:41:00.731Z",
+      "last_reward_bps": -238.524,
+      "updated_at": "2026-11-30T13:12:44.550Z",
+      "environment": "AGY_A1"
+    },
+    {
+      "edge_id": "oversold_rsi_dip",
+      "regime": "TREND",
+      "weight": 0.9285,
+      "ewma_net_bps": -10.641,
+      "sample_count": 370,
+      "win_count": 192,
+      "last_reward_bps": -31.544,
+      "updated_at": "2026-11-30T14:18:04.690Z",
       "environment": "AGY_A1"
     },
     {
       "edge_id": "swing_4h_trend",
       "regime": "HIGH_VOL_NEWS",
       "weight": 0.9919,
-      "ewma_net_bps": -7.663,
+      "ewma_net_bps": -10.194,
       "sample_count": 13,
       "win_count": 5,
-      "last_reward_bps": -65.223,
-      "updated_at": "2026-11-30T10:41:00.731Z",
+      "last_reward_bps": -238.524,
+      "updated_at": "2026-11-30T13:12:44.550Z",
       "environment": "AGY_A1"
     },
     {
-      "edge_id": "oversold_rsi_dip",
+      "edge_id": "scout_crypto_panic",
       "regime": "CHOP",
-      "weight": 0.9449,
-      "ewma_net_bps": -5.444,
-      "sample_count": 181,
-      "win_count": 40,
-      "last_reward_bps": 42.918,
-      "updated_at": "2026-11-30T12:06:23.562Z",
+      "weight": 0,
+      "ewma_net_bps": -6.168,
+      "sample_count": 207,
+      "win_count": 81,
+      "last_reward_bps": -42.44,
+      "updated_at": "2026-11-30T14:08:01.648Z",
+      "environment": "AGY_A1"
+    },
+    {
+      "edge_id": "swing_4h_trend",
+      "regime": "TREND",
+      "weight": 0.9465,
+      "ewma_net_bps": -5.76,
+      "sample_count": 6,
+      "win_count": 0,
+      "last_reward_bps": -196.099,
+      "updated_at": "2026-11-30T14:08:19.646Z",
+      "environment": "AGY_A1"
+    },
+    {
+      "edge_id": "scout_crypto_panic",
+      "regime": "TREND",
+      "weight": 0,
+      "ewma_net_bps": -5.249,
+      "sample_count": 447,
+      "win_count": 202,
+      "last_reward_bps": -31.544,
+      "updated_at": "2026-11-30T14:18:04.690Z",
+      "environment": "AGY_A1"
+    },
+    {
+      "edge_id": "rvol_surge",
+      "regime": "TREND",
+      "weight": 0.9717,
+      "ewma_net_bps": -5.014,
+      "sample_count": 422,
+      "win_count": 195,
+      "last_reward_bps": -29.398,
+      "updated_at": "2026-11-30T14:18:04.689Z",
       "environment": "AGY_A1"
     },
     {
       "edge_id": "momentum_ema_trend",
       "regime": "TREND",
-      "weight": 0.9416,
-      "ewma_net_bps": -4.506,
-      "sample_count": 377,
-      "win_count": 116,
-      "last_reward_bps": -36.232,
-      "updated_at": "2026-11-30T12:16:26.596Z",
-      "environment": "AGY_A1"
-    },
-    {
-      "edge_id": "scout_macro_credit",
-      "regime": "TREND",
-      "weight": 0,
-      "ewma_net_bps": -3.391,
-      "sample_count": 30,
-      "win_count": 2,
-      "last_reward_bps": -36.232,
-      "updated_at": "2026-11-30T12:16:26.596Z",
+      "weight": 0.9568,
+      "ewma_net_bps": -4.875,
+      "sample_count": 423,
+      "win_count": 186,
+      "last_reward_bps": 28.544,
+      "updated_at": "2026-11-30T14:18:04.690Z",
       "environment": "AGY_A1"
     }
   ],
@@ -112,32 +112,42 @@
     {
       "strategyLane": "CORE_REGIME",
       "gitSha": "f97902d",
-      "regime": "CHOP",
-      "signals": 157,
+      "regime": "TREND",
+      "signals": 399,
       "liveSignals": 2,
-      "shadowSignals": 155,
-      "avgNetRewardBps": -57.512,
-      "losingSignals": 2
+      "shadowSignals": 397,
+      "avgNetRewardBps": -50.319,
+      "losingSignals": 1
     },
     {
       "strategyLane": "CORE_REGIME",
       "gitSha": "f97902d",
+      "regime": "CHOP",
+      "signals": 173,
+      "liveSignals": 2,
+      "shadowSignals": 171,
+      "avgNetRewardBps": -190.112,
+      "losingSignals": 2
+    },
+    {
+      "strategyLane": "DIP_SWING",
+      "gitSha": "f97902d",
       "regime": "TREND",
-      "signals": 352,
-      "liveSignals": 1,
-      "shadowSignals": 351,
-      "avgNetRewardBps": -67.509,
-      "losingSignals": 1
+      "signals": 3,
+      "liveSignals": 3,
+      "shadowSignals": 0,
+      "avgNetRewardBps": -145.668,
+      "losingSignals": 2
     },
     {
       "strategyLane": "DIP_SWING",
       "gitSha": "f97902d",
       "regime": "CHOP",
-      "signals": 3,
-      "liveSignals": 3,
+      "signals": 4,
+      "liveSignals": 4,
       "shadowSignals": 0,
-      "avgNetRewardBps": 103.591,
-      "losingSignals": 1
+      "avgNetRewardBps": 14.523,
+      "losingSignals": 2
     },
     {
       "strategyLane": "CORE_REGIME",
@@ -158,16 +168,6 @@
       "shadowSignals": 0,
       "avgNetRewardBps": 287.111,
       "losingSignals": 0
-    },
-    {
-      "strategyLane": "DIP_SWING",
-      "gitSha": "f97902d",
-      "regime": "TREND",
-      "signals": 2,
-      "liveSignals": 2,
-      "shadowSignals": 0,
-      "avgNetRewardBps": -97.888,
-      "losingSignals": 1
     },
     {
       "strategyLane": "CORE_REGIME",
@@ -413,60 +413,18 @@
   "failing_groups_count": 13,
   "proposed_candidates": [
     {
-      "name": "t074-scout_crypto_panic-trend-tight",
-      "edgeId": "scout_crypto_panic",
-      "regime": "TREND",
-      "strategyLane": "CORE_REGIME",
-      "params": {
-        "regime": "TREND",
-        "observed_ewma_net_bps": -12.416,
-        "min_net_edge_bps_boost": 4.0,
-        "confidence_floor": 0.7,
-        "require_regime_alignment": true
-      },
-      "notes": "Auto-proposed by zero-token alpha audit: edge=scout_crypto_panic, regime=TREND, ewma_net_bps=-12.42, weight=0"
-    },
-    {
-      "name": "t074-scout_crypto_panic-chop-tight",
-      "edgeId": "scout_crypto_panic",
-      "regime": "CHOP",
-      "strategyLane": "CORE_REGIME",
-      "params": {
-        "regime": "CHOP",
-        "observed_ewma_net_bps": -11.555,
-        "min_net_edge_bps_boost": 4.0,
-        "confidence_floor": 0.7,
-        "require_regime_alignment": true
-      },
-      "notes": "Auto-proposed by zero-token alpha audit: edge=scout_crypto_panic, regime=CHOP, ewma_net_bps=-11.55, weight=0"
-    },
-    {
       "name": "t074-regime_filter-trend-tight",
       "edgeId": "regime_filter",
       "regime": "TREND",
       "strategyLane": "CORE_REGIME",
       "params": {
         "regime": "TREND",
-        "observed_ewma_net_bps": -10.565,
+        "observed_ewma_net_bps": -11.363,
         "min_net_edge_bps_boost": 4.0,
         "confidence_floor": 0.7,
         "require_regime_alignment": true
       },
-      "notes": "Auto-proposed by zero-token alpha audit: edge=regime_filter, regime=TREND, ewma_net_bps=-10.56, weight=0.8614"
-    },
-    {
-      "name": "t074-oversold_rsi_dip-trend-tight",
-      "edgeId": "oversold_rsi_dip",
-      "regime": "TREND",
-      "strategyLane": "CORE_REGIME",
-      "params": {
-        "regime": "TREND",
-        "observed_ewma_net_bps": -10.275,
-        "min_net_edge_bps_boost": 4.0,
-        "rsi_max": 30,
-        "require_bounce_candle": true
-      },
-      "notes": "Auto-proposed by zero-token alpha audit: edge=oversold_rsi_dip, regime=TREND, ewma_net_bps=-10.28, weight=0.8986"
+      "notes": "Auto-proposed by zero-token alpha audit: edge=regime_filter, regime=TREND, ewma_net_bps=-11.36, weight=0.8877"
     },
     {
       "name": "t074-mtf_alignment-high_vol_news-tight",
@@ -475,12 +433,26 @@
       "strategyLane": "CORE_REGIME",
       "params": {
         "regime": "HIGH_VOL_NEWS",
-        "observed_ewma_net_bps": -8.768,
+        "observed_ewma_net_bps": -11.001,
         "min_net_edge_bps_boost": 4.0,
         "confidence_floor": 0.7,
         "require_regime_alignment": true
       },
-      "notes": "Auto-proposed by zero-token alpha audit: edge=mtf_alignment, regime=HIGH_VOL_NEWS, ewma_net_bps=-8.77, weight=0.9625"
+      "notes": "Auto-proposed by zero-token alpha audit: edge=mtf_alignment, regime=HIGH_VOL_NEWS, ewma_net_bps=-11.00, weight=0.9625"
+    },
+    {
+      "name": "t074-oversold_rsi_dip-trend-tight",
+      "edgeId": "oversold_rsi_dip",
+      "regime": "TREND",
+      "strategyLane": "CORE_REGIME",
+      "params": {
+        "regime": "TREND",
+        "observed_ewma_net_bps": -10.641,
+        "min_net_edge_bps_boost": 4.0,
+        "rsi_max": 30,
+        "require_bounce_candle": true
+      },
+      "notes": "Auto-proposed by zero-token alpha audit: edge=oversold_rsi_dip, regime=TREND, ewma_net_bps=-10.64, weight=0.9285"
     },
     {
       "name": "t074-swing_4h_trend-high_vol_news-tight",
@@ -489,26 +461,68 @@
       "strategyLane": "CORE_REGIME",
       "params": {
         "regime": "HIGH_VOL_NEWS",
-        "observed_ewma_net_bps": -7.663,
+        "observed_ewma_net_bps": -10.194,
         "min_net_edge_bps_boost": 4.0,
         "confidence_floor": 0.7,
         "require_regime_alignment": true
       },
-      "notes": "Auto-proposed by zero-token alpha audit: edge=swing_4h_trend, regime=HIGH_VOL_NEWS, ewma_net_bps=-7.66, weight=0.9919"
+      "notes": "Auto-proposed by zero-token alpha audit: edge=swing_4h_trend, regime=HIGH_VOL_NEWS, ewma_net_bps=-10.19, weight=0.9919"
     },
     {
-      "name": "t074-oversold_rsi_dip-chop-tight",
-      "edgeId": "oversold_rsi_dip",
+      "name": "t074-scout_crypto_panic-chop-tight",
+      "edgeId": "scout_crypto_panic",
       "regime": "CHOP",
       "strategyLane": "CORE_REGIME",
       "params": {
         "regime": "CHOP",
-        "observed_ewma_net_bps": -5.444,
+        "observed_ewma_net_bps": -6.168,
         "min_net_edge_bps_boost": 4.0,
-        "rsi_max": 30,
-        "require_bounce_candle": true
+        "confidence_floor": 0.7,
+        "require_regime_alignment": true
       },
-      "notes": "Auto-proposed by zero-token alpha audit: edge=oversold_rsi_dip, regime=CHOP, ewma_net_bps=-5.44, weight=0.9449"
+      "notes": "Auto-proposed by zero-token alpha audit: edge=scout_crypto_panic, regime=CHOP, ewma_net_bps=-6.17, weight=0"
+    },
+    {
+      "name": "t074-swing_4h_trend-trend-tight",
+      "edgeId": "swing_4h_trend",
+      "regime": "TREND",
+      "strategyLane": "CORE_REGIME",
+      "params": {
+        "regime": "TREND",
+        "observed_ewma_net_bps": -5.76,
+        "min_net_edge_bps_boost": 4.0,
+        "confidence_floor": 0.7,
+        "require_regime_alignment": true
+      },
+      "notes": "Auto-proposed by zero-token alpha audit: edge=swing_4h_trend, regime=TREND, ewma_net_bps=-5.76, weight=0.9465"
+    },
+    {
+      "name": "t074-scout_crypto_panic-trend-tight",
+      "edgeId": "scout_crypto_panic",
+      "regime": "TREND",
+      "strategyLane": "CORE_REGIME",
+      "params": {
+        "regime": "TREND",
+        "observed_ewma_net_bps": -5.249,
+        "min_net_edge_bps_boost": 4.0,
+        "confidence_floor": 0.7,
+        "require_regime_alignment": true
+      },
+      "notes": "Auto-proposed by zero-token alpha audit: edge=scout_crypto_panic, regime=TREND, ewma_net_bps=-5.25, weight=0"
+    },
+    {
+      "name": "t074-rvol_surge-trend-tight",
+      "edgeId": "rvol_surge",
+      "regime": "TREND",
+      "strategyLane": "CORE_REGIME",
+      "params": {
+        "regime": "TREND",
+        "observed_ewma_net_bps": -5.014,
+        "min_net_edge_bps_boost": 4.0,
+        "confidence_floor": 0.7,
+        "require_regime_alignment": true
+      },
+      "notes": "Auto-proposed by zero-token alpha audit: edge=rvol_surge, regime=TREND, ewma_net_bps=-5.01, weight=0.9717"
     },
     {
       "name": "t074-momentum_ema_trend-trend-tight",
@@ -517,7 +531,7 @@
       "strategyLane": "CORE_REGIME",
       "params": {
         "regime": "TREND",
-        "observed_ewma_net_bps": -4.506,
+        "observed_ewma_net_bps": -4.875,
         "min_net_edge_bps_boost": 4.0,
         "min_rvol": 1.25,
         "rsi_range": [
@@ -525,21 +539,7 @@
           62
         ]
       },
-      "notes": "Auto-proposed by zero-token alpha audit: edge=momentum_ema_trend, regime=TREND, ewma_net_bps=-4.51, weight=0.9416"
-    },
-    {
-      "name": "t074-scout_macro_credit-trend-tight",
-      "edgeId": "scout_macro_credit",
-      "regime": "TREND",
-      "strategyLane": "CORE_REGIME",
-      "params": {
-        "regime": "TREND",
-        "observed_ewma_net_bps": -3.391,
-        "min_net_edge_bps_boost": 4.0,
-        "confidence_floor": 0.7,
-        "require_regime_alignment": true
-      },
-      "notes": "Auto-proposed by zero-token alpha audit: edge=scout_macro_credit, regime=TREND, ewma_net_bps=-3.39, weight=0"
+      "notes": "Auto-proposed by zero-token alpha audit: edge=momentum_ema_trend, regime=TREND, ewma_net_bps=-4.88, weight=0.9568"
     }
   ],
   "existing_candidates_count": 0,
