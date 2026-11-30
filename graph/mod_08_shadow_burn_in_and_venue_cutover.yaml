@@ -3,15 +3,13 @@ title: "Shadow Burn-In, Venue Cadence, & Live Promotion Gates"
 lsa_slot: "LSA-INV-08"
 scope: "phronarch/venue_cutover"
 tier_lock: "TIER_2"
-token_est: 241
+token_est: 185
 atomic_clauses:
   - "Mirror live market and catalyst streams into paper/observer sinks ($100 Alpaca PA3EWBDW6 & $100 Crypto OBSERVER) while locking Coinbase L1 to COINBASE_EXECUTION_ENABLED=false once Kraken Pro activates."
   - "Keep LIVE_TRADING_ENABLED=true and ALPACA_PAPER=false Tier-2 locked until T-092 fill-realism is DONE, >=5 trading days and >=30 TREND+CHOP trades resolve, and net-of-fee markouts/expectancy are positive."
   - "Restrict gated -2x inverse intraday ETFs (SBIT, ETHD) to 10:00-11:30 ET and 14:00-15:30 ET regular sessions with 15:45 ET hard flatten, T+1 settled cash, fractionable shares, and <=25 bps spread."
   - "Enforce deterministic client_order_id / 31-bit userref idempotency keys and pre-order available-cash conservation on every broker port."
-learned_heuristics:
-  - "Use 8-day paginated 15Min bar lookbacks on Alpaca so post-holiday Monday 09:30 ET opens always retain >=40 RTH bars."
-  - "Anchor Crypto available cash and total equity strictly on SQLite getTradeStats plus computeCryptoCashLedger."
+learned_heuristics: []
 edges:
   - edge_type: "BOUNDED_BY"
     dst_id: "MOD-03"

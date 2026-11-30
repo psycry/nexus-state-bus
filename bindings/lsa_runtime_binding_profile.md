@@ -16,13 +16,13 @@
 | Module | LSA Invariant(s) | Scope | Tier Lock | Token Est |
 | :--- | :--- | :--- | :--- | ---: |
 | `MOD-01` | `LSA-INV-03` | `shared/wire_enums` | `TIER_2` | `212` |
-| `MOD-02` | `LSA-INV-01,LSA-INV-04` | `shared/boundary_contracts` | `TIER_1` | `166` |
+| `MOD-02` | `LSA-INV-01,LSA-INV-04` | `shared/boundary_contracts` | `TIER_1` | `221` |
 | `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `158` |
 | `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `247` |
 | `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `240` |
 | `MOD-06` | `LSA-INV-05` | `shared/instructions` | `TIER_1` | `170` |
 | `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `161` |
-| `MOD-08` | `LSA-INV-08` | `phronarch/venue_cutover` | `TIER_2` | `241` |
+| `MOD-08` | `LSA-INV-08` | `phronarch/venue_cutover` | `TIER_2` | `185` |
 | `MOD-09` | `LSA-INV-09` | `agent_smith/mcp` | `TIER_1` | `171` |
 
 ---
@@ -39,13 +39,16 @@
 - Append 3-part VERIFY_PROVENANCE ((a) SHA | (b) Verify | (c) Rollback) before marking any task DONE or PENDING_REVIEW.
 - **1-Hop Signposts:** `SEQUENCED_BY -> MOD-05` (Deterministic Inbox drainer & line-by-line directive cursor) | `REQUIRES_MUTEX -> MOD-04` (THE-HIVE single-authority lease & revision-fenced Doc gate)
 
-### `[MOD-02]` Boundary Contracts, Stack Ports, & In-Function Shaping (`LSA-INV-01,LSA-INV-04` | `scope: shared/boundary_contracts` | `166` tokens)
+### `[MOD-02]` Boundary Contracts, Stack Ports, & In-Function Shaping (`LSA-INV-01,LSA-INV-04` | `scope: shared/boundary_contracts` | `221` tokens)
 
 - Enforce explicit typed schemas and active runtime bounds checks on every HTTP API, SQLite/PostgreSQL table, Rust MCP tool, and UI state port.
 - Keep production services (phronarch, agent_smith, hive) 100% deterministic with zero live runtime dependency on cloud LLM availability.
 - Shape new internal logic via disposable in-function probes and strip temporary scaffolding once boundary contracts stabilize.
 - Write un-mirrored inline preconditions, finite-number checks, and explicit error returns without brittle 1:1 branch-mirror unit tests.
 - Never emit synthetic or mock fallback data in production paths; surface explicit degraded-state telemetry when feeds degrade.
+- **Attached Node-Scoped Heuristics (`LSA-INV-05`):**
+  - Use 8-day paginated 15Min bar lookbacks on Alpaca so post-holiday Monday 09:30 ET opens retain >=40 RTH bars.
+  - Anchor Crypto available cash and total equity strictly on SQLite getTradeStats plus computeCryptoCashLedger.
 - **1-Hop Signposts:** `AUDITED_BY -> MOD-07` (Clean-context 4-Vector cross-model semantic audit & quarantine) | `BOUNDED_BY -> MOD-03` (Sovereignty tiers, Always-Free caps, & out-of-band secrets)
 
 ### `[MOD-03]` Sovereignty Tiers, Mobile Gate, & Out-of-Band Secrets (`LSA-INV-02` | `scope: shared/sovereignty` | `158` tokens)
@@ -66,7 +69,7 @@
 - Name SQL migrations with UTC timestamps (YYYYMMDDHHMMSS_desc.sql), tag writes with <AGENT_ID>, and verify schema columns before unlock.
 - Serialize container rebuilds and restarts behind atomic lease:deploy:<service> gated on <75% RAM and <80% disk utilization.
 - **Attached Node-Scoped Heuristics (`LSA-INV-05`):**
-  - Execute Google Doc replaceAllText edits via gdocs mutate sed without --first to avoid smart-chip UTF-16 offset drift.
+  - Execute multi-line Google Doc replaceAllText edits via gdocs mutate replace and single-line edits via gdocs mutate sed.
   - Extract Google Doc body text from tabs[0].documentTab.body.content when readonly read --json omits top-level body.
 - **1-Hop Signposts:** `USES_ENUM -> MOD-01` (Canonical LOCKED_BY, UNLOCKED, & VERIFY_PROVENANCE tokens) | `SEQUENCED_BY -> MOD-05` (Step-0 Inbox drain, horizon cut pop, & <20k archive rotation)
 
@@ -99,15 +102,12 @@
 - Enforce distinct model-family separation (Claude <-> Gemini or qwen <-> deepseek within <75% RAM / <80% disk), failing closed to PENDING_REVIEW / AUDIT_PROVIDER_UNAVAILABLE.
 - **1-Hop Signposts:** `IMPLEMENTS -> MOD-02` (Validates boundary contracts & zero-mock shaping invariants) | `GOVERNS_SCOPE -> MOD-08` (Gates candidate promotion into shadow burn-in & live routing)
 
-### `[MOD-08]` Shadow Burn-In, Venue Cadence, & Live Promotion Gates (`LSA-INV-08` | `scope: phronarch/venue_cutover` | `241` tokens)
+### `[MOD-08]` Shadow Burn-In, Venue Cadence, & Live Promotion Gates (`LSA-INV-08` | `scope: phronarch/venue_cutover` | `185` tokens)
 
 - Mirror live market and catalyst streams into paper/observer sinks ($100 Alpaca PA3EWBDW6 & $100 Crypto OBSERVER) while locking Coinbase L1 to COINBASE_EXECUTION_ENABLED=false once Kraken Pro activates.
 - Keep LIVE_TRADING_ENABLED=true and ALPACA_PAPER=false Tier-2 locked until T-092 fill-realism is DONE, >=5 trading days and >=30 TREND+CHOP trades resolve, and net-of-fee markouts/expectancy are positive.
 - Restrict gated -2x inverse intraday ETFs (SBIT, ETHD) to 10:00-11:30 ET and 14:00-15:30 ET regular sessions with 15:45 ET hard flatten, T+1 settled cash, fractionable shares, and <=25 bps spread.
 - Enforce deterministic client_order_id / 31-bit userref idempotency keys and pre-order available-cash conservation on every broker port.
-- **Attached Node-Scoped Heuristics (`LSA-INV-05`):**
-  - Use 8-day paginated 15Min bar lookbacks on Alpaca so post-holiday Monday 09:30 ET opens always retain >=40 RTH bars.
-  - Anchor Crypto available cash and total equity strictly on SQLite getTradeStats plus computeCryptoCashLedger.
 - **1-Hop Signposts:** `BOUNDED_BY -> MOD-03` (Tier-2 [OPERATOR_PSYCRY] sovereign cutover & out-of-band .env keys) | `REQUIRES_MUTEX -> MOD-04` (Single-flight lease:deploy:phronarch container deploy mutex) | `AUDITED_BY -> MOD-07` (4-Vector cross-model audit & poison-pill feed quarantine)
 
 ### `[MOD-09]` Modular Context Locality, Navigable Context Graph (NCG), & MCP Tools (`LSA-INV-09` | `scope: agent_smith/mcp` | `171` tokens)

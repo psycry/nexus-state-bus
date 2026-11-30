@@ -9,17 +9,17 @@
     "max_total_bytes": 6144
   },
   "nodes": {
+    "MOD-02": [
+      "Use 8-day paginated 15Min bar lookbacks on Alpaca so post-holiday Monday 09:30 ET opens retain >=40 RTH bars.",
+      "Anchor Crypto available cash and total equity strictly on SQLite getTradeStats plus computeCryptoCashLedger."
+    ],
     "MOD-04": [
-      "Execute Google Doc replaceAllText edits via gdocs mutate sed without --first to avoid smart-chip UTF-16 offset drift.",
+      "Execute multi-line Google Doc replaceAllText edits via gdocs mutate replace and single-line edits via gdocs mutate sed.",
       "Extract Google Doc body text from tabs[0].documentTab.body.content when readonly read --json omits top-level body."
     ],
     "MOD-05": [
       "Unescape Markdown backslash tokens before validating [EOF_READY] and PLACEMENT headers on cloud Inbox drop-files.",
       "Rewrite leading T-NEXT-<n> and DEPENDS_ON: T-NEXT-<n> links atomically without mutating descriptive prose examples."
-    ],
-    "MOD-08": [
-      "Use 8-day paginated 15Min bar lookbacks on Alpaca so post-holiday Monday 09:30 ET opens always retain >=40 RTH bars.",
-      "Anchor Crypto available cash and total equity strictly on SQLite getTradeStats plus computeCryptoCashLedger."
     ]
   },
   "snapshots": []

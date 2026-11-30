@@ -12,7 +12,7 @@ atomic_clauses:
   - "Name SQL migrations with UTC timestamps (YYYYMMDDHHMMSS_desc.sql), tag writes with <AGENT_ID>, and verify schema columns before unlock."
   - "Serialize container rebuilds and restarts behind atomic lease:deploy:<service> gated on <75% RAM and <80% disk utilization."
 learned_heuristics:
-  - "Execute Google Doc replaceAllText edits via gdocs mutate sed without --first to avoid smart-chip UTF-16 offset drift."
+  - "Execute multi-line Google Doc replaceAllText edits via gdocs mutate replace and single-line edits via gdocs mutate sed."
   - "Extract Google Doc body text from tabs[0].documentTab.body.content when readonly read --json omits top-level body."
 edges:
   - edge_type: "USES_ENUM"
