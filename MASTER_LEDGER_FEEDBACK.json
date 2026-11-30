@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-11-30T16:09:57Z",
+  "timestamp": "2026-11-30T18:08:32Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
   "latest_milestone": "T-054",
   "status": "COMPLETED",
@@ -297,9 +297,9 @@
     "headroom": {
       "ok": true,
       "lsa_conformance_version": "v5.3.1",
-      "ram_used_pct": 34.24,
+      "ram_used_pct": 13.86,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 26271,
+      "mem_avail_mb": 34412,
       "mem_total_mb": 39950,
       "disk_path": "/",
       "disk_used_pct": 17.48,
