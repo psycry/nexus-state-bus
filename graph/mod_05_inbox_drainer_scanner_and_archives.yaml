@@ -1,0 +1,22 @@
+node_id: "MOD-05"
+title: "Lock-Free Inbox Intake, Deterministic Line Scanner, & Archive Rotation"
+lsa_slot: "LSA-INV-03"
+scope: "nexus_state_bus/scanner"
+tier_lock: "TIER_1"
+token_est: 240
+atomic_clauses:
+  - "Route 100% of [GEMINI_CLOUD] tasks as flat plain-text inbox-YYYYMMDD-HHMMSS-<slug> Google Docs in Nexus State Bus Inbox with zero cloud T-xxx minting."
+  - "Ignore Inbox files lacking [EOF_READY] or modified <15s ago, deduplicate by SHA-256 on THE-HIVE, and archive consumed files."
+  - "Mint max(lsa_leases_seq, [LAST_ISSUED_TASK_ID], doc_max_id) + 1 and rewrite leading T-NEXT-<n> plus DEPENDS_ON: T-NEXT-<n> links atomically."
+  - "Scan directive queues line-by-line in microseconds via compiled Rust/Go state cursors (zero local Qwen or per-line LLM calls) halting at === CYCLE_CUT ===."
+  - "Halt autonomous loops after 2 consecutive zero-delta cycles and rotate full backups to Nexus State Bus Archives whenever Master Ledger exceeds 20,000 chars."
+learned_heuristics:
+  - "Unescape Markdown backslash tokens before validating [EOF_READY] and PLACEMENT headers on cloud Inbox drop-files."
+  - "Rewrite leading T-NEXT-<n> and DEPENDS_ON: T-NEXT-<n> links atomically without mutating descriptive prose examples."
+edges:
+  - edge_type: "USES_ENUM"
+    dst_id: "MOD-01"
+    hint: "PLACEMENT, T-NEXT, [EOF_READY], & === CYCLE_CUT === wire literals"
+  - edge_type: "IMPLEMENTS"
+    dst_id: "MOD-09"
+    hint: "Assembles single-task micro-bundles with 1-hop NCG context slices"

@@ -1,0 +1,23 @@
+node_id: "MOD-06"
+title: "Zero-Entropy Self-Evolving Instructions & Living-Doc Cascade"
+lsa_slot: "LSA-INV-05"
+scope: "shared/instructions"
+tier_lock: "TIER_1"
+token_est: 170
+atomic_clauses:
+  - "Verify SHA-256 byte integrity of Tier-2 Ring-Fenced GEMINI.md, SOUL.md, and AGENTS.md Immutable Core manifests before any instruction mutation."
+  - "Attach learned Tier-1 runtime heuristics directly to boundary-scoped NCG nodes rather than accumulating monolithic global prompt text."
+  - "Enforce <=300 tokens and <=8 atomic clauses per node, requiring merge-or-prune net-neutral or negative token deltas once warm."
+  - "Pass every candidate heuristic diff through a clean-context 4-Vector cross-model meta-audit and auto-revert on burst regression."
+  - "Mirror canonical Gemini Cloud skills (nexus-state-bus, lsa-spec-ledger-sync) and workstation bootstrap playbooks under psycry/nexus-state-bus/."
+learned_heuristics: []
+edges:
+  - edge_type: "BOUNDED_BY"
+    dst_id: "MOD-03"
+    hint: "Tier-2 Sovereign Ring-Fence over Immutable Core & LSM/LSA specs"
+  - edge_type: "AUDITED_BY"
+    dst_id: "MOD-07"
+    hint: "Clean-context 4-Vector cross-model meta-audit"
+  - edge_type: "ATTACHED_HEURISTIC"
+    dst_id: "MOD-09"
+    hint: "Node-scoped ncg_evolve persistence in engine.ncg_nodes"

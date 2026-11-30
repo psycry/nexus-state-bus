@@ -1,0 +1,23 @@
+node_id: "MOD-04"
+title: "Lease Authority, Revision-Fenced Checkpoints, & Deploy Mutex"
+lsa_slot: "LSA-INV-03"
+scope: "shared/contracts"
+tier_lock: "TIER_1"
+token_est: 247
+atomic_clauses:
+  - "Bind all execution leases and monotonic task sequences exclusively to engine.lsa_leases on THE-HIVE, failing closed if unreachable."
+  - "Acquire 30-minute atomic CAS leases keyed by task_id and module_scope, renewing per phase ([PHASE_A_DONE])."
+  - "Hold Master Ledger [LOCK_STATUS] only for 2-3s per-task checkpoints (90s TTL) bound to Google Docs writeControl.requiredRevisionId."
+  - "Halt Master Ledger writes immediately and alert [OPERATOR_PSYCRY] whenever an unexpired rival LOCKED_BY token is present."
+  - "Name SQL migrations with UTC timestamps (YYYYMMDDHHMMSS_desc.sql), tag writes with <AGENT_ID>, and verify schema columns before unlock."
+  - "Serialize container rebuilds and restarts behind atomic lease:deploy:<service> gated on <75% RAM and <80% disk utilization."
+learned_heuristics:
+  - "Execute Google Doc replaceAllText edits via gdocs mutate sed without --first to avoid smart-chip UTF-16 offset drift."
+  - "Extract Google Doc body text from tabs[0].documentTab.body.content when readonly read --json omits top-level body."
+edges:
+  - edge_type: "USES_ENUM"
+    dst_id: "MOD-01"
+    hint: "Canonical LOCKED_BY, UNLOCKED, & VERIFY_PROVENANCE tokens"
+  - edge_type: "SEQUENCED_BY"
+    dst_id: "MOD-05"
+    hint: "Step-0 Inbox drain, horizon cut pop, & <20k archive rotation"

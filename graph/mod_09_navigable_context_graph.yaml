@@ -1,0 +1,19 @@
+node_id: "MOD-09"
+title: "Modular Context Locality, Navigable Context Graph (NCG), & MCP Tools"
+lsa_slot: "LSA-INV-09"
+scope: "agent_smith/mcp"
+tier_lock: "TIER_1"
+token_est: 171
+atomic_clauses:
+  - "Store modular deployment rules in engine.ncg_nodes (768-dim pgvector HNSW) and engine.ncg_edges on THE-HIVE synchronized deterministically with psycry/nexus-state-bus/graph/*.yaml."
+  - "Cap every CONTEXT_NODE payload at <=300 tokens of single-predicate atomic clauses and return 1-hop adjacent_nodes signposts without pre-loading neighbor bodies."
+  - "Restrict SIGNPOST_EDGE types strictly to IMPLEMENTS, USES_ENUM, SEQUENCED_BY, REQUIRES_MUTEX, BOUNDED_BY, AUDITED_BY, GOVERNS_SCOPE, and ATTACHED_HEURISTIC."
+  - "Expose deterministic native Rust MCP tools ncg_enter(scope_or_query), ncg_hop(node_id, edge_types?), and ncg_evolve(node_id, patch, mode='merge_or_prune') with zero local Qwen calls."
+learned_heuristics: []
+edges:
+  - edge_type: "SEQUENCED_BY"
+    dst_id: "MOD-05"
+    hint: "Feeds 1-hop context slices into compiled single-task micro-bundles"
+  - edge_type: "ATTACHED_HEURISTIC"
+    dst_id: "MOD-06"
+    hint: "Enforces LSA-INV-05 merge-or-prune zero-entropy node evolution"

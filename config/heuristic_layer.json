@@ -1,0 +1,26 @@
+{
+  "schema_version": "lsa_v5.3.1_heuristic_layer",
+  "lsa_invariant": "LSA-INV-05",
+  "tier_lock": "TIER_1_AUDITED_MUTATION",
+  "ceilings": {
+    "max_tokens_per_node": 300,
+    "max_bytes_per_node": 1800,
+    "max_rules_per_node": 8,
+    "max_total_bytes": 6144
+  },
+  "nodes": {
+    "MOD-04": [
+      "Execute Google Doc replaceAllText edits via gdocs mutate sed without --first to avoid smart-chip UTF-16 offset drift.",
+      "Extract Google Doc body text from tabs[0].documentTab.body.content when readonly read --json omits top-level body."
+    ],
+    "MOD-05": [
+      "Unescape Markdown backslash tokens before validating [EOF_READY] and PLACEMENT headers on cloud Inbox drop-files.",
+      "Rewrite leading T-NEXT-<n> and DEPENDS_ON: T-NEXT-<n> links atomically without mutating descriptive prose examples."
+    ],
+    "MOD-08": [
+      "Use 8-day paginated 15Min bar lookbacks on Alpaca so post-holiday Monday 09:30 ET opens always retain >=40 RTH bars.",
+      "Anchor Crypto available cash and total equity strictly on SQLite getTradeStats plus computeCryptoCashLedger."
+    ]
+  },
+  "snapshots": []
+}

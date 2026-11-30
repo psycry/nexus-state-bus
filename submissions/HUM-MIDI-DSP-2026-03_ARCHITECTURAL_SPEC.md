@@ -14,7 +14,7 @@
 
 ---
 
-## 2. Real-Time Audio & DSP Architecture (Rigid Skeleton / Zero-Alloc Hot Path)
+## 2. Real-Time Audio & DSP Architecture (Deterministic Real-Time Core / Zero-Alloc Hot Path)
 
 ```text
 [CPAL Audio Input Callback (48 kHz f32, 128–256 frames)]

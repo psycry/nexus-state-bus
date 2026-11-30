@@ -1,5 +1,19 @@
 {
-  "lsa_conformance_version": "v4.4.1",
+  "lsa_conformance_version": "v5.3.1",
+  "lsm_version": "v1.3",
+  "binding_profile_version": "v1.3",
+  "ncg_enabled": true,
+  "invariants": [
+    "LSA-INV-01",
+    "LSA-INV-02",
+    "LSA-INV-03",
+    "LSA-INV-04",
+    "LSA-INV-05",
+    "LSA-INV-06",
+    "LSA-INV-07",
+    "LSA-INV-08",
+    "LSA-INV-09"
+  ],
   "lease_authority": "THE-HIVE",
   "fail_closed": true,
   "execution_lease_ttl_seconds": 1800,
@@ -8,5 +22,7 @@
   "inbox_folder_id": "1E4hwzS2-U6gecXd5XKwppDPFvWGFZ3vw",
   "archives_folder_id": "1-YhtW4gy5MfS4hNL24neusUi2aTn6oSr",
   "master_ledger_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
-  "lsa_spec_doc_id": "1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE"
+  "lsa_spec_doc_id": "1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE",
+  "lsm_doc_id": "1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ",
+  "binding_profile_doc_id": "1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA"
 }

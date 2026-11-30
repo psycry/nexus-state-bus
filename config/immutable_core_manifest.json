@@ -1,0 +1,38 @@
+{
+  "schema_version": "lsa_v5.3.1_inv05",
+  "tier_lock": "TIER_2_SOVEREIGN_RING_FENCED",
+  "authority": ["[OPERATOR_PSYCRY]", "[GEMINI_CLOUD]"],
+  "immutable_core_files": [
+    {
+      "logical_id": "global_gemini_rules",
+      "paths": ["/home/psycry/.gemini/GEMINI.md"],
+      "sha256": "d75008d5cddf06b58906f0bdcd4c65420b58612c0da20e294bd895831f8bbf8a",
+      "bytes": 5437
+    },
+    {
+      "logical_id": "agent_smith_gemini_rules",
+      "paths": ["/home/psycry/Projects/agent_smith/GEMINI.md", "/opt/agent_smith/GEMINI.md"],
+      "sha256": "037638907da88154ea91c21c3f08807e8fb8e89114b30280f416fe9b62577d9f",
+      "bytes": 5434
+    },
+    {
+      "logical_id": "hive_soul_charter",
+      "paths": ["/home/psycry/Projects/hive/SOUL.md", "/opt/hive/SOUL.md", "/home/psycry/Projects/nexus-state-bus/SOUL.md"],
+      "sha256": "e7ed7e22fc6fcf66344486ba660e032cf6ee5f810ce207fccd69600da6948865",
+      "bytes": 7934
+    },
+    {
+      "logical_id": "agent_smith_workspace_agents",
+      "paths": ["/home/psycry/Projects/agent_smith/AGENTS.md", "/opt/agent_smith/AGENTS.md"],
+      "sha256": "cc80f180f3bff1b4bfa2a802cea6a62b6490a911b9f040e7414610fce61f610f",
+      "bytes": 1755
+    }
+  ],
+  "heuristic_layer_bounds": {
+    "max_tokens_per_node": 300,
+    "max_bytes_per_node": 1800,
+    "max_rules_per_node": 8,
+    "max_total_bytes": 6144,
+    "compaction_policy": "merge_or_prune_net_neutral"
+  }
+}

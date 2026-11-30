@@ -1,0 +1,21 @@
+node_id: "MOD-01"
+title: "Canonical Enum & Wire-Token Registry"
+lsa_slot: "LSA-INV-03"
+scope: "shared/wire_enums"
+tier_lock: "TIER_2"
+token_est: 212
+atomic_clauses:
+  - "Prefix every ledger item, note, commit, and SQL write with [OPERATOR_PSYCRY], [ANTIGRAVITY_IDE], [AGY_A1], [AGY_MOBILE], [AGENT_SMITH], or [GEMINI_CLOUD]."
+  - "Restrict task lifecycle states to READY_FOR_EXECUTION, IN_PROGRESS, PENDING_REVIEW, AUDIT_PROVIDER_UNAVAILABLE, PARTIALLY_STAGED, QUEUED, BLOCKED, DONE, DONE_IN_60D_SHADOW_BURN_IN, and [PHASE_A_DONE]."
+  - "Bind STOP_BARRIER strictly to === CYCLE_CUT === and CYCLE_TRIGGER strictly to [NEXT_AUTONOMOUS_CYCLE]."
+  - "Stage unsequenced cloud intake with PLACEMENT: NEXT_BURST or PLACEMENT: BACKLOG, T-NEXT / T-NEXT-<n> placeholders, and trailing [EOF_READY]."
+  - "Bind Doc checkpoint lock states to UNLOCKED and LOCKED_BY: <AGENT_ID> | epoch: <N> | expires_at: <RFC3339_UTC> with 90s crash TTL."
+  - "Append 3-part VERIFY_PROVENANCE ((a) SHA | (b) Verify | (c) Rollback) before marking any task DONE or PENDING_REVIEW."
+learned_heuristics: []
+edges:
+  - edge_type: "SEQUENCED_BY"
+    dst_id: "MOD-05"
+    hint: "Deterministic Inbox drainer & line-by-line directive cursor"
+  - edge_type: "REQUIRES_MUTEX"
+    dst_id: "MOD-04"
+    hint: "THE-HIVE single-authority lease & revision-fenced Doc gate"
