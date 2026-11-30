@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-30T18:08:33Z",
+  "generated_at": "2026-11-30T18:17:54Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -155,6 +155,7 @@
     "T-168",
     "T-169",
     "T-170",
+    "T-172",
     "T-051",
     "T-052",
     "T-053",
@@ -1174,6 +1175,13 @@
       "timestamp": "2026-11-30 08:13",
       "phase": "Phase 6",
       "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Phronarch Crypto Profitability & Ensemble Sign-Inversion Forensics (`phronarch@79f95b3` live on `THE-HIVE`): Fixed `SELL`-counterfactual `-44bps -> +44bps` fee sign-inversion (`computeDirectionalSignalOutcomeBps`, auto-demoting overfitted GBDT from `38%` back to `0%` Shadow & restoring `oversold_rsi_dip` win rate `22%->56.8%`), purged shadow-polluted `adaptive_trail_params` (`is_shadow=0` only), restored setup-first `TECH_15M` discipline (blocking flat `CHOP` momentum & inverted `1.46x` low-ATR `volParityMult` sizing), blocked `60bps` `THIN_BOOK_TAKER` entries, aligned exit-monitor `rtFeePct` with `modeledEntryFeeRate` (`#169` fix), and added SQLite-hydrated 60m cooldown + ensemble/BTC4h gates to `runSwingCycle()` (`#171` fix)",
+      "status": "DONE"
+    },
+    {
+      "id": "T-172",
+      "timestamp": "2026-11-30 13:16",
+      "phase": "Phase 6",
+      "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Phronarch Multi-Horizon Markouts, `1d`/`4h`/`1h` Candle Store, Partial-Sell & Custody UX Remediation (`phronarch@7c67668` live on `THE-HIVE`): Shipped `src/multi_horizon.ts` + `market_candles` SQLite delta-watermark store (`1d`: 3,584 rows / 10 syms, `1h`: 2,700 / 9, `4h`: 666 / 9), multi-horizon (`1m`/`15m`/`1h`/`4h`/`24h`) venue-isolated counterfactuals & markout telemetry, whole-share non-fractional manual buy UX (`BITI`/`SETH`), partial-sell ticket (`PCT`/`USD`/`QTY`) with RTH fill polling + `HTTP 400` `null` coercion guards, non-freezing `/set-balance` reset with immediate forced baseline snapshot & scan, and crypto chart modal `Auto`/custody aggregation + live ATR stop/target markers + sub-dollar price precision; verified via `tsc --noEmit`, `vite build`, `verify_t172_multi_horizon` (`ALL PASS`), `verify_t040`, `verify_live_exec`, `verify_alpaca` (`76/76 PASS`), and Pass-3 LSA v5.3.1 Clean-Context 4-Vector Audit (`PASS`: 0 CRITICAL / 0 HIGH / 0 MEDIUM)",
       "status": "DONE"
     },
     {
