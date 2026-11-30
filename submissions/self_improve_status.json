@@ -1,123 +1,123 @@
 {
-  "generated_at": "2026-11-30T02:47:17Z",
+  "generated_at": "2026-11-30T07:32:11Z",
   "ok": true,
   "returncode": 0,
   "repo": "/home/psycry/Projects/agent_smith",
   "prefer": "agy",
-  "gate_reason": "offloading important code work to agy (0/3 today)",
+  "gate_reason": "offloading important code work to agy (1/3 today)",
   "agy_cli_available": true,
   "agy_dispatched": true,
-  "agy_output_tail": "g (`models/text-embedding-004` at [L3](file:///home/psycry/Projects/agent_smith/engine/ingest.py#L3) -> `models/gemini-embedding-001` per `T-033`).\n\n#### 4. Suggested Acceptance Gate for `[ANTIGRAVITY_IDE]`\n1. Add `import re` and unit-test Grants.gov `fetchOpportunity` HTML stripping + `award_ceiling_usd` parsing with mocked HTTP payloads.\n2. Replace silent `except Exception: pass` blocks with structured warning logs / error counters returned in ingest telemetry.\n3. Decompose Lane 1 and Lane 2 helpers to shallow nesting (`<= 3` levels) and run `make test` (`py_compile` + Python + Hive + Rust).",
+  "agy_output_tail": "t_cashflow` into `_ingest_remoteok`, `_ingest_curated_fast_leads`, and `_ingest_github_oss_targets`.\n   - Split `ingest_lane2_grants_rfps` into `_ingest_curated_grants`, `_fetch_grants_gov_detail`, and `_ingest_grants_gov`.\n   - Move static `curated_fast_leads`, `curated_grants`, `vetted_oss_repos`, and `honeypot_blocklist` to module-level constants or a data config.\n3. **Verify:** Add unit tests with mocked `httpx.Client` and `Session` covering Grants.gov `fetchOpportunity` synopsis/ceiling parsing, RemoteOK `est_val=0.0` guard, and GitHub `honeypot_blocklist` filtering, then run `make test`.",
   "cloud_runs_date": "2026-11-30",
-  "cloud_runs_today": 1,
+  "cloud_runs_today": 2,
   "max_cloud_per_day": 3,
   "phronarch_alpha_audit": {
-    "generated_at": "2026-11-30T02:48:46Z",
+    "generated_at": "2026-11-30T07:33:31Z",
     "api_url": "http://127.0.0.1:3000",
     "ok": true,
     "tokens_spent": 0,
     "active_regime": "TREND",
     "total_weights": 84,
     "sampled_weights": 35,
-    "shadow_signals_count": 566,
+    "shadow_signals_count": 725,
     "bottom_quartile": [
+      {
+        "edge_id": "scout_crypto_panic",
+        "regime": "TREND",
+        "weight": 0.3701,
+        "ewma_net_bps": -19.874,
+        "sample_count": 323,
+        "win_count": 91,
+        "last_reward_bps": -46.547,
+        "updated_at": "2026-11-30T07:24:27.621Z",
+        "environment": "AGY_A1"
+      },
       {
         "edge_id": "scout_crypto_panic",
         "regime": "CHOP",
         "weight": 0,
-        "ewma_net_bps": -10.307,
-        "sample_count": 92,
-        "win_count": 22,
-        "last_reward_bps": -7.821,
-        "updated_at": "2026-11-30T02:39:14.746Z",
+        "ewma_net_bps": -16.701,
+        "sample_count": 132,
+        "win_count": 26,
+        "last_reward_bps": -40.766,
+        "updated_at": "2026-11-30T07:29:27.641Z",
+        "environment": "AGY_A1"
+      },
+      {
+        "edge_id": "scout_sec_8k_shock",
+        "regime": "TREND",
+        "weight": 0,
+        "ewma_net_bps": -16.021,
+        "sample_count": 323,
+        "win_count": 91,
+        "last_reward_bps": -46.547,
+        "updated_at": "2026-11-30T07:24:27.621Z",
+        "environment": "AGY_A1"
+      },
+      {
+        "edge_id": "scout_sec_8k_shock",
+        "regime": "CHOP",
+        "weight": 0,
+        "ewma_net_bps": -12.974,
+        "sample_count": 132,
+        "win_count": 26,
+        "last_reward_bps": -40.766,
+        "updated_at": "2026-11-30T07:29:27.641Z",
         "environment": "AGY_A1"
       },
       {
         "edge_id": "volatility_parity",
         "regime": "CHOP",
-        "weight": 0.9104,
-        "ewma_net_bps": -9.855,
-        "sample_count": 118,
-        "win_count": 36,
-        "last_reward_bps": -7.821,
-        "updated_at": "2026-11-30T02:39:14.746Z",
+        "weight": 0.9202,
+        "ewma_net_bps": -9.252,
+        "sample_count": 155,
+        "win_count": 42,
+        "last_reward_bps": -40.766,
+        "updated_at": "2026-11-30T07:29:27.640Z",
         "environment": "AGY_A1"
       },
       {
         "edge_id": "regime_filter",
         "regime": "TREND",
-        "weight": 0.891,
-        "ewma_net_bps": -9.005,
-        "sample_count": 226,
-        "win_count": 84,
-        "last_reward_bps": -8.875,
-        "updated_at": "2026-11-30T02:44:14.755Z",
-        "environment": "AGY_A1"
-      },
-      {
-        "edge_id": "mtf_alignment",
-        "regime": "HIGH_VOL_NEWS",
-        "weight": 0.9639,
-        "ewma_net_bps": -8.819,
-        "sample_count": 8,
-        "win_count": 2,
-        "last_reward_bps": -229.967,
-        "updated_at": "2026-11-29T21:32:01.812Z",
-        "environment": "AGY_A1"
-      },
-      {
-        "edge_id": "scout_sec_8k_shock",
-        "regime": "CHOP",
-        "weight": 0,
-        "ewma_net_bps": -7.986,
-        "sample_count": 92,
-        "win_count": 22,
-        "last_reward_bps": -7.821,
-        "updated_at": "2026-11-30T02:39:14.746Z",
-        "environment": "AGY_A1"
-      },
-      {
-        "edge_id": "swing_4h_trend",
-        "regime": "HIGH_VOL_NEWS",
-        "weight": 0.9943,
-        "ewma_net_bps": -7.715,
-        "sample_count": 10,
-        "win_count": 4,
-        "last_reward_bps": 109.547,
-        "updated_at": "2026-11-30T00:06:38.087Z",
+        "weight": 0.899,
+        "ewma_net_bps": -8.712,
+        "sample_count": 348,
+        "win_count": 151,
+        "last_reward_bps": -46.547,
+        "updated_at": "2026-11-30T07:24:27.621Z",
         "environment": "AGY_A1"
       },
       {
         "edge_id": "oversold_rsi_dip",
         "regime": "TREND",
-        "weight": 0.9412,
-        "ewma_net_bps": -7.708,
-        "sample_count": 111,
-        "win_count": 56,
-        "last_reward_bps": 8.875,
-        "updated_at": "2026-11-30T02:44:14.755Z",
+        "weight": 0.9368,
+        "ewma_net_bps": -7.894,
+        "sample_count": 155,
+        "win_count": 68,
+        "last_reward_bps": -30.008,
+        "updated_at": "2026-11-30T06:59:21.541Z",
         "environment": "AGY_A1"
       },
       {
-        "edge_id": "scout_sec_8k_shock",
-        "regime": "TREND",
-        "weight": 0,
-        "ewma_net_bps": -5.07,
-        "sample_count": 201,
-        "win_count": 76,
-        "last_reward_bps": 8.875,
-        "updated_at": "2026-11-30T02:44:14.755Z",
+        "edge_id": "mtf_alignment",
+        "regime": "HIGH_VOL_NEWS",
+        "weight": 0.9836,
+        "ewma_net_bps": -6.739,
+        "sample_count": 9,
+        "win_count": 3,
+        "last_reward_bps": 152.603,
+        "updated_at": "2026-11-30T03:47:14.946Z",
         "environment": "AGY_A1"
       },
       {
         "edge_id": "volatility_parity",
         "regime": "TREND",
-        "weight": 0.9337,
-        "ewma_net_bps": -5.043,
-        "sample_count": 221,
-        "win_count": 81,
-        "last_reward_bps": 8.875,
-        "updated_at": "2026-11-30T02:44:14.755Z",
+        "weight": 0.9235,
+        "ewma_net_bps": -5.619,
+        "sample_count": 338,
+        "win_count": 108,
+        "last_reward_bps": -46.547,
+        "updated_at": "2026-11-30T07:24:27.620Z",
         "environment": "AGY_A1"
       }
     ],
@@ -126,9 +126,9 @@
         "strategyLane": "CORE_REGIME",
         "gitSha": "f97902d",
         "regime": "TREND",
-        "signals": 155,
+        "signals": 275,
         "liveSignals": 0,
-        "shadowSignals": 155,
+        "shadowSignals": 275,
         "avgNetRewardBps": null,
         "losingSignals": 0
       },
@@ -136,9 +136,9 @@
         "strategyLane": "CORE_REGIME",
         "gitSha": "f97902d",
         "regime": "CHOP",
-        "signals": 63,
+        "signals": 102,
         "liveSignals": 1,
-        "shadowSignals": 62,
+        "shadowSignals": 101,
         "avgNetRewardBps": -51.934,
         "losingSignals": 1
       },
@@ -146,20 +146,20 @@
         "strategyLane": "DIP_SWING",
         "gitSha": "f97902d",
         "regime": "CHOP",
-        "signals": 2,
-        "liveSignals": 2,
+        "signals": 3,
+        "liveSignals": 3,
         "shadowSignals": 0,
-        "avgNetRewardBps": 44.626,
-        "losingSignals": 1
+        "avgNetRewardBps": 60.791,
+        "losingSignals": 2
       },
       {
         "strategyLane": "CORE_REGIME",
         "gitSha": "f97902d",
         "regime": "HIGH_VOL_NEWS",
-        "signals": 1,
-        "liveSignals": 1,
+        "signals": 2,
+        "liveSignals": 2,
         "shadowSignals": 0,
-        "avgNetRewardBps": -63.89,
+        "avgNetRewardBps": 148.209,
         "losingSignals": 1
       },
       {
@@ -426,102 +426,32 @@
     "failing_groups_count": 13,
     "proposed_candidates": [
       {
+        "name": "t074-scout_crypto_panic-trend-tight",
+        "edgeId": "scout_crypto_panic",
+        "regime": "TREND",
+        "strategyLane": "CORE_REGIME",
+        "params": {
+          "regime": "TREND",
+          "observed_ewma_net_bps": -19.874,
+          "min_net_edge_bps_boost": 4.0,
+          "confidence_floor": 0.7,
+          "require_regime_alignment": true
+        },
+        "notes": "Auto-proposed by zero-token alpha audit: edge=scout_crypto_panic, regime=TREND, ewma_net_bps=-19.87, weight=0.3701"
+      },
+      {
         "name": "t074-scout_crypto_panic-chop-tight",
         "edgeId": "scout_crypto_panic",
         "regime": "CHOP",
         "strategyLane": "CORE_REGIME",
         "params": {
           "regime": "CHOP",
-          "observed_ewma_net_bps": -10.307,
+          "observed_ewma_net_bps": -16.701,
           "min_net_edge_bps_boost": 4.0,
           "confidence_floor": 0.7,
           "require_regime_alignment": true
         },
-        "notes": "Auto-proposed by zero-token alpha audit: edge=scout_crypto_panic, regime=CHOP, ewma_net_bps=-10.31, weight=0"
-      },
-      {
-        "name": "t074-volatility_parity-chop-tight",
-        "edgeId": "volatility_parity",
-        "regime": "CHOP",
-        "strategyLane": "CORE_REGIME",
-        "params": {
-          "regime": "CHOP",
-          "observed_ewma_net_bps": -9.855,
-          "min_net_edge_bps_boost": 4.0,
-          "confidence_floor": 0.7,
-          "require_regime_alignment": true
-        },
-        "notes": "Auto-proposed by zero-token alpha audit: edge=volatility_parity, regime=CHOP, ewma_net_bps=-9.86, weight=0.9104"
-      },
-      {
-        "name": "t074-regime_filter-trend-tight",
-        "edgeId": "regime_filter",
-        "regime": "TREND",
-        "strategyLane": "CORE_REGIME",
-        "params": {
-          "regime": "TREND",
-          "observed_ewma_net_bps": -9.005,
-          "min_net_edge_bps_boost": 4.0,
-          "confidence_floor": 0.7,
-          "require_regime_alignment": true
-        },
-        "notes": "Auto-proposed by zero-token alpha audit: edge=regime_filter, regime=TREND, ewma_net_bps=-9.01, weight=0.891"
-      },
-      {
-        "name": "t074-mtf_alignment-high_vol_news-tight",
-        "edgeId": "mtf_alignment",
-        "regime": "HIGH_VOL_NEWS",
-        "strategyLane": "CORE_REGIME",
-        "params": {
-          "regime": "HIGH_VOL_NEWS",
-          "observed_ewma_net_bps": -8.819,
-          "min_net_edge_bps_boost": 4.0,
-          "confidence_floor": 0.7,
-          "require_regime_alignment": true
-        },
-        "notes": "Auto-proposed by zero-token alpha audit: edge=mtf_alignment, regime=HIGH_VOL_NEWS, ewma_net_bps=-8.82, weight=0.9639"
-      },
-      {
-        "name": "t074-scout_sec_8k_shock-chop-tight",
-        "edgeId": "scout_sec_8k_shock",
-        "regime": "CHOP",
-        "strategyLane": "CORE_REGIME",
-        "params": {
-          "regime": "CHOP",
-          "observed_ewma_net_bps": -7.986,
-          "min_net_edge_bps_boost": 4.0,
-          "confidence_floor": 0.7,
-          "require_regime_alignment": true
-        },
-        "notes": "Auto-proposed by zero-token alpha audit: edge=scout_sec_8k_shock, regime=CHOP, ewma_net_bps=-7.99, weight=0"
-      },
-      {
-        "name": "t074-swing_4h_trend-high_vol_news-tight",
-        "edgeId": "swing_4h_trend",
-        "regime": "HIGH_VOL_NEWS",
-        "strategyLane": "CORE_REGIME",
-        "params": {
-          "regime": "HIGH_VOL_NEWS",
-          "observed_ewma_net_bps": -7.715,
-          "min_net_edge_bps_boost": 4.0,
-          "confidence_floor": 0.7,
-          "require_regime_alignment": true
-        },
-        "notes": "Auto-proposed by zero-token alpha audit: edge=swing_4h_trend, regime=HIGH_VOL_NEWS, ewma_net_bps=-7.71, weight=0.9943"
-      },
-      {
-        "name": "t074-oversold_rsi_dip-trend-tight",
-        "edgeId": "oversold_rsi_dip",
-        "regime": "TREND",
-        "strategyLane": "CORE_REGIME",
-        "params": {
-          "regime": "TREND",
-          "observed_ewma_net_bps": -7.708,
-          "min_net_edge_bps_boost": 4.0,
-          "rsi_max": 30,
-          "require_bounce_candle": true
-        },
-        "notes": "Auto-proposed by zero-token alpha audit: edge=oversold_rsi_dip, regime=TREND, ewma_net_bps=-7.71, weight=0.9412"
+        "notes": "Auto-proposed by zero-token alpha audit: edge=scout_crypto_panic, regime=CHOP, ewma_net_bps=-16.70, weight=0"
       },
       {
         "name": "t074-scout_sec_8k_shock-trend-tight",
@@ -530,12 +460,82 @@
         "strategyLane": "CORE_REGIME",
         "params": {
           "regime": "TREND",
-          "observed_ewma_net_bps": -5.07,
+          "observed_ewma_net_bps": -16.021,
           "min_net_edge_bps_boost": 4.0,
           "confidence_floor": 0.7,
           "require_regime_alignment": true
         },
-        "notes": "Auto-proposed by zero-token alpha audit: edge=scout_sec_8k_shock, regime=TREND, ewma_net_bps=-5.07, weight=0"
+        "notes": "Auto-proposed by zero-token alpha audit: edge=scout_sec_8k_shock, regime=TREND, ewma_net_bps=-16.02, weight=0"
+      },
+      {
+        "name": "t074-scout_sec_8k_shock-chop-tight",
+        "edgeId": "scout_sec_8k_shock",
+        "regime": "CHOP",
+        "strategyLane": "CORE_REGIME",
+        "params": {
+          "regime": "CHOP",
+          "observed_ewma_net_bps": -12.974,
+          "min_net_edge_bps_boost": 4.0,
+          "confidence_floor": 0.7,
+          "require_regime_alignment": true
+        },
+        "notes": "Auto-proposed by zero-token alpha audit: edge=scout_sec_8k_shock, regime=CHOP, ewma_net_bps=-12.97, weight=0"
+      },
+      {
+        "name": "t074-volatility_parity-chop-tight",
+        "edgeId": "volatility_parity",
+        "regime": "CHOP",
+        "strategyLane": "CORE_REGIME",
+        "params": {
+          "regime": "CHOP",
+          "observed_ewma_net_bps": -9.252,
+          "min_net_edge_bps_boost": 4.0,
+          "confidence_floor": 0.7,
+          "require_regime_alignment": true
+        },
+        "notes": "Auto-proposed by zero-token alpha audit: edge=volatility_parity, regime=CHOP, ewma_net_bps=-9.25, weight=0.9202"
+      },
+      {
+        "name": "t074-regime_filter-trend-tight",
+        "edgeId": "regime_filter",
+        "regime": "TREND",
+        "strategyLane": "CORE_REGIME",
+        "params": {
+          "regime": "TREND",
+          "observed_ewma_net_bps": -8.712,
+          "min_net_edge_bps_boost": 4.0,
+          "confidence_floor": 0.7,
+          "require_regime_alignment": true
+        },
+        "notes": "Auto-proposed by zero-token alpha audit: edge=regime_filter, regime=TREND, ewma_net_bps=-8.71, weight=0.899"
+      },
+      {
+        "name": "t074-oversold_rsi_dip-trend-tight",
+        "edgeId": "oversold_rsi_dip",
+        "regime": "TREND",
+        "strategyLane": "CORE_REGIME",
+        "params": {
+          "regime": "TREND",
+          "observed_ewma_net_bps": -7.894,
+          "min_net_edge_bps_boost": 4.0,
+          "rsi_max": 30,
+          "require_bounce_candle": true
+        },
+        "notes": "Auto-proposed by zero-token alpha audit: edge=oversold_rsi_dip, regime=TREND, ewma_net_bps=-7.89, weight=0.9368"
+      },
+      {
+        "name": "t074-mtf_alignment-high_vol_news-tight",
+        "edgeId": "mtf_alignment",
+        "regime": "HIGH_VOL_NEWS",
+        "strategyLane": "CORE_REGIME",
+        "params": {
+          "regime": "HIGH_VOL_NEWS",
+          "observed_ewma_net_bps": -6.739,
+          "min_net_edge_bps_boost": 4.0,
+          "confidence_floor": 0.7,
+          "require_regime_alignment": true
+        },
+        "notes": "Auto-proposed by zero-token alpha audit: edge=mtf_alignment, regime=HIGH_VOL_NEWS, ewma_net_bps=-6.74, weight=0.9836"
       },
       {
         "name": "t074-volatility_parity-trend-tight",
@@ -544,12 +544,12 @@
         "strategyLane": "CORE_REGIME",
         "params": {
           "regime": "TREND",
-          "observed_ewma_net_bps": -5.043,
+          "observed_ewma_net_bps": -5.619,
           "min_net_edge_bps_boost": 4.0,
           "confidence_floor": 0.7,
           "require_regime_alignment": true
         },
-        "notes": "Auto-proposed by zero-token alpha audit: edge=volatility_parity, regime=TREND, ewma_net_bps=-5.04, weight=0.9337"
+        "notes": "Auto-proposed by zero-token alpha audit: edge=volatility_parity, regime=TREND, ewma_net_bps=-5.62, weight=0.9235"
       }
     ],
     "existing_candidates_count": 0,
@@ -562,7 +562,7 @@
     "iteration": {
       "ok": true,
       "verify_ok": true,
-      "diff_hash": "b451e084d6dad7ed",
+      "diff_hash": "a16cb34d7abf040a",
       "scans": [
         {
           "repo": "agent_smith",
@@ -647,17 +647,17 @@
         "ok": true,
         "provider": "ollama",
         "model": "qwen2.5-coder:1.5b",
-        "latency_ms": 11235,
+        "latency_ms": 10183,
         "fallback_used": false
       },
-      "proposal_preview": "```python\n# Patch to optimize ingest_lane1_fast_cashflow\ndef optimize_ingest_lane1_fast_cashflow(self):\n    # Simplify the logic to reduce branch nodes\n    if self.condition:\n        # Simplified logic\n        self.process_data()\n    else:\n"
+      "proposal_preview": "```python\n# Patch: Reduce complexity of ingest_lane1_fast_cashflow\ndef ingest_lane1_fast_cashflow(self, data):\n    # Simplify data processing\n    cleaned_data = self.preprocess_data(data)\n    # Simplify cashflow calculation\n    cashflow = s"
     },
     "worktree_test": {
       "ok": true,
       "repo": "agent_smith",
       "branch": "hive/auto-wt-check",
       "verify": {
-        "repo": "smith-wt-wt-check-4120793",
+        "repo": "smith-wt-wt-check-191507",
         "ok": true,
         "checks": [
           {
