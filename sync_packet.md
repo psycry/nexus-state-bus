@@ -1,7 +1,7 @@
 # 📡 Antigravity <-> Gemini Sync Packet (`sync_packet.md`)
 
-- **Timestamp:** `2026-11-30T10:46:14Z`
-- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `148`)
+- **Timestamp:** `2026-11-30T13:14:38Z`
+- **Active Milestone Completed:** `T-054` (`COMPLETED` — Total Completed: `149`)
 - **System Status:** `ONLINE` (`agent-smith-pgvector` healthy on `:5432`, `claw-mcp-server` v0.2.0 + `models/gemini-embedding-001` 768-dim active, `nexus-state-bus.service` polling, `agent-smith-dashboard.service` active on `http://127.0.0.1:8787`, **\$0.00** contracted revenue — **Unsubmitted SBIR Ceilings: \$405,000.00** / **Uncontracted SOW Placeholders: \$20,500.00**)
 - **Public State Bus Endpoints:**
   - `https://raw.githubusercontent.com/psycry/nexus-state-bus/main/MASTER_LEDGER_FEEDBACK.json`
@@ -18,7 +18,7 @@
 
 ## 1. Recent Milestone Completions
 
-- **`T-169`** (Phase 6 — `2026-11-30 05:36`): `[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Hive & Agent Smith Peak-Efficiency Deep-Dive (`hive@5773011`, `agent_smith@98937ff`): Hardened `self_improve.py` absolute-path ring-fence & persona sanity, singleton `get_shared_engine()` PostgreSQL pool, `AGY_MOBILE` read-only gate, secret-redacted log rotation, and atomic `otel_spans.jsonl` writes (`70` Python + `Hive` + `16` Rust tests `OK`) $\rightarrow$ **`DONE`**
+- **`T-170`** (Phase 6 — `2026-11-30 08:13`): `[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Phronarch Crypto Profitability & Ensemble Sign-Inversion Forensics (`phronarch@79f95b3` live on `THE-HIVE`): Fixed `SELL`-counterfactual `-44bps -> +44bps` fee sign-inversion (`computeDirectionalSignalOutcomeBps`, auto-demoting overfitted GBDT from `38%` back to `0%` Shadow & restoring `oversold_rsi_dip` win rate `22%->56.8%`), purged shadow-polluted `adaptive_trail_params` (`is_shadow=0` only), restored setup-first `TECH_15M` discipline (blocking flat `CHOP` momentum & inverted `1.46x` low-ATR `volParityMult` sizing), blocked `60bps` `THIN_BOOK_TAKER` entries, aligned exit-monitor `rtFeePct` with `modeledEntryFeeRate` (`#169` fix), and added SQLite-hydrated 60m cooldown + ensemble/BTC4h gates to `runSwingCycle()` (`#171` fix) $\rightarrow$ **`DONE`**
 - **`T-051`** (`phronarch` — `P1`): Verify & commit `[SPOT_GUARD]` multi-exchange patch (`coinbase`/`kraken`/`binanceus` + `MARGIN_TRADING_ENABLED`), run `npx tsc --noEmit` + `verify_t040.ts`, and log local vs. A1 deployment diff $\rightarrow$ **`DONE`**
 - **`T-052`** (`agent_smith` — `P1`): Pre-flight verify all 4 staged packages (`MCP-RUST-ORCH-2026-01`, `QUANT-STREAM-OFI-2026-02`, `SBIR-2026-CIVIC-SHELTER-01` due `12/16/2026`, `NSF-SBIR-2026-AGENTIC-AI`) & upstream PR wedge issue states (`HTTP 200` / still open) into a 1-page operator review checklist $\rightarrow$ **`DONE`**
 - **`T-053`** (`agent_smith` — `P2`): Add regression tests for `router_bridge.py` + `discord`/`agent.rs` conversational fallback & plain-text unwrapping so raw JSON never leaks to Discord C2 $\rightarrow$ **`DONE`**

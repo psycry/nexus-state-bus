@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-30T10:46:15Z",
+  "generated_at": "2026-11-30T13:14:40Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -154,6 +154,7 @@
     "T-167",
     "T-168",
     "T-169",
+    "T-170",
     "T-051",
     "T-052",
     "T-053",
@@ -1166,6 +1167,13 @@
       "timestamp": "2026-11-30 05:36",
       "phase": "Phase 6",
       "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Hive & Agent Smith Peak-Efficiency Deep-Dive (`hive@5773011`, `agent_smith@98937ff`): Hardened `self_improve.py` absolute-path ring-fence & persona sanity, singleton `get_shared_engine()` PostgreSQL pool, `AGY_MOBILE` read-only gate, secret-redacted log rotation, and atomic `otel_spans.jsonl` writes (`70` Python + `Hive` + `16` Rust tests `OK`)",
+      "status": "DONE"
+    },
+    {
+      "id": "T-170",
+      "timestamp": "2026-11-30 08:13",
+      "phase": "Phase 6",
+      "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Phronarch Crypto Profitability & Ensemble Sign-Inversion Forensics (`phronarch@79f95b3` live on `THE-HIVE`): Fixed `SELL`-counterfactual `-44bps -> +44bps` fee sign-inversion (`computeDirectionalSignalOutcomeBps`, auto-demoting overfitted GBDT from `38%` back to `0%` Shadow & restoring `oversold_rsi_dip` win rate `22%->56.8%`), purged shadow-polluted `adaptive_trail_params` (`is_shadow=0` only), restored setup-first `TECH_15M` discipline (blocking flat `CHOP` momentum & inverted `1.46x` low-ATR `volParityMult` sizing), blocked `60bps` `THIN_BOOK_TAKER` entries, aligned exit-monitor `rtFeePct` with `modeledEntryFeeRate` (`#169` fix), and added SQLite-hydrated 60m cooldown + ensemble/BTC4h gates to `runSwingCycle()` (`#171` fix)",
       "status": "DONE"
     },
     {
