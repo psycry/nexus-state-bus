@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "generated_at": "2026-11-30T10:38:37Z",
+  "generated_at": "2026-11-30T10:42:31Z",
   "entity": "Digital Nomad LLC",
   "engine_name": "Autonomous Agent Business Engine",
   "db_online": true,
@@ -1081,21 +1081,21 @@
       "id": "T-157",
       "timestamp": "2026-11-30 05:36",
       "phase": "Phase 6",
-      "description": "`[ANTIGRAVITY_IDE]` Self-Evolving Agent Instruction Engine & Zero-Entropy Compaction Gate (`LSA-INV-05` \u2014 `phronarch@83a0d01`, `hive@5773011`, `agent_smith@98937ff`, `nexus-state-bus@52a214c`): Partitioned SHA-pinned Tier-2 `immutable_core_manifest.json` (`GEMINI.md`, `SOUL.md`, `AGENTS.md` byte-untouched) from bounded Tier-1 `heuristic_layer.json`, wired merge-or-prune compaction with 4-vector cross-model meta-audit & `--revert` rollback",
+      "description": "`[ANTIGRAVITY_IDE]` Self-Evolving Agent Instruction Engine & Zero-Entropy Compaction Gate (`LSA-INV-05` \u2014 `phronarch@d6d7eb4`, `hive@5773011`, `agent_smith@98937ff`, `nexus-state-bus@52a214c`): Partitioned SHA-pinned Tier-2 `immutable_core_manifest.json` (`GEMINI.md`, `SOUL.md`, `AGENTS.md` byte-untouched) from bounded Tier-1 `heuristic_layer.json`, wired merge-or-prune compaction with 4-vector cross-model meta-audit & `--revert` rollback",
       "status": "DONE"
     },
     {
       "id": "T-158",
       "timestamp": "2026-11-30 05:36",
       "phase": "Phase 6",
-      "description": "`[ANTIGRAVITY_IDE]` 4-Vector Cross-Model Audit Compression, Test-in-Function Shaping Guards & Declarative Intent Helpers (`LSA-INV-04` / `INV-07` \u2014 `hive@5773011`, `agent_smith@98937ff`, `phronarch@83a0d01`): Streamlined auditor to 4 semantic vectors (`correctness_state`, `failure_recovery`, `security_boundaries`, `shaping_bloat`), added multi-JSON fail-closed parser, unstripped-probe & zero-mock static guards, and `lsa_intent` helpers",
+      "description": "`[ANTIGRAVITY_IDE]` 4-Vector Cross-Model Audit Compression, Test-in-Function Shaping Guards & Declarative Intent Helpers (`LSA-INV-04` / `INV-07` \u2014 `hive@5773011`, `agent_smith@98937ff`, `phronarch@d6d7eb4`): Streamlined auditor to 4 semantic vectors (`correctness_state`, `failure_recovery`, `security_boundaries`, `shaping_bloat`), added multi-JSON fail-closed parser, unstripped-probe & zero-mock static guards, and `lsa_intent` helpers",
       "status": "DONE"
     },
     {
       "id": "T-159",
       "timestamp": "2026-11-30 05:36",
       "phase": "Phase 6",
-      "description": "`[ANTIGRAVITY_IDE]` LSA Systems-Architecture Binding Registry & Zero-Metaphor Scrub (`phronarch@83a0d01`, `hive@5773011`, `agent_smith@98937ff`): Updated conformance bindings and `--spec-drift` verification with zero secret leaks",
+      "description": "`[ANTIGRAVITY_IDE]` LSA Systems-Architecture Binding Registry & Zero-Metaphor Scrub (`phronarch@d6d7eb4`, `hive@5773011`, `agent_smith@98937ff`): Updated conformance bindings and `--spec-drift` verification with zero secret leaks",
       "status": "DONE"
     },
     {
@@ -1123,7 +1123,7 @@
       "id": "T-163",
       "timestamp": "2026-11-30 05:36",
       "phase": "Phase 6",
-      "description": "`[ANTIGRAVITY_IDE]` Mirror `LSA Runtime Binding Profile (v1.3)` & Attest `LSA v5.3.1` / `LSM v1.3` Conformance (`nexus-state-bus@52a214c`, `phronarch@83a0d01`, `hive@5773011`, `agent_smith@98937ff`)",
+      "description": "`[ANTIGRAVITY_IDE]` Mirror `LSA Runtime Binding Profile (v1.3)` & Attest `LSA v5.3.1` / `LSM v1.3` Conformance (`nexus-state-bus@52a214c`, `phronarch@d6d7eb4`, `hive@5773011`, `agent_smith@98937ff`)",
       "status": "DONE"
     },
     {
@@ -1144,21 +1144,21 @@
       "id": "T-166",
       "timestamp": "2026-11-30 05:36",
       "phase": "Phase 6",
-      "description": "`[ANTIGRAVITY_IDE]` Register `LSA-INV-09` (Navigable Context Locality) & Attest `LSA v5.3.1` / `LSM v1.3` / `Binding Profile v1.3` Domain-Neutral Split (`phronarch@83a0d01`, `hive@5773011`, `agent_smith@98937ff`, `nexus-state-bus@52a214c`)",
+      "description": "`[ANTIGRAVITY_IDE]` Register `LSA-INV-09` (Navigable Context Locality) & Attest `LSA v5.3.1` / `LSM v1.3` / `Binding Profile v1.3` Domain-Neutral Split (`phronarch@d6d7eb4`, `hive@5773011`, `agent_smith@98937ff`, `nexus-state-bus@52a214c`)",
       "status": "DONE"
     },
     {
       "id": "T-167",
       "timestamp": "2026-11-30 05:36",
       "phase": "Phase 6",
-      "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Phronarch Execution, Reconciliation & Readiness Deep-Dive (`phronarch@83a0d01`): Fixed `[PARTIAL 50%]` win-rate deflation, `[TECH_FRICTION]` 100% scalp veto wall, post-cancel partial-fill `fetchOrder` credit, bounded `sweepOrphanedEdgeSignals`, IEX `computeSpreadBps` one-sided quote guards, and off-hours `/liquidate-all` sub-lot handling",
+      "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Phronarch Execution, Reconciliation & Readiness Deep-Dive (`phronarch@d6d7eb4`): Fixed `[PARTIAL 50%]` win-rate deflation, `[TECH_FRICTION]` 100% scalp veto wall, post-cancel partial-fill `fetchOrder` credit, bounded `sweepOrphanedEdgeSignals`, IEX `computeSpreadBps` one-sided quote guards, and off-hours `/liquidate-all` sub-lot handling",
       "status": "DONE"
     },
     {
       "id": "T-168",
       "timestamp": "2026-11-30 05:36",
       "phase": "Phase 6",
-      "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Phronarch Directional Ensemble Recalibration, Scout Feed Hygiene, `edgeVotes` `NaN` Fix & Dashboard Connection Resilience (`phronarch@83a0d01`): Excluded non-directional sizing rules (`volatility_parity`, `dynamic_atr_brackets`) from directional voting, wired perp `funding_rate_bias` + `swing_4h_trend` + crypto `newsSentiment` + inverse-ETF scout sign flip + `-3.0 bps` scout auto-demotion, fixed `scout/main.go` 8-K/crowd/Polymarket queries, flattened `edgeVotes`, and added 3-strike dashboard hysteresis + faster SSH keepalives; live on `THE-HIVE`",
+      "description": "`[OPERATOR_PSYCRY]` / `[ANTIGRAVITY_IDE]` Phronarch Directional Ensemble Recalibration, Scout Feed Hygiene, `edgeVotes` `NaN` Fix & Dashboard Connection Resilience (`phronarch@d6d7eb4`): Excluded non-directional sizing rules (`volatility_parity`, `dynamic_atr_brackets`) from directional voting, wired perp `funding_rate_bias` + `swing_4h_trend` + crypto `newsSentiment` + inverse-ETF scout sign flip + `-3.0 bps` scout auto-demotion, fixed `scout/main.go` 8-K/crowd/Polymarket queries, flattened `edgeVotes`, and added 3-strike dashboard hysteresis + faster SSH keepalives; live on `THE-HIVE`",
       "status": "DONE"
     },
     {
