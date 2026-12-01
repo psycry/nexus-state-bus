@@ -3,7 +3,7 @@ title: "Lease Authority, Revision-Fenced Checkpoints, & Deploy Mutex"
 lsa_slot: "LSA-INV-03"
 scope: "shared/contracts"
 tier_lock: "TIER_1"
-token_est: 247
+token_est: 288
 atomic_clauses:
   - "Bind all execution leases and monotonic task sequences exclusively to engine.lsa_leases on THE-HIVE, failing closed if unreachable."
   - "Acquire 30-minute atomic CAS leases keyed by task_id and module_scope, renewing per phase ([PHASE_A_DONE])."
@@ -11,6 +11,7 @@ atomic_clauses:
   - "Halt Master Ledger writes immediately and alert [OPERATOR_PSYCRY] whenever an unexpired rival LOCKED_BY token is present."
   - "Name SQL migrations with UTC timestamps (YYYYMMDDHHMMSS_desc.sql), tag writes with <AGENT_ID>, and verify schema columns before unlock."
   - "Serialize container rebuilds and restarts behind atomic lease:deploy:<service> gated on <75% RAM and <80% disk utilization."
+  - "On port-blocked networks, reach THE-HIVE (158.101.108.156, /root/phronarch, /opt/agent_smith) via the-hive-cf SSH or scripts/oci_run.py --cf-tunnel over HTTPS 443."
 learned_heuristics:
   - "Execute multi-line Google Doc replaceAllText edits via gdocs mutate replace and single-line edits via gdocs mutate sed."
   - "Extract Google Doc body text from tabs[0].documentTab.body.content when readonly read --json omits top-level body."
