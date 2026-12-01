@@ -1,17 +1,17 @@
 <!-- GENERATED FROM graph/*.yaml BY engine/ncg_compiler.py — DO NOT EDIT BY HAND -->
 # LSA Runtime Binding Profile
 
-*Profile v1.4 — Concrete System Blueprint, Stack Scaffolding, Wire-Token Enum Registry, & Navigable Context Graph (NCG) Bindings (Conforming to LSA v5.3.2 / LSM v1.3)*
+*Profile v1.5 — Concrete System Blueprint, Stack Scaffolding, Wire-Token Enum Registry, & Navigable Context Graph (NCG) Bindings (Conforming to LSA v5.3.3 / LSM v1.3)*
 
-- **Canonical Google Doc (LSA Runtime Binding Profile v1.4):** https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit
-- **Living Systems Architecture (LSA) Specification (v5.3.2):** https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit
+- **Canonical Google Doc (LSA Runtime Binding Profile v1.5):** https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit
+- **Living Systems Architecture (LSA) Specification (v5.3.3):** https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit
 - **Living Systems Methodology (LSM) (v1.3):** https://docs.google.com/document/d/1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ/edit
 - **Nexus State Bus Master Ledger:** https://docs.google.com/document/d/1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs/edit
 - **Machine-Traversable NCG Nodes:** [`../graph/`](../graph/) (`engine.ncg_nodes` + `engine.ncg_edges` on `THE-HIVE`)
 
 ---
 
-## 1. Adjacency-Ordered LSA v5.3.2 Runtime Binding Matrix (`LSA-INV-01` .. `LSA-INV-09`)
+## 1. Adjacency-Ordered LSA v5.3.3 Runtime Binding Matrix (`LSA-INV-01` .. `LSA-INV-09`)
 
 | Module | LSA Invariant(s) | Scope | Tier Lock | Token Est |
 | :--- | :--- | :--- | :--- | ---: |

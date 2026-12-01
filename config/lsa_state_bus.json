@@ -1,7 +1,7 @@
 {
-  "lsa_conformance_version": "v5.3.2",
+  "lsa_conformance_version": "v5.3.3",
   "lsm_version": "v1.3",
-  "binding_profile_version": "v1.4",
+  "binding_profile_version": "v1.5",
   "blue_green_prompt_compilation": true,
   "ncg_enabled": true,
   "invariants": [
