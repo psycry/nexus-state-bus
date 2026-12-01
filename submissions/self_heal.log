@@ -12,3 +12,4 @@
 [2026-11-30T18:04:17Z] SELF_HEAL target=agent-smith-pgvector action="docker start/restart agent-smith-pgvector" healthy=False
 [2026-11-30T18:04:17Z] SELF_HEAL target=hive-ollama action="docker start/restart hive-ollama" healthy=False
 [2026-11-30T18:04:17Z] SELF_HEAL target=agent-smith-dashboard.service action="systemctl --user restart agent-smith-dashboard.service" healthy=False
+[2026-12-01T07:50:48Z] SELF_HEAL target=nexus-state-bus.service action="systemctl --user restart nexus-state-bus.service" healthy=True

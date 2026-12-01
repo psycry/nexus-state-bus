@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-01T05:05:02Z",
-  "hours_since_operator": 14.2,
+  "generated_at": "2026-12-01T19:17:22Z",
+  "hours_since_operator": 28.41,
   "continuity": {
-    "mode": "ACTIVE_COLLAB",
+    "mode": "AUTONOMOUS_CONTINUITY",
     "force_local_only": false,
     "max_cloud_burst": true
   },
   "systemd_units": {
     "nexus-state-bus.service": "active",
-    "agent-smith-sweep.timer": "active",
-    "agent-smith-watchdog.timer": "active",
-    "agent-smith-dashboard.service": "active"
+    "agent-smith-sweep.timer": "inactive",
+    "agent-smith-watchdog.timer": "inactive",
+    "agent-smith-dashboard.service": "inactive"
   },
   "qa_total_packages": 4,
   "qa_fail_count": 0,
