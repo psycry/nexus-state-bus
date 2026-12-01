@@ -18,7 +18,7 @@
 | `MOD-01` | `LSA-INV-03` | `shared/wire_enums` | `TIER_2` | `212` |
 | `MOD-02` | `LSA-INV-01,LSA-INV-04` | `shared/boundary_contracts` | `TIER_1` | `221` |
 | `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `158` |
-| `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `288` |
+| `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `287` |
 | `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `240` |
 | `MOD-06` | `LSA-INV-05` | `shared/instructions` | `TIER_1` | `212` |
 | `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `161` |
@@ -60,14 +60,13 @@
 - Ring-fence Strategic Mandate, Core Guardrails, GEMINI.md/SOUL.md Immutable Cores, and LSM/LSA/Profile specs under Tier-2 [OPERATOR_PSYCRY] / [GEMINI_CLOUD] lock.
 - **1-Hop Signposts:** `GOVERNS_SCOPE -> MOD-06` (SHA-pinned Immutable Core vs. Tier-1 Heuristic Layer) | `GOVERNS_SCOPE -> MOD-08` (Tier-2 live capital cutover & shadow burn-in readiness gates)
 
-### `[MOD-04]` Lease Authority, Revision-Fenced Checkpoints, & Deploy Mutex (`LSA-INV-03` | `scope: shared/contracts` | `288` tokens)
+### `[MOD-04]` Lease Authority, Revision-Fenced Checkpoints, & Deploy Mutex (`LSA-INV-03` | `scope: shared/contracts` | `287` tokens)
 
-- Bind all execution leases and monotonic task sequences exclusively to engine.lsa_leases on THE-HIVE, failing closed if unreachable.
-- Acquire 30-minute atomic CAS leases keyed by task_id and module_scope, renewing per phase ([PHASE_A_DONE]).
-- Hold Master Ledger [LOCK_STATUS] only for 2-3s per-task checkpoints (90s TTL) bound to Google Docs writeControl.requiredRevisionId.
-- Halt Master Ledger writes immediately and alert [OPERATOR_PSYCRY] whenever an unexpired rival LOCKED_BY token is present.
+- Bind all leases and task sequences to engine.lsa_leases on THE-HIVE (fail closed if unreachable); acquire 30m CAS leases by task_id and scope.
+- Hold Master Ledger [LOCK_STATUS] only for 2-3s writeControl.requiredRevisionId checkpoints (90s TTL); halt immediately if an unexpired rival LOCKED_BY exists.
 - Name SQL migrations with UTC timestamps (YYYYMMDDHHMMSS_desc.sql), tag writes with <AGENT_ID>, and verify schema columns before unlock.
-- Serialize container rebuilds and restarts behind atomic lease:deploy:<service> gated on <75% RAM and <80% disk utilization.
+- Commit and push to Git, then ask [OPERATOR_PSYCRY] whether to deploy to THE-HIVE now or wait; serialize deploys behind lease:deploy:<service> (<75% RAM, <80% disk).
+- Enforce single-hive-mind parity across all nodes (no 'local-only' state): every node runs against the same canonical Git + THE-HIVE environment.
 - On port-blocked networks, reach THE-HIVE (158.101.108.156, /root/phronarch, /opt/agent_smith) via the-hive-cf SSH or scripts/oci_run.py --cf-tunnel over HTTPS 443.
 - **Attached Node-Scoped Heuristics (`LSA-INV-05`):**
   - Execute multi-line Google Doc replaceAllText edits via gdocs mutate replace and single-line edits via gdocs mutate sed.
