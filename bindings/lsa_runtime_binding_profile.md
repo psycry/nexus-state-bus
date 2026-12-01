@@ -1,17 +1,17 @@
 <!-- GENERATED FROM graph/*.yaml BY engine/ncg_compiler.py — DO NOT EDIT BY HAND -->
 # LSA Runtime Binding Profile
 
-*Profile v1.3 — Concrete System Blueprint, Stack Scaffolding, Wire-Token Enum Registry, & Navigable Context Graph (NCG) Bindings (Conforming to LSA v5.3.1 / LSM v1.3)*
+*Profile v1.4 — Concrete System Blueprint, Stack Scaffolding, Wire-Token Enum Registry, & Navigable Context Graph (NCG) Bindings (Conforming to LSA v5.3.2 / LSM v1.3)*
 
-- **Canonical Google Doc (LSA Runtime Binding Profile v1.3):** https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit
-- **Living Systems Architecture (LSA) Specification (v5.3.1):** https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit
+- **Canonical Google Doc (LSA Runtime Binding Profile v1.4):** https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit
+- **Living Systems Architecture (LSA) Specification (v5.3.2):** https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit
 - **Living Systems Methodology (LSM) (v1.3):** https://docs.google.com/document/d/1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ/edit
 - **Nexus State Bus Master Ledger:** https://docs.google.com/document/d/1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs/edit
 - **Machine-Traversable NCG Nodes:** [`../graph/`](../graph/) (`engine.ncg_nodes` + `engine.ncg_edges` on `THE-HIVE`)
 
 ---
 
-## 1. Adjacency-Ordered LSA v5.3.1 Runtime Binding Matrix (`LSA-INV-01` .. `LSA-INV-09`)
+## 1. Adjacency-Ordered LSA v5.3.2 Runtime Binding Matrix (`LSA-INV-01` .. `LSA-INV-09`)
 
 | Module | LSA Invariant(s) | Scope | Tier Lock | Token Est |
 | :--- | :--- | :--- | :--- | ---: |
@@ -20,7 +20,7 @@
 | `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `158` |
 | `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `247` |
 | `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `240` |
-| `MOD-06` | `LSA-INV-05` | `shared/instructions` | `TIER_1` | `170` |
+| `MOD-06` | `LSA-INV-05` | `shared/instructions` | `TIER_1` | `212` |
 | `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `161` |
 | `MOD-08` | `LSA-INV-08` | `phronarch/venue_cutover` | `TIER_2` | `185` |
 | `MOD-09` | `LSA-INV-09` | `agent_smith/mcp` | `TIER_1` | `171` |
@@ -85,12 +85,13 @@
   - Rewrite leading T-NEXT-<n> and DEPENDS_ON: T-NEXT-<n> links atomically without mutating descriptive prose examples.
 - **1-Hop Signposts:** `USES_ENUM -> MOD-01` (PLACEMENT, T-NEXT, [EOF_READY], & === CYCLE_CUT === wire literals) | `IMPLEMENTS -> MOD-09` (Assembles single-task micro-bundles with 1-hop NCG context slices)
 
-### `[MOD-06]` Zero-Entropy Self-Evolving Instructions & Living-Doc Cascade (`LSA-INV-05` | `scope: shared/instructions` | `170` tokens)
+### `[MOD-06]` Zero-Entropy Self-Evolving Instructions & Living-Doc Cascade (`LSA-INV-05` | `scope: shared/instructions` | `212` tokens)
 
 - Verify SHA-256 byte integrity of Tier-2 Ring-Fenced GEMINI.md, SOUL.md, and AGENTS.md Immutable Core manifests before any instruction mutation.
 - Attach learned Tier-1 runtime heuristics directly to boundary-scoped NCG nodes rather than accumulating monolithic global prompt text.
 - Enforce <=300 tokens and <=8 atomic clauses per node, requiring merge-or-prune net-neutral or negative token deltas once warm.
 - Pass every candidate heuristic diff through a clean-context 4-Vector cross-model meta-audit and auto-revert on burst regression.
+- On model version shifts, serve cached or JIT fallback paths in the active Blue slot while compiling, auditing, and validating the Green slot before atomic pointer flip.
 - Mirror canonical Gemini Cloud skills (nexus-state-bus, lsa-spec-ledger-sync) and workstation bootstrap playbooks under psycry/nexus-state-bus/.
 - **1-Hop Signposts:** `BOUNDED_BY -> MOD-03` (Tier-2 Sovereign Ring-Fence over Immutable Core & LSM/LSA specs) | `AUDITED_BY -> MOD-07` (Clean-context 4-Vector cross-model meta-audit) | `ATTACHED_HEURISTIC -> MOD-09` (Node-scoped ncg_evolve persistence in engine.ncg_nodes)
 
