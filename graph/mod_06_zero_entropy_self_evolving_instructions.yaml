@@ -1,16 +1,15 @@
 node_id: "MOD-06"
-title: "Zero-Entropy Self-Evolving Instructions & Living-Doc Cascade"
+title: "Node-Scoped Metaprogramming (NSM) & Living-Doc Cascade"
 lsa_slot: "LSA-INV-05"
 scope: "shared/instructions"
 tier_lock: "TIER_1"
-token_est: 212
+token_est: 200
 atomic_clauses:
-  - "Verify SHA-256 byte integrity of Tier-2 Ring-Fenced GEMINI.md, SOUL.md, and AGENTS.md Immutable Core manifests before any instruction mutation."
-  - "Attach learned Tier-1 runtime heuristics directly to boundary-scoped NCG nodes rather than accumulating monolithic global prompt text."
-  - "Enforce <=300 tokens and <=8 atomic clauses per node, requiring merge-or-prune net-neutral or negative token deltas once warm."
-  - "Pass every candidate heuristic diff through a clean-context 4-Vector cross-model meta-audit and auto-revert on burst regression."
-  - "On model version shifts, serve cached or JIT fallback paths in the active Blue slot while compiling, auditing, and validating the Green slot before atomic pointer flip."
-  - "Mirror canonical Gemini Cloud skills (nexus-state-bus, lsa-spec-ledger-sync) and workstation bootstrap playbooks under psycry/nexus-state-bus/."
+  - "Keep GEMINI.md and SOUL.md as minimal read-only (chmod 444) SHA-256 pinned IMMUTABLE_CORE stubs; never write process rules, paths, or persona edits into them."
+  - "Attach learned Tier-1 runtime heuristics and persona/voice-calibration state directly to <=300-token NCG nodes in engine.ncg_nodes and graph/*.yaml."
+  - "Enforce <=300 tokens and <=8 atomic clauses per node via merge-or-prune net-neutral compaction, 4-Vector meta-audit, and SHA-256 burst-regression revert."
+  - "On model version shifts, serve cached or JIT fallback paths in the active Blue slot while compiling, auditing, and shadow-validating the Green slot before atomic flip."
+  - "Cascade living-doc updates across LSM & LSA Documents (LSM, Book Roadmap, LSA Spec, LSM/LSA Runtime Binding, Commercial Strategy & GTM) and mirror skills/BOOTSTRAP.md."
 learned_heuristics: []
 edges:
   - edge_type: "BOUNDED_BY"

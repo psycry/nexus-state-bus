@@ -3,7 +3,7 @@ title: "Lease Authority, Revision-Fenced Checkpoints, & Deploy Mutex"
 lsa_slot: "LSA-INV-03"
 scope: "shared/contracts"
 tier_lock: "TIER_1"
-token_est: 287
+token_est: 281
 atomic_clauses:
   - "Bind all leases and task sequences to engine.lsa_leases on THE-HIVE (fail closed if unreachable); acquire 30m CAS leases by task_id and scope."
   - "Hold Master Ledger [LOCK_STATUS] only for 2-3s writeControl.requiredRevisionId checkpoints (90s TTL); halt immediately if an unexpired rival LOCKED_BY exists."
@@ -12,8 +12,8 @@ atomic_clauses:
   - "Enforce single-hive-mind parity across all nodes (no 'local-only' state): every node runs against the same canonical Git + THE-HIVE environment."
   - "On port-blocked networks, reach THE-HIVE (158.101.108.156, /root/phronarch, /opt/agent_smith) via the-hive-cf SSH or scripts/oci_run.py --cf-tunnel over HTTPS 443."
 learned_heuristics:
-  - "Execute multi-line Google Doc replaceAllText edits via gdocs mutate replace and single-line edits via gdocs mutate sed."
-  - "Extract Google Doc body text from tabs[0].documentTab.body.content when readonly read --json omits top-level body."
+  - "Use gdocs mutate replace for multi-line, mutate sed for single-line, and tabs[0].documentTab.body.content."
+  - "Resolve Ledger, Inbox, Archives, and LSM/LSA docs strictly by Drive ID under Nexus State Bus & Ledgers."
 edges:
   - edge_type: "USES_ENUM"
     dst_id: "MOD-01"
