@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-12-02T20:41:31Z",
+  "timestamp": "2026-12-02T20:41:50Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
-  "latest_milestone": "T-196",
+  "latest_milestone": "T-054",
   "status": "COMPLETED",
   "completed_milestones": [
     "T-001",
@@ -283,7 +283,7 @@
       "Rebuilt release binary target/release/claw-mcp-server and verified clean JSON-RPC stdio handshake + systemd service reload."
     ]
   },
-  "note": "T-193, T-194 & T-196 flipped to DONE on Master Ledger inside Nexus State Bus & Ledgers; halting at [PREFLIGHT_GATE] for Phronarch & SOUL.md confirmations.",
+  "note": "T-014 Harness IPC Diagnostic & Pipe Unblock resolved; concurrent async stdio drain + stdin null isolation verified.",
   "gdoc_push_mode": "GITHUB_STATE_BUS_CANONICAL (GDOC_WEBHOOK_URL/OAUTH unset -> published to psycry/nexus-state-bus)",
   "lsa_control_plane": {
     "cycle_cut_policy": "FIFO_POP_AND_STOP",
@@ -298,9 +298,9 @@
     "headroom": {
       "ok": true,
       "lsa_conformance_version": "v5.3.3",
-      "ram_used_pct": 23.77,
+      "ram_used_pct": 23.76,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 30453,
+      "mem_avail_mb": 30457,
       "mem_total_mb": 39950,
       "disk_path": "/",
       "disk_used_pct": 17.45,
