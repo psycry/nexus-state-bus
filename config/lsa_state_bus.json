@@ -3,6 +3,7 @@
   "lsm_version": "v1.3",
   "binding_profile_version": "v1.5",
   "blue_green_prompt_compilation": true,
+  "preflight_model_risk_gate": true,
   "ncg_enabled": true,
   "invariants": [
     "LSA-INV-01",
@@ -20,9 +21,21 @@
   "execution_lease_ttl_seconds": 1800,
   "doc_checkpoint_ttl_seconds": 90,
   "inbox_default_placement": "NEXT_BURST",
+  "state_bus_folder_name": "Nexus State Bus & Ledgers",
+  "state_bus_folder_id": "1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE",
   "inbox_folder_id": "1E4hwzS2-U6gecXd5XKwppDPFvWGFZ3vw",
   "archives_folder_id": "1-YhtW4gy5MfS4hNL24neusUi2aTn6oSr",
   "master_ledger_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
+  "lsm_lsa_docs_folder_name": "LSM & LSA Documents",
+  "lsm_lsa_docs_folder_id": "1vYonpIa_An-D_rYQVrS8HRWV56A8evrT",
+  "lsm_lsa_subfolders": {
+    "Living Systems Methodology (LSM)": "14puQhrPf0LoqIEWv-M5ZW9-PL_gvhtac",
+    "Living Systems Architecture (LSA)": "1pq2nMT-aOkbp5CNMj6T7ALrQJUABzUuW",
+    "LSM/LSA Runtime Binding": "1Ob4FO9amrWpdJbi1DK5MpTSM9RnDMKfH",
+    "Commercial Strategy & GTM": "1-pB8i5jAgrMXbZJ7jx_CHK17xYoqjgzw"
+  },
+  "full_manuscript_doc_id": "1GNqQOAC-3b8bDHWSwPLvDxwIP_QHdB6jIYDgBS0Wx-o",
+  "book_roadmap_doc_id": "1IEbJI9VhsLbqIQs8X1oOgWyGgP_Z3bZAmf4mLWkfNac",
   "lsa_spec_doc_id": "1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE",
   "lsm_doc_id": "1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ",
   "binding_profile_doc_id": "1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA"
