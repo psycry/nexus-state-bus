@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-12-02T20:40:16Z",
+  "timestamp": "2026-12-02T20:41:31Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
-  "latest_milestone": "T-054",
+  "latest_milestone": "T-196",
   "status": "COMPLETED",
   "completed_milestones": [
     "T-001",
@@ -283,30 +283,30 @@
       "Rebuilt release binary target/release/claw-mcp-server and verified clean JSON-RPC stdio handshake + systemd service reload."
     ]
   },
-  "note": "T-014 Harness IPC Diagnostic & Pipe Unblock resolved; concurrent async stdio drain + stdin null isolation verified.",
+  "note": "T-193, T-194 & T-196 flipped to DONE on Master Ledger inside Nexus State Bus & Ledgers; halting at [PREFLIGHT_GATE] for Phronarch & SOUL.md confirmations.",
   "gdoc_push_mode": "GITHUB_STATE_BUS_CANONICAL (GDOC_WEBHOOK_URL/OAUTH unset -> published to psycry/nexus-state-bus)",
   "lsa_control_plane": {
     "cycle_cut_policy": "FIFO_POP_AND_STOP",
     "burst_queue": {
-      "has_cycle_cut": true,
-      "above_cut_count": 9,
+      "has_cycle_cut": false,
+      "above_cut_count": 0,
       "eligible_above_cut_count": 0,
-      "below_cut_count": 11,
-      "ready_to_pop_and_stop": true,
+      "below_cut_count": 0,
+      "ready_to_pop_and_stop": false,
       "eligible_item_ids": []
     },
     "headroom": {
       "ok": true,
       "lsa_conformance_version": "v5.3.3",
-      "ram_used_pct": 23.34,
+      "ram_used_pct": 23.77,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 30628,
+      "mem_avail_mb": 30453,
       "mem_total_mb": 39950,
       "disk_path": "/",
       "disk_used_pct": 17.45,
       "data_disk_used_pct": null,
       "max_disk_pct": 80.0,
-      "disk_free_gb": 767.3,
+      "disk_free_gb": 767.31,
       "single_node_profile": {
         "in_process_only": true,
         "new_oci_instances_allowed": 0,
