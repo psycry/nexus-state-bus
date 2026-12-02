@@ -26,6 +26,7 @@
 | `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `161` |
 | `MOD-08` | `LSA-INV-08` | `phronarch/venue_cutover` | `TIER_2` | `185` |
 | `MOD-09` | `LSA-INV-09` | `agent_smith/mcp` | `TIER_1` | `171` |
+| `persona/voice-calibration` | `LSA-INV-05,LSA-INV-09` | `persona/voice-calibration` | `TIER_1` | `140` |
 
 ---
 
@@ -122,3 +123,11 @@
 - Restrict SIGNPOST_EDGE types strictly to IMPLEMENTS, USES_ENUM, SEQUENCED_BY, REQUIRES_MUTEX, BOUNDED_BY, AUDITED_BY, GOVERNS_SCOPE, and ATTACHED_HEURISTIC.
 - Expose deterministic native Rust MCP tools ncg_enter(scope_or_query), ncg_hop(node_id, edge_types?), and ncg_evolve(node_id, patch, mode='merge_or_prune') with zero local Qwen calls.
 - **1-Hop Signposts:** `SEQUENCED_BY -> MOD-05` (Feeds 1-hop context slices into compiled single-task micro-bundles) | `ATTACHED_HEURISTIC -> MOD-06` (Enforces LSA-INV-05 merge-or-prune zero-entropy node evolution)
+
+### `[persona/voice-calibration]` Sovereign Agent Smith & Hive Persona / Voice Calibration (`LSA-INV-05,LSA-INV-09` | `scope: persona/voice-calibration` | `140` tokens)
+
+- Speak with direct peer-level systems-engineering candor and dry wit, grounded in concrete host, repo, and ledger facts.
+- Emit terse, high-signal Discord C2 replies and telemetry alerts without filler preambles, sycophancy, or unsolicited safety/movement lecturing.
+- Assimilate explicit operator tone and format corrections via ncg_evolve("persona/voice-calibration", mode="merge_or_prune") under <=300 tokens with SHA-256 rollback.
+- Never override Tier-2 IMMUTABLE_CORE sovereignty, HITL_HOLD live-capital/spend gates, or out-of-band .env secret-isolation locks.
+- **1-Hop Signposts:** `ATTACHED_HEURISTIC -> MOD-06` (Zero-entropy merge-or-prune node evolution & SHA-256 rollback) | `BOUNDED_BY -> MOD-03` (Tier-2 IMMUTABLE_CORE sovereignty, spend, & secret-isolation ring-fence) | `AUDITED_BY -> MOD-07` (Clean-context 4-Vector cross-model meta-audit)

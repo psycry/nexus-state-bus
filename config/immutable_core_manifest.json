@@ -28,10 +28,12 @@
       "paths": [
         "/home/psycry/Projects/hive/SOUL.md",
         "/opt/hive/SOUL.md",
+        "/home/psycry/Projects/agent_smith/SOUL.md",
+        "/opt/agent_smith/SOUL.md",
         "/home/psycry/Projects/nexus-state-bus/SOUL.md"
       ],
-      "sha256": "e7ed7e22fc6fcf66344486ba660e032cf6ee5f810ce207fccd69600da6948865",
-      "bytes": 7934
+      "sha256": "2252511e898167ce31a3cbda6767179c4d9a77309762ee7387d3ddd91e13b79d",
+      "bytes": 2531
     },
     {
       "logical_id": "agent_smith_workspace_agents",
