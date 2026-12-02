@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-12-02T20:38:56Z",
+  "timestamp": "2026-12-02T20:39:21Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
-  "latest_milestone": "T-054",
+  "latest_milestone": "T-196",
   "status": "COMPLETED",
   "completed_milestones": [
     "T-001",
@@ -283,7 +283,7 @@
       "Rebuilt release binary target/release/claw-mcp-server and verified clean JSON-RPC stdio handshake + systemd service reload."
     ]
   },
-  "note": "T-014 Harness IPC Diagnostic & Pipe Unblock resolved; concurrent async stdio drain + stdin null isolation verified.",
+  "note": "T-193, T-194 & T-196 DONE: LSA v5.3.3 / Profile v1.5 NCG sync, Rust PREFLIGHT_GATE scanner, standalone CYCLE_CUT anchor, and Drive migration into Nexus State Bus & Ledgers.",
   "gdoc_push_mode": "GITHUB_STATE_BUS_CANONICAL (GDOC_WEBHOOK_URL/OAUTH unset -> published to psycry/nexus-state-bus)",
   "lsa_control_plane": {
     "cycle_cut_policy": "FIFO_POP_AND_STOP",
@@ -298,9 +298,9 @@
     "headroom": {
       "ok": true,
       "lsa_conformance_version": "v5.3.3",
-      "ram_used_pct": 23.62,
+      "ram_used_pct": 23.59,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 30515,
+      "mem_avail_mb": 30525,
       "mem_total_mb": 39950,
       "disk_path": "/",
       "disk_used_pct": 17.45,
