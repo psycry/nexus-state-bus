@@ -1,6 +1,6 @@
 # CONTEXT_CAPSULE.md — The Hive Rolling Recovery Snapshot
 
-- **Generated UTC:** `2026-12-03T00:07:15Z` | **Node:** `the-hive-a1` | **WAL Events:** `81699`
+- **Generated UTC:** `2026-12-03T01:07:11Z` | **Node:** `the-hive-a1` | **WAL Events:** `81888`
 - **Sovereign Triad:** **Argon/Antigravity (`he/him`)** · **Gemini (`she/her`)** · **Agent Smith (`it/its`)**
 - **Boot Contract (Read In Full):** `SOUL.md` (persona/rules) + `ARCHITECTURE.md` (design) + `CONTEXT_CAPSULE.md` + `HIVE_LEDGER.md`
 - **Public State Bus Mirror:** `psycry/nexus-state-bus` (`main`) — `SOUL.md`, `ARCHITECTURE.md`, `CONTEXT_CAPSULE.md`, `HIVE_LEDGER.md`
@@ -12,20 +12,20 @@
 
 ## 2. Latest Handshake & Recent Ledger Events (Last 10)
 - **Latest `HIVE_PONG`:** Event `193` (`2026-11-14T19:12:23Z`, `053a641187ca2fba`): `{"classification": {"label": "code", "latency_ms": 3623, "model": "qwen2.5-coder:1.5b", "source": "ollama", "tokens": 2}, "ping": "HELLO_HIVE_BUS_CHECK", "ping_key": "b04805efba35"`
-- **Latest `PROMPT_OPT`:** Event `81630` (`2026-12-02T23:45:34Z`, `de34b733fc3e2a3f`): `{"agent": "agent_smith", "candidate_updated": false, "metrics": {"generate": {"calls": 5, "fail": 0, "lat_sum": 55954, "ok": 5}, "intent": {"calls": 0, "fallbac`
+- **Latest `PROMPT_OPT`:** Event `81888` (`2026-12-03T01:07:11Z`, `585aa609b3314d63`): `{"agent": "agent_smith", "candidate_updated": false, "metrics": {"generate": {"calls": 2, "fail": 0, "lat_sum": 24511, "ok": 2}, "intent": {"calls": 0, "fallbac`
 
 | ID | UTC | Node | Type | Masked Payload Summary |
 |---:|---|---|---|---|
-| 81699 | 2026-12-03T00:07:15Z | `control_plane` | `TASK_QUEUED` | `{"node": "local_worker", "src": "local", "task": "[AGENT_SMITH] **REMINDER \u2014 Configure GitHu...` |
-| 81698 | 2026-12-03T00:07:14Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` |
-| 81697 | 2026-12-03T00:07:14Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` |
-| 81696 | 2026-12-03T00:07:14Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` |
-| 81695 | 2026-12-03T00:07:12Z | `control_plane` | `PERPETUAL_START` | `{"interval_s": 60}` |
-| 81694 | 2026-12-03T00:07:12Z | `control_plane` | `GATEWAY_START` | `{"listen": "[IP_REDACTED]:8799"}` |
-| 81693 | 2026-12-03T00:06:44Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` |
-| 81692 | 2026-12-03T00:06:44Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` |
-| 81691 | 2026-12-03T00:06:44Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` |
-| 81690 | 2026-12-03T00:05:43Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` |
+| 81888 | 2026-12-03T01:07:11Z | `local_worker` | `PROMPT_OPT` | `{"agent": "agent_smith", "candidate_updated": false, "metrics": {"generate": {"calls": 2, "fail":...` |
+| 81887 | 2026-12-03T01:07:11Z | `local_worker` | `PROVIDER_GENERATE` | `{"fallback_used": false, "latency_ms": 6168, "model": "qwen2.5-coder:1.5b", "ok": true, "prefer":...` |
+| 81886 | 2026-12-03T01:07:04Z | `local_worker` | `PERSONA_REJECTED_SANITY` | `{"anchors": ["branch", "code", "hive", "ledger", "ollama", "Module-P4", "python", "rust", "smith"...` |
+| 81885 | 2026-12-03T01:07:04Z | `local_worker` | `PROVIDER_GENERATE` | `{"fallback_used": false, "latency_ms": 14955, "model": "qwen2.5-coder:1.5b", "ok": true, "prefer"...` |
+| 81884 | 2026-12-03T01:06:49Z | `local_worker` | `WORKTREE_TEST` | `{"branch": "hive/auto-wt-check", "ok": true, "repo": "hive"}` |
+| 81883 | 2026-12-03T01:06:49Z | `local_worker` | `WORKER_VERIFY` | `{"cmd": "/bin/python3.9 -m py_compile hive/__init__.py hive/adversarial_audit.py hive/capsule.py"...` |
+| 81882 | 2026-12-03T01:06:49Z | `local_worker` | `SELF_IMPROVE_ITER` | `{"agent": "agent_smith", "branch": "read_only_audit", "diff_hash": "f36b2e3b34e4b0e3", "hotspots_...` |
+| 81881 | 2026-12-03T01:06:49Z | `local_worker` | `PROVIDER_GENERATE` | `{"fallback_used": false, "latency_ms": 9556, "model": "qwen2.5-coder:1.5b", "ok": true, "prefer":...` |
+| 81880 | 2026-12-03T01:06:40Z | `local_worker` | `WORKER_VERIFY` | `{"cmd": "/bin/python3.9 -m py_compile poll_bus.py sync_ledger.py engine/__init__.py", "ok": true,...` |
+| 81879 | 2026-12-03T01:06:40Z | `local_worker` | `WORKER_VERIFY` | `{"cmd": "/bin/python3.9 -m py_compile hive/__init__.py hive/adversarial_audit.py hive/capsule.py"...` |
 
 ## 3. Open Checklist & Active Milestones
 - [ ] [AGENT_SMITH] **REMINDER — Configure GitHub push credentials on THE-HIVE & flip Master Ledger (`2026-11-24`):**
