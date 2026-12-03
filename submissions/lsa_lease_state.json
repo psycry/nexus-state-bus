@@ -7,7 +7,7 @@
   "last_issued_task_id": "T-201",
   "lease_authority": "THE-HIVE",
   "fail_closed": true,
-  "updated_at_utc": "2026-12-02T23:42:53Z",
+  "updated_at_utc": "2026-12-03T00:15:38Z",
   "host_id": "ANTIGRAVITY_IDE",
   "cycle_cut_policy": "FIFO_POP_AND_STOP",
   "headroom": {
@@ -21,7 +21,7 @@
     "disk_used_pct": 17.46,
     "data_disk_used_pct": null,
     "max_disk_pct": 80.0,
-    "disk_free_gb": 767.24,
+    "disk_free_gb": 767.22,
     "single_node_profile": {
       "in_process_only": true,
       "new_oci_instances_allowed": 0,
