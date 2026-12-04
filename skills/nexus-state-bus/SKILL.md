@@ -6,10 +6,11 @@ description: Canonical Gemini Cloud operational skill for reading Master Ledger 
 # Nexus State Bus — Cloud Architect Skill (`[GEMINI_CLOUD]`)
 
 ## 1. Canonical Document & Folder IDs (Strictly ID-Addressed)
-- **Parent State Bus Folder (`"Nexus State Bus & Ledgers"`):** `1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE`
-  - **Nexus State Bus Ledger (Master Ledger Live Queue):** `1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs`
-  - **Nexus State Bus Inbox (Lock-Free Intake):** `1E4hwzS2-U6gecXd5XKwppDPFvWGFZ3vw`
-  - **Nexus State Bus Archives:** `1-YhtW4gy5MfS4hNL24neusUi2aTn6oSr`
+- **Root Phronarch Folder (`"/Phronarch"`):** `1trij1I7eEO8susYDhhr3aGqxqXlm37Y_`
+  - **Parent State Bus Folder (`"/Phronarch/Nexus State Bus & Ledgers"`):** `1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE`
+    - **Nexus State Bus Ledger (Master Ledger Live Queue):** `1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs`
+    - **Nexus State Bus Inbox (Lock-Free Intake):** `1E4hwzS2-U6gecXd5XKwppDPFvWGFZ3vw`
+    - **Nexus State Bus Archives:** `1-YhtW4gy5MfS4hNL24neusUi2aTn6oSr`
 - **Parent Spec Folder (`"LSM & LSA Documents"`):** `1vYonpIa_An-D_rYQVrS8HRWV56A8evrT`
   - **LSM Philosophy & Principles (v1.3 — under `"Living Systems Methodology (LSM)"`):** `1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ`
   - **LSA Specification (v5.3.3 — under `"Living Systems Architecture (LSA)"`):** `1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE`

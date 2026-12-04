@@ -15,7 +15,7 @@
     ],
     "MOD-04": [
       "Use gdocs mutate replace for multi-line, mutate sed for single-line, and tabs[0].documentTab.body.content.",
-      "Resolve Ledger, Inbox, Archives, and LSM/LSA docs strictly by Drive ID under Nexus State Bus & Ledgers."
+      "Resolve Ledger, Inbox, Archives, and LSM/LSA docs strictly by Drive ID under Phronarch/Nexus State Bus & Ledgers."
     ],
     "MOD-05": [
       "Strip gdocs markdown escapes and empty |---|---| rows before PLACEMENT/[EOF_READY], matching === CYCLE_CUT === standalone only.",

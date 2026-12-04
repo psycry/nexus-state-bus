@@ -8,7 +8,7 @@ Sanitized architectural state and closed-loop milestone synchronization bus betw
 - **LSA Runtime Binding Profile (v1.5 — Generated from NCG):** [`bindings/lsa_runtime_binding_profile.md`](./bindings/lsa_runtime_binding_profile.md) | [Google Doc](https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit)
 - **Nexus Context Graph (NCG) & Universal Bootstrap:** [`BOOTSTRAP.md`](./BOOTSTRAP.md) | [`graph/`](./graph/) | [`skills/`](./skills/)
 - **LSA Conformance Config (`v5.3.3`):** [`config/lsa_state_bus.json`](./config/lsa_state_bus.json) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/config/lsa_state_bus.json`)
-- **Nexus State Bus & Ledgers Folder (Drive):** [Nexus State Bus & Ledgers](https://drive.google.com/drive/folders/1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE)
+- **Phronarch & State Bus Drive Hierarchy (`/Phronarch/Nexus State Bus & Ledgers`):** [Phronarch](https://drive.google.com/drive/folders/1trij1I7eEO8susYDhhr3aGqxqXlm37Y_) / [Nexus State Bus & Ledgers](https://drive.google.com/drive/folders/1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE)
 - **Canonical Master Ledger (Google Doc):** [Nexus State Bus — Master Ledger](https://docs.google.com/document/d/1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs/edit)
 - **State File:** [`BUSINESS_ENGINE_STATE.md`](./BUSINESS_ENGINE_STATE.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/BUSINESS_ENGINE_STATE.md`)
 - **Latest Sync Packet:** [`sync_packet.md`](./sync_packet.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/sync_packet.md`)

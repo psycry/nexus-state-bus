@@ -7,7 +7,8 @@
 - **Living Systems Architecture (LSA) Specification (v5.3.3):** https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit
 - **Living Systems Methodology (LSM) (v1.3):** https://docs.google.com/document/d/1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ/edit
 - **LSM & LSA Documents Folder (Full Manuscript + Book Roadmap + LSM / LSA / LSM-LSA Runtime Binding / Commercial Strategy & GTM):** https://drive.google.com/drive/folders/1vYonpIa_An-D_rYQVrS8HRWV56A8evrT
-- **Nexus State Bus & Ledgers Folder (Ledger + Inbox + Archives):** https://drive.google.com/drive/folders/1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE
+- **Phronarch Root Folder (Drive):** https://drive.google.com/drive/folders/1trij1I7eEO8susYDhhr3aGqxqXlm37Y_
+- **Nexus State Bus & Ledgers Folder (`/Phronarch/Nexus State Bus & Ledgers` — Ledger + Inbox + Archives):** https://drive.google.com/drive/folders/1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE
 - **Nexus State Bus Master Ledger:** https://docs.google.com/document/d/1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs/edit
 - **Machine-Traversable NCG Nodes:** [`../graph/`](../graph/) (`engine.ncg_nodes` + `engine.ncg_edges` on `THE-HIVE`)
 
@@ -20,8 +21,8 @@
 | `MOD-01` | `LSA-INV-03` | `shared/wire_enums` | `TIER_2` | `250` |
 | `MOD-02` | `LSA-INV-01,LSA-INV-04` | `shared/boundary_contracts` | `TIER_1` | `221` |
 | `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `209` |
-| `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `281` |
-| `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `284` |
+| `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `283` |
+| `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `286` |
 | `MOD-06` | `LSA-INV-05` | `shared/instructions` | `TIER_1` | `200` |
 | `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `161` |
 | `MOD-08` | `LSA-INV-08` | `phronarch/venue_cutover` | `TIER_2` | `185` |
@@ -65,7 +66,7 @@
 - Ring-fence Strategic Mandate, Core Guardrails, GEMINI.md/SOUL.md Immutable Cores, and LSM/LSA/Profile specs under Tier-2 [OPERATOR_PSYCRY] / [GEMINI_CLOUD] lock.
 - **1-Hop Signposts:** `GOVERNS_SCOPE -> MOD-06` (SHA-pinned Immutable Core vs. Tier-1 Heuristic Layer) | `GOVERNS_SCOPE -> MOD-08` (Tier-2 live capital cutover & shadow burn-in readiness gates)
 
-### `[MOD-04]` Lease Authority, Revision-Fenced Checkpoints, & Deploy Mutex (`LSA-INV-03` | `scope: shared/contracts` | `281` tokens)
+### `[MOD-04]` Lease Authority, Revision-Fenced Checkpoints, & Deploy Mutex (`LSA-INV-03` | `scope: shared/contracts` | `283` tokens)
 
 - Bind all leases and task sequences to engine.lsa_leases on THE-HIVE (fail closed if unreachable); acquire 30m CAS leases by task_id and scope.
 - Hold Master Ledger [LOCK_STATUS] only for 2-3s writeControl.requiredRevisionId checkpoints (90s TTL); halt immediately if an unexpired rival LOCKED_BY exists.
@@ -75,12 +76,12 @@
 - On port-blocked networks, reach THE-HIVE (158.101.108.156, /root/phronarch, /opt/agent_smith) via the-hive-cf SSH or scripts/oci_run.py --cf-tunnel over HTTPS 443.
 - **Attached Node-Scoped Heuristics (`LSA-INV-05`):**
   - Use gdocs mutate replace for multi-line, mutate sed for single-line, and tabs[0].documentTab.body.content.
-  - Resolve Ledger, Inbox, Archives, and LSM/LSA docs strictly by Drive ID under Nexus State Bus & Ledgers.
+  - Resolve Ledger, Inbox, Archives, and LSM/LSA docs strictly by Drive ID under Phronarch/Nexus State Bus & Ledgers.
 - **1-Hop Signposts:** `USES_ENUM -> MOD-01` (Canonical LOCKED_BY, UNLOCKED, & VERIFY_PROVENANCE tokens) | `SEQUENCED_BY -> MOD-05` (Step-0 Inbox drain, horizon cut pop, & <20k archive rotation)
 
-### `[MOD-05]` Lock-Free Inbox Intake, Deterministic Line Scanner, & Archive Rotation (`LSA-INV-03` | `scope: nexus_state_bus/scanner` | `284` tokens)
+### `[MOD-05]` Lock-Free Inbox Intake, Deterministic Line Scanner, & Archive Rotation (`LSA-INV-03` | `scope: nexus_state_bus/scanner` | `286` tokens)
 
-- Route 100% of [GEMINI_CLOUD] tasks as flat plain-text inbox-YYYYMMDD-HHMMSS-<slug> Docs in Nexus State Bus Inbox (under Nexus State Bus & Ledgers) by canonical Drive ID.
+- Route 100% of [GEMINI_CLOUD] tasks as flat plain-text inbox-YYYYMMDD-HHMMSS-<slug> Docs in Nexus State Bus Inbox (under Phronarch/Nexus State Bus & Ledgers) by canonical Drive ID.
 - Ignore Inbox files lacking [EOF_READY] or modified <15s ago, deduplicate by SHA-256 on THE-HIVE, and archive consumed files by Drive ID.
 - Mint max(lsa_leases_seq, [LAST_ISSUED_TASK_ID], doc_max_id) + 1 and rewrite leading T-NEXT-<n> plus DEPENDS_ON: T-NEXT-<n> links atomically.
 - Scan directive queues line-by-line via compiled Rust/Go cursors halting ONLY at standalone === CYCLE_CUT === lines (never inline prose mentions).

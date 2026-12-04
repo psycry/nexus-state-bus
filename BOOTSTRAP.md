@@ -2,7 +2,7 @@
 
 > **Architecture Conformance:** `LSA v5.3.3` (`LSM v1.3` | `LSA Runtime Binding Profile v1.5` | `LSA-INV-01..09`)  
 > **Single Lease & Sequence Authority:** `THE-HIVE` (OCI Ampere A1 `4 OCPUs / 24 GB RAM`, Always-Free)  
-> **Google Drive Containers (ID-Addressed):** `"Nexus State Bus & Ledgers"` (`1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE`) & `"LSM & LSA Documents"` (`1vYonpIa_An-D_rYQVrS8HRWV56A8evrT`)
+> **Google Drive Containers (ID-Addressed):** `"/Phronarch"` (`1trij1I7eEO8susYDhhr3aGqxqXlm37Y_`) $\rightarrow$ `"Nexus State Bus & Ledgers"` (`1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE`) & `"LSM & LSA Documents"` (`1vYonpIa_An-D_rYQVrS8HRWV56A8evrT`)
 
 ---
 
