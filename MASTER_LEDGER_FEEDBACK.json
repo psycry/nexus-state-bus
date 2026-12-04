@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-12-04T09:22:25Z",
+  "timestamp": "2026-12-04T09:23:59Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
   "latest_milestone": "T-054",
   "status": "COMPLETED",
@@ -288,19 +288,19 @@
   "lsa_control_plane": {
     "cycle_cut_policy": "FIFO_POP_AND_STOP",
     "burst_queue": {
-      "has_cycle_cut": true,
-      "above_cut_count": 11,
+      "has_cycle_cut": false,
+      "above_cut_count": 44,
       "eligible_above_cut_count": 0,
-      "below_cut_count": 33,
-      "ready_to_pop_and_stop": true,
+      "below_cut_count": 0,
+      "ready_to_pop_and_stop": false,
       "eligible_item_ids": []
     },
     "headroom": {
       "ok": true,
       "lsa_conformance_version": "v5.3.3",
-      "ram_used_pct": 21.39,
+      "ram_used_pct": 21.42,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 31404,
+      "mem_avail_mb": 31392,
       "mem_total_mb": 39950,
       "disk_path": "/",
       "disk_used_pct": 18.18,
