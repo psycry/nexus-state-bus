@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-04T03:11:49Z",
-  "hours_since_operator": 26.87,
+  "generated_at": "2026-12-04T03:16:51Z",
+  "hours_since_operator": 0.02,
   "continuity": {
-    "mode": "AUTONOMOUS_CONTINUITY",
+    "mode": "ACTIVE_COLLAB",
     "force_local_only": false,
     "max_cloud_burst": true
   },
