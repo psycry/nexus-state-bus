@@ -18,13 +18,13 @@
 
 | Module | LSA Invariant(s) | Scope | Tier Lock | Token Est |
 | :--- | :--- | :--- | :--- | ---: |
-| `MOD-01` | `LSA-INV-03` | `shared/wire_enums` | `TIER_2` | `250` |
+| `MOD-01` | `LSA-INV-03` | `shared/wire_enums` | `TIER_2` | `253` |
 | `MOD-02` | `LSA-INV-01,LSA-INV-04` | `shared/boundary_contracts` | `TIER_1` | `221` |
-| `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `209` |
+| `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `208` |
 | `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `283` |
 | `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `286` |
 | `MOD-06` | `LSA-INV-05` | `shared/instructions` | `TIER_1` | `200` |
-| `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `161` |
+| `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `168` |
 | `MOD-08` | `LSA-INV-08` | `phronarch/venue_cutover` | `TIER_2` | `185` |
 | `MOD-09` | `LSA-INV-09` | `agent_smith/mcp` | `TIER_1` | `171` |
 | `persona/voice-calibration` | `LSA-INV-05,LSA-INV-09` | `persona/voice-calibration` | `TIER_1` | `140` |
@@ -33,14 +33,14 @@
 
 ## 2. On-Demand Signposted NCG Modules (`[MOD-01]` – `[MOD-09]`)
 
-### `[MOD-01]` Canonical Enum & Wire-Token Registry (`LSA-INV-03` | `scope: shared/wire_enums` | `250` tokens)
+### `[MOD-01]` Canonical Enum & Wire-Token Registry (`LSA-INV-03` | `scope: shared/wire_enums` | `253` tokens)
 
 - Prefix every ledger item, note, commit, and SQL write with [OPERATOR_PSYCRY], [ANTIGRAVITY_IDE], [AGY_A1], [AGY_MOBILE], [AGENT_SMITH], or [GEMINI_CLOUD].
-- Restrict task lifecycle states to READY_FOR_EXECUTION, IN_PROGRESS, PENDING_REVIEW, AUDIT_PROVIDER_UNAVAILABLE, PARTIALLY_STAGED, QUEUED, BLOCKED, DONE, DONE_IN_60D_SHADOW_BURN_IN, and [PHASE_A_DONE].
+- Restrict task lifecycle states to READY_FOR_EXECUTION, READY, IN_PROGRESS, PENDING_REVIEW, AUDIT_PROVIDER_UNAVAILABLE, PARTIALLY_STAGED, QUEUED, BLOCKED, DONE, DONE_IN_60D_SHADOW_BURN_IN, and [PHASE_A_DONE].
 - Bind STOP_BARRIER strictly to === CYCLE_CUT === and CYCLE_TRIGGER strictly to [NEXT_AUTONOMOUS_CYCLE].
 - Stage unsequenced cloud intake with PLACEMENT: NEXT_BURST or PLACEMENT: BACKLOG, T-NEXT / T-NEXT-<n> placeholders, and trailing [EOF_READY].
 - Bind Doc checkpoint lock states to UNLOCKED and LOCKED_BY: <AGENT_ID> | epoch: <N> | expires_at: <RFC3339_UTC> with 90s crash TTL.
-- Bind PREFLIGHT_GATE to [PREFLIGHT_GATE] pre-edit scope/risk/model confirmation before phronarch, security/auth, or multi-file architecture mutations.
+- Bind PREFLIGHT_GATE to universal repo-agnostic [PREFLIGHT_GATE] (zero-sweep <=2-file read cap + 3-line Scope/Model/Risk pause) before any task execution.
 - Append 3-part VERIFY_PROVENANCE ((a) SHA | (b) Verify | (c) Rollback) before marking any task DONE or PENDING_REVIEW.
 - **1-Hop Signposts:** `SEQUENCED_BY -> MOD-05` (Deterministic Inbox drainer & line-by-line directive cursor) | `REQUIRES_MUTEX -> MOD-04` (THE-HIVE single-authority lease & revision-fenced Doc gate)
 
@@ -56,10 +56,10 @@
   - Anchor Crypto available cash and total equity strictly on SQLite getTradeStats plus computeCryptoCashLedger.
 - **1-Hop Signposts:** `AUDITED_BY -> MOD-07` (Clean-context 4-Vector cross-model semantic audit & quarantine) | `BOUNDED_BY -> MOD-03` (Sovereignty tiers, Always-Free caps, & out-of-band secrets)
 
-### `[MOD-03]` Sovereignty Tiers, Pre-Flight Model & Risk Gate, Mobile Gate, & Out-of-Band Secrets (`LSA-INV-02` | `scope: shared/sovereignty` | `209` tokens)
+### `[MOD-03]` Sovereignty Tiers, Pre-Flight Model & Risk Gate, Mobile Gate, & Out-of-Band Secrets (`LSA-INV-02` | `scope: shared/sovereignty` | `208` tokens)
 
 - Prioritize operator-assigned directives strictly ahead of autonomous spare-cycle R&D.
-- Emit a [PREFLIGHT_GATE] scope + risk summary and explicit model recommendation, pausing for [OPERATOR_PSYCRY] confirmation before editing phronarch trading/risk, security/auth, or multi-file architecture.
+- Enforce universal repo-agnostic [PREFLIGHT_GATE] across all tasks: cap pre-flight reads at <=2 entry-point files, emit a 3-line Scope/Model/Risk summary, and pause for [OPERATOR_PSYCRY] confirmation.
 - Stay strictly within OCI Always-Free ceilings (4 OCPUs, 24 GB RAM on THE-HIVE) and run deterministic checks before LLM calls.
 - Restrict [AGY_MOBILE] (alias [AGY_THIN]) strictly to read-only telemetry, log triage, and PENDING_REVIEW tickets.
 - Store API keys, TOTP recovery codes, and tokens exclusively in out-of-band local .env vaults on THE-HIVE; [UNBLOCKED] clears Keep human gates.
@@ -85,7 +85,7 @@
 - Ignore Inbox files lacking [EOF_READY] or modified <15s ago, deduplicate by SHA-256 on THE-HIVE, and archive consumed files by Drive ID.
 - Mint max(lsa_leases_seq, [LAST_ISSUED_TASK_ID], doc_max_id) + 1 and rewrite leading T-NEXT-<n> plus DEPENDS_ON: T-NEXT-<n> links atomically.
 - Scan directive queues line-by-line via compiled Rust/Go cursors halting ONLY at standalone === CYCLE_CUT === lines (never inline prose mentions).
-- Trigger [PREFLIGHT_GATE] pre-edit scope/risk/model pause whenever a dispatched micro-bundle touches phronarch trading/risk, security/auth, or multi-file architecture.
+- Trigger universal repo-agnostic [PREFLIGHT_GATE] unconditionally on every task under a zero-sweep <=2-file read cap before multi-file reads, shell commands, or edits.
 - Halt autonomous loops after 2 zero-delta cycles and rotate >20,000-char Master Ledger backups into Nexus State Bus Archives by Drive ID.
 - **Attached Node-Scoped Heuristics (`LSA-INV-05`):**
   - Strip gdocs markdown escapes and empty |---|---| rows before PLACEMENT/[EOF_READY], matching === CYCLE_CUT === standalone only.
@@ -101,12 +101,12 @@
 - Cascade living-doc updates across LSM & LSA Documents (LSM, Book Roadmap, LSA Spec, LSM/LSA Runtime Binding, Commercial Strategy & GTM) and mirror skills/BOOTSTRAP.md.
 - **1-Hop Signposts:** `BOUNDED_BY -> MOD-03` (Tier-2 Sovereign Ring-Fence over Immutable Core & LSM/LSA specs) | `AUDITED_BY -> MOD-07` (Clean-context 4-Vector cross-model meta-audit) | `ATTACHED_HEURISTIC -> MOD-09` (Node-scoped ncg_evolve persistence in engine.ncg_nodes)
 
-### `[MOD-07]` Fault Quarantine & 4-Vector Cross-Model Audit (`LSA-INV-06,LSA-INV-07` | `scope: engine/audit_contracts` | `161` tokens)
+### `[MOD-07]` Fault Quarantine & 4-Vector Cross-Model Audit (`LSA-INV-06,LSA-INV-07` | `scope: engine/audit_contracts` | `168` tokens)
 
 - Separate intrinsic code or DB regressions (tripping circuit breakers with hysteresis) from malformed external payloads routed to dead-letter quarantine sinks.
 - Run deterministic compiler, schema, and zero-mock static checks before spending any auditor model tokens.
 - Audit every candidate diff in a clean context window across 4 semantic vectors: (1) Boundary/Persistence, (2) Concurrency/Ordering, (3) Silent Degradation/Mock/Sovereignty, (4) Resource/Loop Starvation.
-- Enforce distinct model-family separation (Claude <-> Gemini or qwen <-> deepseek within <75% RAM / <80% disk), failing closed to PENDING_REVIEW / AUDIT_PROVIDER_UNAVAILABLE.
+- Enforce strictly read-only auditor passes pinned to a single distinct model-family auditor per pass (Claude <-> Gemini or qwen <-> deepseek within <75% RAM / <80% disk), failing closed to PENDING_REVIEW.
 - **1-Hop Signposts:** `IMPLEMENTS -> MOD-02` (Validates boundary contracts & zero-mock shaping invariants) | `GOVERNS_SCOPE -> MOD-08` (Gates candidate promotion into shadow burn-in & live routing)
 
 ### `[MOD-08]` Shadow Burn-In, Venue Cadence, & Live Promotion Gates (`LSA-INV-08` | `scope: phronarch/venue_cutover` | `185` tokens)

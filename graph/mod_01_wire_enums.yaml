@@ -3,14 +3,14 @@ title: "Canonical Enum & Wire-Token Registry"
 lsa_slot: "LSA-INV-03"
 scope: "shared/wire_enums"
 tier_lock: "TIER_2"
-token_est: 250
+token_est: 253
 atomic_clauses:
   - "Prefix every ledger item, note, commit, and SQL write with [OPERATOR_PSYCRY], [ANTIGRAVITY_IDE], [AGY_A1], [AGY_MOBILE], [AGENT_SMITH], or [GEMINI_CLOUD]."
-  - "Restrict task lifecycle states to READY_FOR_EXECUTION, IN_PROGRESS, PENDING_REVIEW, AUDIT_PROVIDER_UNAVAILABLE, PARTIALLY_STAGED, QUEUED, BLOCKED, DONE, DONE_IN_60D_SHADOW_BURN_IN, and [PHASE_A_DONE]."
+  - "Restrict task lifecycle states to READY_FOR_EXECUTION, READY, IN_PROGRESS, PENDING_REVIEW, AUDIT_PROVIDER_UNAVAILABLE, PARTIALLY_STAGED, QUEUED, BLOCKED, DONE, DONE_IN_60D_SHADOW_BURN_IN, and [PHASE_A_DONE]."
   - "Bind STOP_BARRIER strictly to === CYCLE_CUT === and CYCLE_TRIGGER strictly to [NEXT_AUTONOMOUS_CYCLE]."
   - "Stage unsequenced cloud intake with PLACEMENT: NEXT_BURST or PLACEMENT: BACKLOG, T-NEXT / T-NEXT-<n> placeholders, and trailing [EOF_READY]."
   - "Bind Doc checkpoint lock states to UNLOCKED and LOCKED_BY: <AGENT_ID> | epoch: <N> | expires_at: <RFC3339_UTC> with 90s crash TTL."
-  - "Bind PREFLIGHT_GATE to [PREFLIGHT_GATE] pre-edit scope/risk/model confirmation before phronarch, security/auth, or multi-file architecture mutations."
+  - "Bind PREFLIGHT_GATE to universal repo-agnostic [PREFLIGHT_GATE] (zero-sweep <=2-file read cap + 3-line Scope/Model/Risk pause) before any task execution."
   - "Append 3-part VERIFY_PROVENANCE ((a) SHA | (b) Verify | (c) Rollback) before marking any task DONE or PENDING_REVIEW."
 learned_heuristics: []
 edges:

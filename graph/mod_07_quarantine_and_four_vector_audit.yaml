@@ -3,12 +3,12 @@ title: "Fault Quarantine & 4-Vector Cross-Model Audit"
 lsa_slot: "LSA-INV-06,LSA-INV-07"
 scope: "engine/audit_contracts"
 tier_lock: "TIER_1"
-token_est: 161
+token_est: 168
 atomic_clauses:
   - "Separate intrinsic code or DB regressions (tripping circuit breakers with hysteresis) from malformed external payloads routed to dead-letter quarantine sinks."
   - "Run deterministic compiler, schema, and zero-mock static checks before spending any auditor model tokens."
   - "Audit every candidate diff in a clean context window across 4 semantic vectors: (1) Boundary/Persistence, (2) Concurrency/Ordering, (3) Silent Degradation/Mock/Sovereignty, (4) Resource/Loop Starvation."
-  - "Enforce distinct model-family separation (Claude <-> Gemini or qwen <-> deepseek within <75% RAM / <80% disk), failing closed to PENDING_REVIEW / AUDIT_PROVIDER_UNAVAILABLE."
+  - "Enforce strictly read-only auditor passes pinned to a single distinct model-family auditor per pass (Claude <-> Gemini or qwen <-> deepseek within <75% RAM / <80% disk), failing closed to PENDING_REVIEW."
 learned_heuristics: []
 edges:
   - edge_type: "IMPLEMENTS"

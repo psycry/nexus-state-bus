@@ -9,7 +9,7 @@ atomic_clauses:
   - "Ignore Inbox files lacking [EOF_READY] or modified <15s ago, deduplicate by SHA-256 on THE-HIVE, and archive consumed files by Drive ID."
   - "Mint max(lsa_leases_seq, [LAST_ISSUED_TASK_ID], doc_max_id) + 1 and rewrite leading T-NEXT-<n> plus DEPENDS_ON: T-NEXT-<n> links atomically."
   - "Scan directive queues line-by-line via compiled Rust/Go cursors halting ONLY at standalone === CYCLE_CUT === lines (never inline prose mentions)."
-  - "Trigger [PREFLIGHT_GATE] pre-edit scope/risk/model pause whenever a dispatched micro-bundle touches phronarch trading/risk, security/auth, or multi-file architecture."
+  - "Trigger universal repo-agnostic [PREFLIGHT_GATE] unconditionally on every task under a zero-sweep <=2-file read cap before multi-file reads, shell commands, or edits."
   - "Halt autonomous loops after 2 zero-delta cycles and rotate >20,000-char Master Ledger backups into Nexus State Bus Archives by Drive ID."
 learned_heuristics:
   - "Strip gdocs markdown escapes and empty |---|---| rows before PLACEMENT/[EOF_READY], matching === CYCLE_CUT === standalone only."
