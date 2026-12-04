@@ -10,12 +10,12 @@
 {
   "agent": "agent_smith",
   "branch": "read_only_audit",
-  "diff_hash": "607f195fc1adf811",
+  "diff_hash": "a67eceec4661bbaa",
   "hotspots_total": 77,
-  "latency_ms": 9404,
+  "latency_ms": 10426,
   "model": "qwen2.5-coder:1.5b",
   "pronouns": "it/its",
   "provider": "ollama",
   "repos": ["hive", "agent_smith
 
-_Last Evolved UTC: `2026-12-04T17:50:12Z` (`prev=8c5c9b9f795bfcca`)_
+_Last Evolved UTC: `2026-12-04T18:51:13Z` (`prev=a9d71dfefaf80964`)_
