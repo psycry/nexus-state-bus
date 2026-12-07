@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-12-01T07:50:48Z",
+  "timestamp": "2026-12-07T17:00:27Z",
   "all_healthy": true,
-  "recoveries_triggered": 1,
+  "recoveries_triggered": 0,
   "checks": [
     {
       "target": "agent-smith-pgvector",
@@ -19,7 +19,7 @@
       "target": "nexus-state-bus.service",
       "kind": "systemd_user",
       "healthy": true,
-      "action": "systemctl --user restart nexus-state-bus.service"
+      "action": "NONE"
     },
     {
       "target": "agent-smith-dashboard.service",
@@ -31,8 +31,8 @@
       "target": "disk:/",
       "kind": "filesystem",
       "healthy": true,
-      "used_pct": 17.5,
-      "free_gb": 766.83,
+      "used_pct": 18.1,
+      "free_gb": 761.42,
       "action": "NONE"
     }
   ],
