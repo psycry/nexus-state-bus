@@ -1,6 +1,6 @@
 # Agent Smith & Hive — Grounded Codebase & Capability Snapshot
 
-- **Generated At:** `2026-12-04T09:24:05Z` (auto-refreshed by `engine/reality_snapshot.py`)
+- **Generated At:** `2026-12-07T16:59:29Z` (auto-refreshed by `engine/reality_snapshot.py`)
 - **Purpose:** Give Gemini (Cloud Architect) an accurate, zero-hype inventory of what actually exists in `psycry/agent_smith` and `psycry/hive`, what is running right now, and what is **not** implemented.
 - **Rule:** Never assume a staged or R&D item in the Google Doc Master Ledger is implemented in code unless it appears under **Implemented & Running** below.
 
@@ -9,9 +9,9 @@
 ## 1. Live Operational Posture (`THE-HIVE`)
 
 - `nexus-state-bus.service`: `active`
-- `agent-smith-dashboard.service`: `inactive`
-- `agent-smith-sweep.timer`: `inactive`
-- `agent-smith-watchdog.timer`: `inactive`
+- `agent-smith-dashboard.service`: `active`
+- `agent-smith-sweep.timer`: `active`
+- `agent-smith-watchdog.timer`: `active`
 - **OCI Budget Guard:** scale_mode=`CONSERVE_LOCAL_FIRST`, cloud_burst_allowed=`True`, zero_overage_compliant=`True`
 
 **What Agent Smith is NOT doing autonomously:**
