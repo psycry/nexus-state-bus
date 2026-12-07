@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-07T20:55:02Z",
+  "timestamp": "2026-12-07T21:00:20Z",
   "all_healthy": true,
   "recoveries_triggered": 0,
   "checks": [
@@ -32,7 +32,7 @@
       "kind": "filesystem",
       "healthy": true,
       "used_pct": 18.14,
-      "free_gb": 761.11,
+      "free_gb": 761.09,
       "action": "NONE"
     }
   ],
