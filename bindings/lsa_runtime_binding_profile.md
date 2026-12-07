@@ -3,7 +3,7 @@
 
 *Profile v1.5 — Concrete System Blueprint, Stack Scaffolding, Wire-Token Enum Registry, & Navigable Context Graph (NCG) Bindings (Conforming to LSA v5.3.3 / LSM v1.3)*
 
-- **Canonical Google Doc (LSA Runtime Binding Profile v1.5):** https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit
+- **Canonical Google Doc (LSA Runtime Binding Profile v2.3):** https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit
 - **Living Systems Architecture (LSA) Specification (v5.3.3):** https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit
 - **Living Systems Methodology (LSM) (v1.3):** https://docs.google.com/document/d/1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ/edit
 - **LSM & LSA Documents Folder (Full Manuscript + Book Roadmap + LSM / LSA / LSM-LSA Runtime Binding / Commercial Strategy & GTM):** https://drive.google.com/drive/folders/1vYonpIa_An-D_rYQVrS8HRWV56A8evrT

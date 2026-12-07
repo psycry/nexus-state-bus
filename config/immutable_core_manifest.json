@@ -1,5 +1,5 @@
 {
-  "schema_version": "lsa_v5.3.3_inv05_profile_v2.2",
+  "schema_version": "lsa_v5.3.3_inv05_profile_v2.3",
   "tier_lock": "TIER_2_SOVEREIGN_RING_FENCED",
   "authority": [
     "[OPERATOR_PSYCRY]",
@@ -52,7 +52,7 @@
         "/root/phronarch/SOUL.md",
         "/home/psycry/Projects/nexus-state-bus/SOUL.md"
       ],
-      "sha256": "2d4734ffe3bdf8ddaf10e74030c757ff30a9e946b3b020d53a338b7af0d075b0",
+      "sha256": "3a0697c9869f6273fa34844c02076ccdd90a81faebc31b6f44d8280c3d677edb",
       "bytes": 3255
     }
   ],
