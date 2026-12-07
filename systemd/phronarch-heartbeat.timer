@@ -1,5 +1,5 @@
 [Unit]
-Description=Run Phronarch T-102 Dead-Man's-Switch Heartbeat Check Every 60s
+Description=Run Phronarch Dead-Man's-Switch Heartbeat Check Every 60s
 
 [Timer]
 OnBootSec=90s

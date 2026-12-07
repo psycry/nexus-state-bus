@@ -1,5 +1,5 @@
 [Unit]
-Description=Run Nexus State Bus Non-Executing Step-0 Rust Inbox Drainer Every 5 Minutes (T-186)
+Description=Run Nexus State Bus Non-Executing Step-0 Rust Inbox Drainer Every 5 Minutes
 
 [Timer]
 OnBootSec=2min

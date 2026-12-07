@@ -1,5 +1,5 @@
 [Unit]
-Description=Phronarch T-102 Daily 16:15 ET EOD Digest Poster
+Description=Phronarch Daily 16:15 ET EOD Digest Poster
 After=network-online.target
 
 [Service]

@@ -1,5 +1,5 @@
 [Unit]
-Description=Agent Smith Local Node Self-Healing Watchdog (T-041)
+Description=Agent Smith Local Node Self-Healing Watchdog
 After=docker.service
 
 [Service]

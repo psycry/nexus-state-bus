@@ -1,5 +1,5 @@
 [Unit]
-Description=Phronarch T-102 60s Dead-Man's-Switch /health Heartbeat Guard
+Description=Phronarch 60s Dead-Man's-Switch /health Heartbeat Guard
 After=docker.service network-online.target
 
 [Service]
