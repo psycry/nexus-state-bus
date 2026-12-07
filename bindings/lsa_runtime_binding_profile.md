@@ -22,7 +22,7 @@
 | `MOD-02` | `LSA-INV-01,LSA-INV-04` | `shared/boundary_contracts` | `TIER_1` | `221` |
 | `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `208` |
 | `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `283` |
-| `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `286` |
+| `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `284` |
 | `MOD-06` | `LSA-INV-05` | `shared/instructions` | `TIER_1` | `200` |
 | `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `168` |
 | `MOD-08` | `LSA-INV-08` | `phronarch/venue_cutover` | `TIER_2` | `185` |
@@ -79,12 +79,12 @@
   - Resolve Ledger, Inbox, Archives, and LSM/LSA docs strictly by Drive ID under Phronarch/Nexus State Bus & Ledgers.
 - **1-Hop Signposts:** `USES_ENUM -> MOD-01` (Canonical LOCKED_BY, UNLOCKED, & VERIFY_PROVENANCE tokens) | `SEQUENCED_BY -> MOD-05` (Step-0 Inbox drain, horizon cut pop, & <20k archive rotation)
 
-### `[MOD-05]` Lock-Free Inbox Intake, Deterministic Line Scanner, & Archive Rotation (`LSA-INV-03` | `scope: nexus_state_bus/scanner` | `286` tokens)
+### `[MOD-05]` Lock-Free Inbox Intake, Deterministic Line Scanner, & Archive Rotation (`LSA-INV-03` | `scope: nexus_state_bus/scanner` | `284` tokens)
 
 - Route 100% of [GEMINI_CLOUD] tasks as flat plain-text inbox-YYYYMMDD-HHMMSS-<slug> Docs in Nexus State Bus Inbox (under Phronarch/Nexus State Bus & Ledgers) by canonical Drive ID.
 - Ignore Inbox files lacking [EOF_READY] or modified <15s ago, deduplicate by SHA-256 on THE-HIVE, and archive consumed files by Drive ID.
 - Mint max(lsa_leases_seq, [LAST_ISSUED_TASK_ID], doc_max_id) + 1 and rewrite leading T-NEXT-<n> plus DEPENDS_ON: T-NEXT-<n> links atomically.
-- Scan directive queues line-by-line via compiled Rust/Go cursors halting ONLY at standalone === CYCLE_CUT === lines (never inline prose mentions).
+- Scan queues line-by-line via compiled cursors halting at standalone === CYCLE_CUT === when set, or running to EOF by default when un-cut.
 - Trigger universal repo-agnostic [PREFLIGHT_GATE] unconditionally on every task under a zero-sweep <=2-file read cap before multi-file reads, shell commands, or edits.
 - Halt autonomous loops after 2 zero-delta cycles and rotate >20,000-char Master Ledger backups into Nexus State Bus Archives by Drive ID.
 - **Attached Node-Scoped Heuristics (`LSA-INV-05`):**

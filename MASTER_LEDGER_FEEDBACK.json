@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-12-07T22:38:11Z",
+  "timestamp": "2026-12-07T22:40:27Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
   "latest_milestone": "T-054",
   "status": "COMPLETED",
@@ -286,9 +286,11 @@
   "note": "T-014 Harness IPC Diagnostic & Pipe Unblock resolved; concurrent async stdio drain + stdin null isolation verified.",
   "gdoc_push_mode": "GITHUB_STATE_BUS_CANONICAL (GDOC_WEBHOOK_URL/OAUTH unset -> published to psycry/nexus-state-bus)",
   "lsa_control_plane": {
-    "cycle_cut_policy": "FIFO_POP_AND_STOP",
+    "cycle_cut_policy": "RUN_TO_EOF",
     "burst_queue": {
       "has_cycle_cut": false,
+      "stop_boundary": "EOF",
+      "un_cut_run_to_eof": true,
       "above_cut_count": 34,
       "eligible_above_cut_count": 0,
       "below_cut_count": 0,
@@ -298,15 +300,15 @@
     "headroom": {
       "ok": true,
       "lsa_conformance_version": "v5.3.3",
-      "ram_used_pct": 20.71,
+      "ram_used_pct": 20.96,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 31675,
+      "mem_avail_mb": 31576,
       "mem_total_mb": 39950,
       "disk_path": "/",
-      "disk_used_pct": 18.15,
+      "disk_used_pct": 18.14,
       "data_disk_used_pct": null,
       "max_disk_pct": 80.0,
-      "disk_free_gb": 760.99,
+      "disk_free_gb": 761.05,
       "single_node_profile": {
         "in_process_only": true,
         "new_oci_instances_allowed": 0,
