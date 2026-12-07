@@ -11,8 +11,8 @@
       "paths": [
         "/home/psycry/.gemini/GEMINI.md"
       ],
-      "sha256": "12140e2fd939f85a6297264bad4f30cd407c3080ae292edb2385f37f983d383b",
-      "bytes": 4251
+      "sha256": "fcc39032fadae325ffae1c32c7b481fc97bbfdbae324b2cfe84283a2ec303131",
+      "bytes": 4445
     },
     {
       "logical_id": "agent_smith_gemini_rules",
@@ -20,8 +20,8 @@
         "/home/psycry/Projects/agent_smith/GEMINI.md",
         "/opt/agent_smith/GEMINI.md"
       ],
-      "sha256": "037638907da88154ea91c21c3f08807e8fb8e89114b30280f416fe9b62577d9f",
-      "bytes": 5434
+      "sha256": "9640f4ebe59bc7fa5145c5e2dc1d62a078c9ba68fc2df2dabffb2a77afacddd2",
+      "bytes": 5628
     },
     {
       "logical_id": "hive_soul_charter",
@@ -41,8 +41,8 @@
         "/home/psycry/Projects/agent_smith/AGENTS.md",
         "/opt/agent_smith/AGENTS.md"
       ],
-      "sha256": "cc80f180f3bff1b4bfa2a802cea6a62b6490a911b9f040e7414610fce61f610f",
-      "bytes": 1755
+      "sha256": "c52054711c8667122eae9d10e1fddf3771f56910856af7a5192cd373021b9744",
+      "bytes": 1949
     }
   ],
   "heuristic_layer_bounds": {
