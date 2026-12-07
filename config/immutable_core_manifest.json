@@ -1,5 +1,5 @@
 {
-  "schema_version": "lsa_v5.3.1_inv05",
+  "schema_version": "lsa_v5.3.3_inv05_profile_v2.2",
   "tier_lock": "TIER_2_SOVEREIGN_RING_FENCED",
   "authority": [
     "[OPERATOR_PSYCRY]",
@@ -11,38 +11,49 @@
       "paths": [
         "/home/psycry/.gemini/GEMINI.md"
       ],
-      "sha256": "fcc39032fadae325ffae1c32c7b481fc97bbfdbae324b2cfe84283a2ec303131",
-      "bytes": 4445
+      "sha256": "90d50119ae8dc0ee8a85eb271cca7585f83f1b194993fa53219a3d8d45c4adf5",
+      "bytes": 155
     },
     {
-      "logical_id": "agent_smith_gemini_rules",
+      "logical_id": "repo_gemini_vendor_shims",
       "paths": [
         "/home/psycry/Projects/agent_smith/GEMINI.md",
-        "/opt/agent_smith/GEMINI.md"
+        "/opt/agent_smith/GEMINI.md",
+        "/home/psycry/Projects/phronarch/GEMINI.md",
+        "/root/phronarch/GEMINI.md",
+        "/home/psycry/Projects/hive/GEMINI.md",
+        "/opt/hive/GEMINI.md"
       ],
-      "sha256": "9640f4ebe59bc7fa5145c5e2dc1d62a078c9ba68fc2df2dabffb2a77afacddd2",
-      "bytes": 5628
+      "sha256": "90d50119ae8dc0ee8a85eb271cca7585f83f1b194993fa53219a3d8d45c4adf5",
+      "bytes": 155
+    },
+    {
+      "logical_id": "repo_agents_vendor_shims",
+      "paths": [
+        "/home/psycry/Projects/agent_smith/AGENTS.md",
+        "/opt/agent_smith/AGENTS.md",
+        "/home/psycry/Projects/phronarch/AGENTS.md",
+        "/root/phronarch/AGENTS.md",
+        "/home/psycry/Projects/hive/AGENTS.md",
+        "/opt/hive/AGENTS.md"
+      ],
+      "sha256": "90d50119ae8dc0ee8a85eb271cca7585f83f1b194993fa53219a3d8d45c4adf5",
+      "bytes": 155
     },
     {
       "logical_id": "hive_soul_charter",
       "paths": [
+        "/home/psycry/.gemini/SOUL.md",
         "/home/psycry/Projects/hive/SOUL.md",
         "/opt/hive/SOUL.md",
         "/home/psycry/Projects/agent_smith/SOUL.md",
         "/opt/agent_smith/SOUL.md",
+        "/home/psycry/Projects/phronarch/SOUL.md",
+        "/root/phronarch/SOUL.md",
         "/home/psycry/Projects/nexus-state-bus/SOUL.md"
       ],
-      "sha256": "2252511e898167ce31a3cbda6767179c4d9a77309762ee7387d3ddd91e13b79d",
-      "bytes": 2531
-    },
-    {
-      "logical_id": "agent_smith_workspace_agents",
-      "paths": [
-        "/home/psycry/Projects/agent_smith/AGENTS.md",
-        "/opt/agent_smith/AGENTS.md"
-      ],
-      "sha256": "c52054711c8667122eae9d10e1fddf3771f56910856af7a5192cd373021b9744",
-      "bytes": 1949
+      "sha256": "2d4734ffe3bdf8ddaf10e74030c757ff30a9e946b3b020d53a338b7af0d075b0",
+      "bytes": 3255
     }
   ],
   "heuristic_layer_bounds": {
