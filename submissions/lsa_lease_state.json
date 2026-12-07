@@ -4,18 +4,18 @@
   "master_ledger_lsa_spec_version": "v5.3.3",
   "spec_drift": false,
   "spec_drift_warning": null,
-  "last_issued_task_id": "T-274",
+  "last_issued_task_id": "T-272",
   "lease_authority": "THE-HIVE",
   "fail_closed": true,
-  "updated_at_utc": "2026-12-07T22:37:49Z",
+  "updated_at_utc": "2026-12-07T22:38:16Z",
   "host_id": "ANTIGRAVITY_IDE",
   "cycle_cut_policy": "FIFO_POP_AND_STOP",
   "headroom": {
     "ok": true,
     "lsa_conformance_version": "v5.3.3",
-    "ram_used_pct": 20.93,
+    "ram_used_pct": 20.88,
     "max_ram_pct": 75.0,
-    "mem_avail_mb": 31590,
+    "mem_avail_mb": 31610,
     "mem_total_mb": 39950,
     "disk_path": "/",
     "disk_used_pct": 18.15,
@@ -35,11 +35,11 @@
     "fail_closed_remote_mode": true
   },
   "burst_queue": {
-    "has_cycle_cut": true,
+    "has_cycle_cut": false,
     "above_cut_count": 34,
     "eligible_above_cut_count": 0,
-    "below_cut_count": 2,
-    "ready_to_pop_and_stop": true,
+    "below_cut_count": 0,
+    "ready_to_pop_and_stop": false,
     "eligible_item_ids": []
   },
   "leases": []
