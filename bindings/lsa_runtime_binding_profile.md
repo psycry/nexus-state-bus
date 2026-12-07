@@ -1,9 +1,9 @@
 <!-- GENERATED FROM graph/*.yaml BY engine/ncg_compiler.py — DO NOT EDIT BY HAND -->
 # LSA Runtime Binding Profile
 
-*Profile v1.5 — Concrete System Blueprint, Stack Scaffolding, Wire-Token Enum Registry, & Navigable Context Graph (NCG) Bindings (Conforming to LSA v5.3.3 / LSM v1.3)*
+*Profile v2.5 — Concrete System Blueprint, Stack Scaffolding, Wire-Token Enum Registry, & Navigable Context Graph (NCG) Bindings (Conforming to LSA v5.3.3 / LSM v1.3)*
 
-- **Canonical Google Doc (LSA Runtime Binding Profile v2.3):** https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit
+- **Canonical Google Doc (LSA Runtime Binding Profile v2.5):** https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit
 - **Living Systems Architecture (LSA) Specification (v5.3.3):** https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit
 - **Living Systems Methodology (LSM) (v1.3):** https://docs.google.com/document/d/1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ/edit
 - **LSM & LSA Documents Folder (Full Manuscript + Book Roadmap + LSM / LSA / LSM-LSA Runtime Binding / Commercial Strategy & GTM):** https://drive.google.com/drive/folders/1vYonpIa_An-D_rYQVrS8HRWV56A8evrT
@@ -18,10 +18,10 @@
 
 | Module | LSA Invariant(s) | Scope | Tier Lock | Token Est |
 | :--- | :--- | :--- | :--- | ---: |
-| `MOD-01` | `LSA-INV-03` | `shared/wire_enums` | `TIER_2` | `270` |
+| `MOD-01` | `LSA-INV-03` | `shared/wire_enums` | `TIER_2` | `247` |
 | `MOD-02` | `LSA-INV-01,LSA-INV-04` | `shared/boundary_contracts` | `TIER_1` | `221` |
 | `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `208` |
-| `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `283` |
+| `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `256` |
 | `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `284` |
 | `MOD-06` | `LSA-INV-05` | `shared/instructions` | `TIER_1` | `200` |
 | `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `168` |
@@ -33,11 +33,11 @@
 
 ## 2. On-Demand Signposted NCG Modules (`[MOD-01]` – `[MOD-09]`)
 
-### `[MOD-01]` Canonical Enum & Wire-Token Registry (`LSA-INV-03` | `scope: shared/wire_enums` | `270` tokens)
+### `[MOD-01]` Canonical Enum & Wire-Token Registry (`LSA-INV-03` | `scope: shared/wire_enums` | `247` tokens)
 
 - Prefix every ledger item, note, commit, and SQL write with [OPERATOR_PSYCRY], [ANTIGRAVITY_IDE], [AGY_A1], [AGY_MOBILE], [AGENT_SMITH], or [GEMINI_CLOUD].
-- Restrict task lifecycle states to READY_FOR_EXECUTION, READY, IN_PROGRESS, PENDING_REVIEW, AUDIT_PROVIDER_UNAVAILABLE, PARTIALLY_STAGED, QUEUED, BLOCKED, DONE, DONE_IN_60D_SHADOW_BURN_IN, and [PHASE_A_DONE].
-- Bind STOP_BARRIER strictly to === CYCLE_CUT === and CYCLE_TRIGGER strictly to [NEXT_AUTONOMOUS_CYCLE].
+- Restrict task lifecycle states strictly to READY_FOR_EXECUTION, IN_PROGRESS, PENDING_REVIEW, AUDIT_PROVIDER_UNAVAILABLE, BLOCKED, and DONE.
+- Bind STOP_BARRIER strictly to === CYCLE_CUT === (defaulting to EOF when un-cut).
 - Stage unsequenced cloud intake with PLACEMENT: BACKLOG (default, below === CYCLE_CUT ===; Active Ledger Run is frozen once === CYCLE_CUT === is set), T-NEXT / T-NEXT-<n> placeholders, and trailing [EOF_READY].
 - Bind Doc checkpoint lock states to UNLOCKED and LOCKED_BY: <AGENT_ID> | epoch: <N> | expires_at: <RFC3339_UTC> with 90s crash TTL.
 - Bind PREFLIGHT_GATE to universal repo-agnostic [PREFLIGHT_GATE] (zero-sweep <=2-file read cap + 3-line Scope/Model/Risk pause) before any task execution.
@@ -66,14 +66,14 @@
 - Ring-fence Strategic Mandate, Core Guardrails, GEMINI.md/SOUL.md Immutable Cores, and LSM/LSA/Profile specs under Tier-2 [OPERATOR_PSYCRY] / [GEMINI_CLOUD] lock.
 - **1-Hop Signposts:** `GOVERNS_SCOPE -> MOD-06` (SHA-pinned Immutable Core vs. Tier-1 Heuristic Layer) | `GOVERNS_SCOPE -> MOD-08` (Tier-2 live capital cutover & shadow burn-in readiness gates)
 
-### `[MOD-04]` Lease Authority, Revision-Fenced Checkpoints, & Deploy Mutex (`LSA-INV-03` | `scope: shared/contracts` | `283` tokens)
+### `[MOD-04]` Lease Authority, Revision-Fenced Checkpoints, & Deploy Mutex (`LSA-INV-03` | `scope: shared/contracts` | `256` tokens)
 
-- Bind all leases and task sequences to engine.lsa_leases on THE-HIVE (fail closed if unreachable); acquire 30m CAS leases by task_id and scope.
-- Hold Master Ledger [LOCK_STATUS] only for 2-3s writeControl.requiredRevisionId checkpoints (90s TTL); halt immediately if an unexpired rival LOCKED_BY exists.
-- Name SQL migrations with UTC timestamps (YYYYMMDDHHMMSS_desc.sql), tag writes with <AGENT_ID>, and verify schema columns before unlock.
-- Commit and push to Git, then ask [OPERATOR_PSYCRY] whether to deploy to THE-HIVE now or wait; serialize deploys behind lease:deploy:<service> (<75% RAM, <80% disk).
-- Enforce single-hive-mind parity across all nodes (no 'local-only' state): every node runs against the same canonical Git + THE-HIVE environment.
-- On port-blocked networks, reach THE-HIVE (158.101.108.156, /root/phronarch, /opt/agent_smith) via the-hive-cf SSH or scripts/oci_run.py --cf-tunnel over HTTPS 443.
+- Bind leases and sequences to engine.lsa_leases on THE-HIVE (fail closed if unreachable); acquire 30m CAS leases by task_id and scope.
+- Hold Master Ledger [LOCK_STATUS] only for 2-3s writeControl.requiredRevisionId checkpoints (90s TTL); halt if an unexpired rival LOCKED_BY exists.
+- Name SQL migrations YYYYMMDDHHMMSS_desc.sql, tag writes with <AGENT_ID>, and verify schema columns before unlock.
+- Push to Git, check live /health gitSha + config/unit/graph checksums before lease:deploy:<service> (<75% RAM, <80% disk); emit SKIP_NOOP_DEPLOY if unchanged and short-circuit zero-deploy runs.
+- Enforce single-hive-mind parity across all nodes against the same canonical Git + THE-HIVE environment.
+- On port-blocked networks, reach THE-HIVE via the-hive-cf SSH or scripts/oci_run.py --cf-tunnel over HTTPS 443.
 - **Attached Node-Scoped Heuristics (`LSA-INV-05`):**
   - Use gdocs mutate replace for multi-line, mutate sed for single-line, and tabs[0].documentTab.body.content.
   - Resolve Ledger, Inbox, Archives, and LSM/LSA docs strictly by Drive ID under Phronarch/Nexus State Bus & Ledgers.

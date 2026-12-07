@@ -3,14 +3,14 @@ title: "Lease Authority, Revision-Fenced Checkpoints, & Deploy Mutex"
 lsa_slot: "LSA-INV-03"
 scope: "shared/contracts"
 tier_lock: "TIER_1"
-token_est: 283
+token_est: 256
 atomic_clauses:
-  - "Bind all leases and task sequences to engine.lsa_leases on THE-HIVE (fail closed if unreachable); acquire 30m CAS leases by task_id and scope."
-  - "Hold Master Ledger [LOCK_STATUS] only for 2-3s writeControl.requiredRevisionId checkpoints (90s TTL); halt immediately if an unexpired rival LOCKED_BY exists."
-  - "Name SQL migrations with UTC timestamps (YYYYMMDDHHMMSS_desc.sql), tag writes with <AGENT_ID>, and verify schema columns before unlock."
-  - "Commit and push to Git, then ask [OPERATOR_PSYCRY] whether to deploy to THE-HIVE now or wait; serialize deploys behind lease:deploy:<service> (<75% RAM, <80% disk)."
-  - "Enforce single-hive-mind parity across all nodes (no 'local-only' state): every node runs against the same canonical Git + THE-HIVE environment."
-  - "On port-blocked networks, reach THE-HIVE (158.101.108.156, /root/phronarch, /opt/agent_smith) via the-hive-cf SSH or scripts/oci_run.py --cf-tunnel over HTTPS 443."
+  - "Bind leases and sequences to engine.lsa_leases on THE-HIVE (fail closed if unreachable); acquire 30m CAS leases by task_id and scope."
+  - "Hold Master Ledger [LOCK_STATUS] only for 2-3s writeControl.requiredRevisionId checkpoints (90s TTL); halt if an unexpired rival LOCKED_BY exists."
+  - "Name SQL migrations YYYYMMDDHHMMSS_desc.sql, tag writes with <AGENT_ID>, and verify schema columns before unlock."
+  - "Push to Git, check live /health gitSha + config/unit/graph checksums before lease:deploy:<service> (<75% RAM, <80% disk); emit SKIP_NOOP_DEPLOY if unchanged and short-circuit zero-deploy runs."
+  - "Enforce single-hive-mind parity across all nodes against the same canonical Git + THE-HIVE environment."
+  - "On port-blocked networks, reach THE-HIVE via the-hive-cf SSH or scripts/oci_run.py --cf-tunnel over HTTPS 443."
 learned_heuristics:
   - "Use gdocs mutate replace for multi-line, mutate sed for single-line, and tabs[0].documentTab.body.content."
   - "Resolve Ledger, Inbox, Archives, and LSM/LSA docs strictly by Drive ID under Phronarch/Nexus State Bus & Ledgers."
