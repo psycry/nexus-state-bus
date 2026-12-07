@@ -1,0 +1,27 @@
+[Unit]
+Description=Read-Only Google Drive/Docs rclone VFS Cache Mount (/mnt/gdrive) — T-235
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+ExecStartPre=/bin/mkdir -p /mnt/gdrive /var/cache/rclone-gdrive
+ExecStart=/usr/local/bin/rclone mount gdrive: /mnt/gdrive \
+  --config /root/.config/rclone/rclone.conf \
+  --read-only \
+  --allow-other \
+  --drive-export-formats txt,md \
+  --vfs-cache-mode full \
+  --vfs-cache-max-size 20G \
+  --vfs-cache-max-age 24h \
+  --cache-dir /var/cache/rclone-gdrive \
+  --dir-cache-time 60s \
+  --poll-interval 15s \
+  --tpslimit 4 \
+  --log-level INFO
+ExecStop=/bin/fusermount3 -uz /mnt/gdrive
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
