@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T23:33:15Z",
-  "hours_since_operator": 0.01,
+  "generated_at": "2026-12-08T03:13:53Z",
+  "hours_since_operator": 3.54,
   "continuity": {
     "mode": "ACTIVE_COLLAB",
     "force_local_only": false,
@@ -8,9 +8,9 @@
   },
   "systemd_units": {
     "nexus-state-bus.service": "active",
-    "agent-smith-sweep.timer": "active",
-    "agent-smith-watchdog.timer": "active",
-    "agent-smith-dashboard.service": "active"
+    "agent-smith-sweep.timer": "inactive",
+    "agent-smith-watchdog.timer": "inactive",
+    "agent-smith-dashboard.service": "inactive"
   },
   "qa_total_packages": 4,
   "qa_fail_count": 0,
@@ -20,7 +20,7 @@
       "external_id": "SBIR-2026-CIVIC-SHELTER-01",
       "solicitation": "HHS-2027-ACL-NIDILRR-BISA-0308",
       "deadline": "2026-12-16",
-      "days_remaining": 9,
+      "days_remaining": 8,
       "ceiling_usd": 100000.0,
       "qa_status": "PASS"
     },
@@ -28,7 +28,7 @@
       "external_id": "NSF-SBIR-2026-AGENTIC-AI",
       "solicitation": "NSF 26-510",
       "deadline": "2027-03-04",
-      "days_remaining": 87,
+      "days_remaining": 86,
       "ceiling_usd": 305000.0,
       "qa_status": "PASS"
     }
