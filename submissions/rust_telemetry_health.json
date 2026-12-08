@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "source": "agent_smith_telemetry_rust",
+  "timestamp_utc": "2026-12-08T04:30:28.008682631+00:00",
+  "host": "THE-HIVE",
+  "ram_used_pct": 10.08,
+  "ram_used_mb": 4026,
+  "ram_total_mb": 39950,
+  "ram_alert": false,
+  "disk_used_pct": 18.29,
+  "disk_alert": false,
+  "cpu_usage_pct": 16.610754,
+  "uptime_secs": 5030,
+  "services": [
+    {
+      "name": "agent-smith-telemetry.service",
+      "active": true,
+      "state": "active"
+    },
+    {
+      "name": "nexus-state-bus.service",
+      "active": true,
+      "state": "active"
+    },
+    {
+      "name": "agent-smith-dashboard.service",
+      "active": false,
+      "state": "inactive"
+    },
+    {
+      "name": "nexus-inbox-drain.timer",
+      "active": false,
+      "state": "inactive"
+    }
+  ],
+  "ledger_sync_mode": "UNREACHABLE",
+  "ledger_updated": false
+}
