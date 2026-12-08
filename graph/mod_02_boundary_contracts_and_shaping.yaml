@@ -1,14 +1,15 @@
 node_id: "MOD-02"
-title: "Boundary Contracts, Stack Ports, & In-Function Shaping"
+title: "Boundary Contracts, Stack Ports, Modular Adoption, & In-Function Shaping"
 lsa_slot: "LSA-INV-01,LSA-INV-04"
 scope: "shared/boundary_contracts"
 tier_lock: "TIER_1"
-token_est: 221
+token_est: 291
 atomic_clauses:
   - "Enforce explicit typed schemas and active runtime bounds checks on every HTTP API, SQLite/PostgreSQL table, Rust MCP tool, and UI state port."
   - "Keep production services (phronarch, agent_smith, hive) 100% deterministic with zero live runtime dependency on cloud LLM availability."
   - "Shape new internal logic via disposable in-function probes and strip temporary scaffolding once boundary contracts stabilize."
-  - "Write un-mirrored inline preconditions, finite-number checks, and explicit error returns without brittle 1:1 branch-mirror unit tests."
+  - "Write inline preconditions, finite-number checks, and explicit error returns, omitting brittle 1:1 branch-mirror unit tests by default unless binding_settings.md enables custom unit-test, coverage, PR-review, or SLA/Definition-of-Done overrides."
+  - "Allow modular partial subsystem adoption and project-scoped methodology overrides in binding_settings.md without mutating portable binding.md, LSM v1.3, or LSA v5.3.3."
   - "Never emit synthetic or mock fallback data in production paths; surface explicit degraded-state telemetry when feeds degrade."
 learned_heuristics:
   - "Use 8-day paginated 15Min bar lookbacks on Alpaca so post-holiday Monday 09:30 ET opens retain >=40 RTH bars."
@@ -16,7 +17,7 @@ learned_heuristics:
 edges:
   - edge_type: "AUDITED_BY"
     dst_id: "MOD-07"
-    hint: "Clean-context 4-Vector cross-model semantic audit & quarantine"
+    hint: "Conditional boundary-doc parity, quarantine, & 4-Vector cross-model audit"
   - edge_type: "BOUNDED_BY"
     dst_id: "MOD-03"
     hint: "Sovereignty tiers, Always-Free caps, & out-of-band secrets"

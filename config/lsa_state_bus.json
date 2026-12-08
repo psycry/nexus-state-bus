@@ -1,7 +1,7 @@
 {
   "lsa_conformance_version": "v5.3.3",
   "lsm_version": "v1.3",
-  "binding_profile_version": "v1.5",
+  "binding_profile_version": "v2.7",
   "blue_green_prompt_compilation": true,
   "preflight_model_risk_gate": true,
   "ncg_enabled": true,
@@ -20,7 +20,7 @@
   "fail_closed": true,
   "execution_lease_ttl_seconds": 1800,
   "doc_checkpoint_ttl_seconds": 90,
-  "inbox_default_placement": "NEXT_BURST",
+  "inbox_default_placement": "BACKLOG",
   "phronarch_root_folder_name": "Phronarch",
   "phronarch_root_folder_id": "1trij1I7eEO8susYDhhr3aGqxqXlm37Y_",
   "state_bus_drive_path": "Phronarch/Nexus State Bus & Ledgers",

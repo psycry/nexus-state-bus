@@ -1,9 +1,9 @@
 <!-- GENERATED FROM graph/*.yaml BY engine/ncg_compiler.py — DO NOT EDIT BY HAND -->
 # LSA Runtime Binding Profile
 
-*Profile v2.5 — Concrete System Blueprint, Stack Scaffolding, Wire-Token Enum Registry, & Navigable Context Graph (NCG) Bindings (Conforming to LSA v5.3.3 / LSM v1.3)*
+*Profile v2.7 — Concrete System Blueprint, Stack Scaffolding, Wire-Token Enum Registry, Conditional Boundary-Doc Parity, Modular Custom Policy Overrides, & Navigable Context Graph (NCG) Bindings (Conforming to LSA v5.3.3 / LSM v1.3)*
 
-- **Canonical Google Doc (LSA Runtime Binding Profile v2.5):** https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit
+- **Canonical Google Doc (LSA Runtime Binding Profile v2.7):** https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit
 - **Living Systems Architecture (LSA) Specification (v5.3.3):** https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit
 - **Living Systems Methodology (LSM) (v1.3):** https://docs.google.com/document/d/1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ/edit
 - **LSM & LSA Documents Folder (Full Manuscript + Book Roadmap + LSM / LSA / LSM-LSA Runtime Binding / Commercial Strategy & GTM):** https://drive.google.com/drive/folders/1vYonpIa_An-D_rYQVrS8HRWV56A8evrT
@@ -19,12 +19,12 @@
 | Module | LSA Invariant(s) | Scope | Tier Lock | Token Est |
 | :--- | :--- | :--- | :--- | ---: |
 | `MOD-01` | `LSA-INV-03` | `shared/wire_enums` | `TIER_2` | `247` |
-| `MOD-02` | `LSA-INV-01,LSA-INV-04` | `shared/boundary_contracts` | `TIER_1` | `221` |
-| `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `208` |
+| `MOD-02` | `LSA-INV-01,LSA-INV-04` | `shared/boundary_contracts` | `TIER_1` | `291` |
+| `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `216` |
 | `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `256` |
 | `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `284` |
 | `MOD-06` | `LSA-INV-05` | `shared/instructions` | `TIER_1` | `200` |
-| `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `168` |
+| `MOD-07` | `LSA-INV-06,LSA-INV-07` | `engine/audit_contracts` | `TIER_1` | `232` |
 | `MOD-08` | `LSA-INV-08` | `phronarch/venue_cutover` | `TIER_2` | `185` |
 | `MOD-09` | `LSA-INV-09` | `agent_smith/mcp` | `TIER_1` | `171` |
 | `persona/voice-calibration` | `LSA-INV-05,LSA-INV-09` | `persona/voice-calibration` | `TIER_1` | `140` |
@@ -44,22 +44,23 @@
 - Append 3-part VERIFY_PROVENANCE ((a) SHA | (b) Verify | (c) Rollback) before marking any task DONE or PENDING_REVIEW.
 - **1-Hop Signposts:** `SEQUENCED_BY -> MOD-05` (Deterministic Inbox drainer & line-by-line directive cursor) | `REQUIRES_MUTEX -> MOD-04` (THE-HIVE single-authority lease & revision-fenced Doc gate)
 
-### `[MOD-02]` Boundary Contracts, Stack Ports, & In-Function Shaping (`LSA-INV-01,LSA-INV-04` | `scope: shared/boundary_contracts` | `221` tokens)
+### `[MOD-02]` Boundary Contracts, Stack Ports, Modular Adoption, & In-Function Shaping (`LSA-INV-01,LSA-INV-04` | `scope: shared/boundary_contracts` | `291` tokens)
 
 - Enforce explicit typed schemas and active runtime bounds checks on every HTTP API, SQLite/PostgreSQL table, Rust MCP tool, and UI state port.
 - Keep production services (phronarch, agent_smith, hive) 100% deterministic with zero live runtime dependency on cloud LLM availability.
 - Shape new internal logic via disposable in-function probes and strip temporary scaffolding once boundary contracts stabilize.
-- Write un-mirrored inline preconditions, finite-number checks, and explicit error returns without brittle 1:1 branch-mirror unit tests.
+- Write inline preconditions, finite-number checks, and explicit error returns, omitting brittle 1:1 branch-mirror unit tests by default unless binding_settings.md enables custom unit-test, coverage, PR-review, or SLA/Definition-of-Done overrides.
+- Allow modular partial subsystem adoption and project-scoped methodology overrides in binding_settings.md without mutating portable binding.md, LSM v1.3, or LSA v5.3.3.
 - Never emit synthetic or mock fallback data in production paths; surface explicit degraded-state telemetry when feeds degrade.
 - **Attached Node-Scoped Heuristics (`LSA-INV-05`):**
   - Use 8-day paginated 15Min bar lookbacks on Alpaca so post-holiday Monday 09:30 ET opens retain >=40 RTH bars.
   - Anchor Crypto available cash and total equity strictly on SQLite getTradeStats plus computeCryptoCashLedger.
-- **1-Hop Signposts:** `AUDITED_BY -> MOD-07` (Clean-context 4-Vector cross-model semantic audit & quarantine) | `BOUNDED_BY -> MOD-03` (Sovereignty tiers, Always-Free caps, & out-of-band secrets)
+- **1-Hop Signposts:** `AUDITED_BY -> MOD-07` (Conditional boundary-doc parity, quarantine, & 4-Vector cross-model audit) | `BOUNDED_BY -> MOD-03` (Sovereignty tiers, Always-Free caps, & out-of-band secrets)
 
-### `[MOD-03]` Sovereignty Tiers, Pre-Flight Model & Risk Gate, Mobile Gate, & Out-of-Band Secrets (`LSA-INV-02` | `scope: shared/sovereignty` | `208` tokens)
+### `[MOD-03]` Sovereignty Tiers, Pre-Flight Model & Risk Gate, Mobile Gate, & Out-of-Band Secrets (`LSA-INV-02` | `scope: shared/sovereignty` | `216` tokens)
 
 - Prioritize operator-assigned directives strictly ahead of autonomous spare-cycle R&D.
-- Enforce universal repo-agnostic [PREFLIGHT_GATE] across all tasks: cap pre-flight reads at <=2 entry-point files, emit a 3-line Scope/Model/Risk summary, and pause for [OPERATOR_PSYCRY] confirmation.
+- Enforce universal repo-agnostic [PREFLIGHT_GATE] on every task and run: cap reads at <=2 entry-point files and emit a 3-line Scope, MODEL_TIER_FAST/WORKHORSE/REASONING + dedicated-model effort (upgrade/downgrade), and Risk summary.
 - Stay strictly within OCI Always-Free ceilings (4 OCPUs, 24 GB RAM on THE-HIVE) and run deterministic checks before LLM calls.
 - Restrict [AGY_MOBILE] (alias [AGY_THIN]) strictly to read-only telemetry, log triage, and PENDING_REVIEW tickets.
 - Store API keys, TOTP recovery codes, and tokens exclusively in out-of-band local .env vaults on THE-HIVE; [UNBLOCKED] clears Keep human gates.
@@ -101,13 +102,14 @@
 - Cascade living-doc updates across LSM & LSA Documents (LSM, Book Roadmap, LSA Spec, LSM/LSA Runtime Binding, Commercial Strategy & GTM) and mirror skills/BOOTSTRAP.md.
 - **1-Hop Signposts:** `BOUNDED_BY -> MOD-03` (Tier-2 Sovereign Ring-Fence over Immutable Core & LSM/LSA specs) | `AUDITED_BY -> MOD-07` (Clean-context 4-Vector cross-model meta-audit) | `ATTACHED_HEURISTIC -> MOD-09` (Node-scoped ncg_evolve persistence in engine.ncg_nodes)
 
-### `[MOD-07]` Fault Quarantine & 4-Vector Cross-Model Audit (`LSA-INV-06,LSA-INV-07` | `scope: engine/audit_contracts` | `168` tokens)
+### `[MOD-07]` Fault Quarantine, Conditional Doc Parity, & 4-Vector Cross-Model Audit (`LSA-INV-06,LSA-INV-07` | `scope: engine/audit_contracts` | `232` tokens)
 
 - Separate intrinsic code or DB regressions (tripping circuit breakers with hysteresis) from malformed external payloads routed to dead-letter quarantine sinks.
 - Run deterministic compiler, schema, and zero-mock static checks before spending any auditor model tokens.
-- Audit every candidate diff in a clean context window across 4 semantic vectors: (1) Boundary/Persistence, (2) Concurrency/Ordering, (3) Silent Degradation/Mock/Sovereignty, (4) Resource/Loop Starvation.
-- Enforce strictly read-only auditor passes pinned to a single distinct model-family auditor per pass (Claude <-> Gemini or qwen <-> deepseek within <75% RAM / <80% disk), failing closed to PENDING_REVIEW.
-- **1-Hop Signposts:** `IMPLEMENTS -> MOD-02` (Validates boundary contracts & zero-mock shaping invariants) | `GOVERNS_SCOPE -> MOD-08` (Gates candidate promotion into shadow burn-in & live routing)
+- Synchronize USER_DOCS_TARGET on user/UI/CLI/venue/config/setup changes and ARCH_DOCS_TARGET on boundary/schema/protocol/concurrency/topology changes in the same commit pre-audit, skipping internal refactors/tuning and forbidding T-### changelogs in manuals.
+- Audit high-consequence or boundary diffs in a clean context across 4 vectors: (1) Boundary/Persistence, (2) Concurrency/Ordering, (3) Silent Degradation/Mock/Sovereignty, (4) Resource/Loop Starvation + doc parity.
+- Enforce strictly read-only distinct-family auditor passes (Claude <-> Gemini or >=7B local canary within <75% RAM / <80% disk), failing closed to AUDIT_PROVIDER_UNAVAILABLE / PENDING_REVIEW.
+- **1-Hop Signposts:** `IMPLEMENTS -> MOD-02` (Validates boundary contracts, modular overrides, & zero-mock shaping invariants) | `GOVERNS_SCOPE -> MOD-08` (Gates candidate promotion into shadow burn-in & live routing)
 
 ### `[MOD-08]` Shadow Burn-In, Venue Cadence, & Live Promotion Gates (`LSA-INV-08` | `scope: phronarch/venue_cutover` | `185` tokens)
 

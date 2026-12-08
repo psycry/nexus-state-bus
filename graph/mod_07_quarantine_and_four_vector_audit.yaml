@@ -1,19 +1,20 @@
 node_id: "MOD-07"
-title: "Fault Quarantine & 4-Vector Cross-Model Audit"
+title: "Fault Quarantine, Conditional Doc Parity, & 4-Vector Cross-Model Audit"
 lsa_slot: "LSA-INV-06,LSA-INV-07"
 scope: "engine/audit_contracts"
 tier_lock: "TIER_1"
-token_est: 168
+token_est: 232
 atomic_clauses:
   - "Separate intrinsic code or DB regressions (tripping circuit breakers with hysteresis) from malformed external payloads routed to dead-letter quarantine sinks."
   - "Run deterministic compiler, schema, and zero-mock static checks before spending any auditor model tokens."
-  - "Audit every candidate diff in a clean context window across 4 semantic vectors: (1) Boundary/Persistence, (2) Concurrency/Ordering, (3) Silent Degradation/Mock/Sovereignty, (4) Resource/Loop Starvation."
-  - "Enforce strictly read-only auditor passes pinned to a single distinct model-family auditor per pass (Claude <-> Gemini or qwen <-> deepseek within <75% RAM / <80% disk), failing closed to PENDING_REVIEW."
+  - "Synchronize USER_DOCS_TARGET on user/UI/CLI/venue/config/setup changes and ARCH_DOCS_TARGET on boundary/schema/protocol/concurrency/topology changes in the same commit pre-audit, skipping internal refactors/tuning and forbidding T-### changelogs in manuals."
+  - "Audit high-consequence or boundary diffs in a clean context across 4 vectors: (1) Boundary/Persistence, (2) Concurrency/Ordering, (3) Silent Degradation/Mock/Sovereignty, (4) Resource/Loop Starvation + doc parity."
+  - "Enforce strictly read-only distinct-family auditor passes (Claude <-> Gemini or >=7B local canary within <75% RAM / <80% disk), failing closed to AUDIT_PROVIDER_UNAVAILABLE / PENDING_REVIEW."
 learned_heuristics: []
 edges:
   - edge_type: "IMPLEMENTS"
     dst_id: "MOD-02"
-    hint: "Validates boundary contracts & zero-mock shaping invariants"
+    hint: "Validates boundary contracts, modular overrides, & zero-mock shaping invariants"
   - edge_type: "GOVERNS_SCOPE"
     dst_id: "MOD-08"
     hint: "Gates candidate promotion into shadow burn-in & live routing"
