@@ -1,21 +1,21 @@
 {
   "ok": true,
   "source": "agent_smith_telemetry_rust",
-  "timestamp_utc": "2026-12-08T10:38:04.721502109+00:00",
+  "timestamp_utc": "2026-12-08T20:50:11.467321509+00:00",
   "host": "THE-HIVE",
-  "ram_used_pct": 10.75,
-  "ram_used_mb": 4294,
+  "ram_used_pct": 10.45,
+  "ram_used_mb": 4175,
   "ram_total_mb": 39950,
   "ram_alert": false,
-  "disk_used_pct": 18.26,
+  "disk_used_pct": 18.28,
   "disk_alert": false,
-  "cpu_usage_pct": 14.41451,
-  "uptime_secs": 27087,
+  "cpu_usage_pct": 13.0511265,
+  "uptime_secs": 381,
   "services": [
     {
       "name": "agent-smith-telemetry.service",
-      "active": true,
-      "state": "active"
+      "active": false,
+      "state": "inactive"
     },
     {
       "name": "nexus-state-bus.service",
@@ -24,8 +24,8 @@
     },
     {
       "name": "agent-smith-dashboard.service",
-      "active": false,
-      "state": "inactive"
+      "active": true,
+      "state": "active"
     },
     {
       "name": "nexus-inbox-drain.timer",
