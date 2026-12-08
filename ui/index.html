@@ -816,6 +816,14 @@
       line-height: 1.55;
     }
 
+      .m-id { font-family: var(--font-mono); color: var(--matrix-green); font-weight: 700; cursor: pointer; text-decoration: underline dotted rgba(0,255,65,0.45); }
+      .task-drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 90; display: none; }
+      .task-drawer-backdrop.open { display: block; }
+      .task-drawer { position: fixed; top: 0; right: 0; height: 100vh; width: min(100vw, 520px); max-width: 100vw; background: #0a0f12; border-left: 1px solid var(--border-bright); z-index: 95; padding: 18px; overflow-y: auto; box-sizing: border-box; transform: translateX(100%); transition: transform 0.2s ease; }
+      .task-drawer.open { transform: translateX(0); }
+      .task-drawer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+      .task-drawer-pre { background: rgba(255,255,255,0.03); border: 1px solid var(--border-dim); border-radius: 6px; padding: 10px; font-family: var(--font-mono); font-size: 0.74rem; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
+      .task-toast { position: fixed; bottom: 18px; right: 18px; background: #0d1f14; border: 1px solid var(--matrix-green); color: var(--matrix-green); padding: 8px 14px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.75rem; z-index: 100; display: none; }
     .footer {
       text-align: center;
       padding: 18px;
@@ -840,6 +848,7 @@
     <div class="telemetry-meta">
       <a href="/wheelhouse.html" class="meta-pill" style="text-decoration:none;border:1px solid var(--cyan-accent);color:var(--cyan-accent);">&#x1f9e0; HIVE WHEELHOUSE</a>
       <span class="meta-pill">SOURCE: <strong id="data-source-badge">EMBEDDED_CANONICAL</strong></span>
+      <span class="meta-pill cyan" id="rust-health-pill" title="Live compiled Rust telemetry &amp; MCP health (/api/health)">RUST HEALTH: <strong id="rust-health-badge">CHECKING</strong></span>
       <span class="meta-pill cyan">768-DIM LOCK: <strong>VERIFIED (HNSW)</strong></span>
       <span class="meta-pill">MILESTONE: <strong id="latest-milestone-badge">T-016</strong></span>
       <span class="meta-pill">SYNC: <strong id="sync-time-badge">2026-10-29T17:26:16Z</strong></span>
@@ -874,9 +883,9 @@
         <div class="kpi-sub" id="kpi-grant-sub">100% Live Verified &bull; NSF 26-510 ($305K) + HHS-ACL ($100K)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label"><span>MCP Stdio IPC Latency</span><span>T-014</span></div>
-        <div class="kpi-value" id="kpi-ipc-latency">28.5ms &mdash; HEALTHY</div>
-        <div class="kpi-sub">Async stdout/stderr drain + Stdio::null() isolation</div>
+        <div class="kpi-label"><span>Rust Telemetry &amp; MCP Health</span><span>NATIVE</span></div>
+        <div class="kpi-value" id="kpi-ipc-latency">HEALTHY</div>
+        <div class="kpi-sub" id="kpi-rust-sub">Compiled Rust telemetry loop &amp; stdio MCP health</div>
       </div>
       <div class="kpi-card purple">
         <div class="kpi-label"><span>State Bus Status</span><span>BRIDGE</span></div>
@@ -920,9 +929,9 @@
       </div>
     </section>
 
-    <!-- 3. Roadmap & Milestone Tracker + T-014 IPC Diagnostic Panel -->
+    <!-- 3. Roadmap & Milestone Tracker + Workforce Execution Log -->
     <div class="dual-grid">
-      <!-- Left: Roadmap & Milestone Tracker (Phase 1 to Phase 6 / T-001 to T-015) -->
+      <!-- Left: Roadmap & Milestone Tracker -->
       <section class="panel" aria-label="Roadmap and Milestones">
         <div class="panel-header">
           <div class="panel-title">
@@ -934,23 +943,15 @@
         <div class="milestone-list" id="milestone-list"></div>
       </section>
 
-      <!-- Right: T-014 IPC Diagnostic & Pipe Unblock Telemetry Panel -->
-      <section class="panel" aria-label="T-014 IPC Diagnostic Telemetry">
+      <!-- Right: Autonomous Workforce Task Execution Log -->
+      <section class="panel" aria-label="Autonomous Workforce Execution Log">
         <div class="panel-header">
           <div class="panel-title">
-            <span>T-014 Harness IPC Diagnostic &amp; Pipe Unblock Telemetry</span>
-            <span class="tag">RESOLVED &bull; 0 STALLS</span>
+            <span>Autonomous Workforce Task Execution Log</span>
+            <span class="tag" id="rust-telemetry-tag">RUST TELEMETRY LIVE</span>
           </div>
         </div>
         <div class="diag-body">
-          <div class="diag-box cause">
-            <div class="diag-heading">&#x26a0; Root Causes Identified (T-014 Audit)</div>
-            <ul class="diag-list" id="diag-causes"></ul>
-          </div>
-          <div class="diag-box fix">
-            <div class="diag-heading">&#x2714; Engineering Remediations Applied &amp; Verified</div>
-            <ul class="diag-list" id="diag-fixes"></ul>
-          </div>
           <div class="diag-box">
             <div class="diag-heading">&#x2699; Recent Autonomous Workforce Task Execution Log</div>
             <ul class="diag-list" id="workforce-tasks-list"></ul>
@@ -1114,13 +1115,12 @@
       ],
       milestones: [
         { id: "T-015", phase: "Phase 6", ts: "2026-10-29", status: "DONE", desc: "Launch Tactical Command Center UI (ui/index.html + live state API & offline telemetry bundle)" },
-        { id: "T-014", phase: "Phase 5", ts: "2026-10-29", status: "DONE", desc: "Resolve harness stdio/IPC hangs (concurrent async stdout/stderr drain, Stdio::null() isolation, timeouts, docker wakeup)" },
-        { id: "T-013", phase: "Phase 5", ts: "2026-10-27", status: "DONE", desc: "Automated Two-Way Feedback Bridge (engine/ledger_sync.py + MASTER_LEDGER_FEEDBACK.json -> psycry/nexus-state-bus)" },
+        { id: "T-013", phase: "Phase 5", ts: "2026-10-27", status: "DONE", desc: "Automated Two-Way Feedback Bridge (MASTER_LEDGER_FEEDBACK.json -> psycry/nexus-state-bus)" },
         { id: "T-012", phase: "Phase 5", ts: "2026-10-27", status: "DONE", desc: "Full queue submission staging ($600,500 across 4 leads), engine/notify.py & systemd agent-smith-sweep.timer" },
         { id: "T-011", phase: "Phase 5", ts: "2026-10-27", status: "DONE", desc: "Autonomous boot sync, MCP health check, stage T-011 submission packages & persistent SessionStart hooks" },
         { id: "T-010", phase: "Phase 4", ts: "2026-10-26", status: "DONE", desc: "Verify bidirectional communication ping across Google Doc Master Ledger and GitHub State Bus" },
-        { id: "T-009", phase: "Phase 4", ts: "2026-10-26", status: "DONE", desc: "Wire Rust claw-mcp-server MCP tool bindings (run_lead_ingestion, generate_dossiers, list_ranked_leads) + poll_bus.py" },
-        { id: "T-008", phase: "Phase 3", ts: "2026-10-26", status: "DONE", desc: "Build Autonomous Proposal & Capability Dossier Generator (engine/dossier.py) & push_state_bus.sh" },
+        { id: "T-009", phase: "Phase 4", ts: "2026-10-26", status: "DONE", desc: "Wire Rust claw-mcp-server MCP tool bindings (run_lead_ingestion, generate_dossiers, list_ranked_leads)" },
+        { id: "T-008", phase: "Phase 3", ts: "2026-10-26", status: "DONE", desc: "Build Autonomous Proposal & Capability Dossier Generator (engine/dossier.py)" },
         { id: "T-007", phase: "Phase 2", ts: "2026-10-26", status: "DONE", desc: "Build Python SQLModel + pgvector worker package, 768-dim lock, idempotent upserts & 3 Capability Anchors" },
         { id: "T-006", phase: "Phase 1", ts: "2026-10-26", status: "DONE", desc: "Apply 5 architectural upgrades (private repo, qwen2.5-coder:1.5b local router, ENV overrides, opportunity_leads schema)" },
         { id: "T-005", phase: "Phase 1", ts: "2026-10-26", status: "DONE", desc: "Establish BUSINESS_ENGINE_STATE.md as canonical workspace source-of-truth" },
@@ -1131,24 +1131,10 @@
       ],
       recent_workforce_tasks: [
         { id: 9, assigned_agent: "architect", title: "T-015: Tactical Command Center UI & Telemetry Server", status: "COMPLETED", updated_at: "2026-10-29 16:02 UTC" },
-        { id: 8, assigned_agent: "operator", title: "T-014: Harness IPC Diagnostic & Pipe Unblock", status: "COMPLETED", updated_at: "2026-10-29 15:59 UTC" },
         { id: 7, assigned_agent: "operator", title: "T-013: Automated Two-Way Feedback Bridge & Git State Bus Loop", status: "COMPLETED", updated_at: "2026-10-27 17:15 UTC" },
         { id: 6, assigned_agent: "operator", title: "T-012: Full Queue Submission Staging, engine/notify.py & Systemd Sweep Timer", status: "COMPLETED", updated_at: "2026-10-27 17:09 UTC" },
         { id: 5, assigned_agent: "operator", title: "T-011: Boot Sync, MCP Health Check & Submission Package Staging", status: "COMPLETED", updated_at: "2026-10-27 16:48 UTC" }
       ],
-      ipc_diagnostic: {
-        milestone: "T-014",
-        root_causes_identified: [
-          "1. Rust claw-mcp-server (shell.rs & workforce.rs): Child subprocesses inherited MCP stdin (fd 0) without Stdio::null() and used blocking output() / un-drained pipes without concurrent async stdout/stderr reader tasks.",
-          "2. Headless systemd daemon (poll_bus.py -> push_state_bus.sh -> ledger_sync.py): Invoking gdocs CLI without AGY_HOST_BRIDGE_URL or stdin=DEVNULL hung 5-25s waiting on IDE host bridge IPC.",
-          "3. Boot ordering (docker.socket lazy activation): agent-smith-pgvector container was not started until first docker socket access, causing boot-time sweep/ledger_sync to hit Connection Refused on :5432."
-        ],
-        remediations_applied: [
-          "Refactored claw-mcp-server/src/tools/shell.rs & workforce.rs to enforce Stdio::null() on stdin, spawn concurrent tokio::spawn tasks to drain stdout and stderr simultaneously (preventing >64KB FIFO write stalls), and wrap child.wait() in tokio::time::timeout with kill_on_drop(true).",
-          "Hardened engine/ledger_sync.py and poll_bus.py with stdin=subprocess.DEVNULL, AGY_HOST_BRIDGE_URL gate before gdocs CLI calls, automatic docker start agent-smith-pgvector wakeup on DB retry, and cached lead fallback.",
-          "Rebuilt release binary target/release/claw-mcp-server and verified clean JSON-RPC stdio handshake (28.5ms latency) + systemd service reload."
-        ]
-      },
       workforce_pod: [
         { role: "scout", model: "qwen2.5-coder:1.5b + Python ingest.py", status: "ONLINE", desc: "Autonomous 2-lane opportunity discovery (B2B AI/Rust/Quant contracts & Federal SBIR/Grant RFPs) with idempotent PostgreSQL upserts." },
         { role: "architect", model: "gemini-2.5-flash + engine/dossier.py", status: "ONLINE", desc: "Generates technical execution briefs, SOW milestone schedules, SBIR Specific Aims dossiers, and Command Center interfaces." },
@@ -1407,21 +1393,29 @@
 
       const mList = document.getElementById('milestone-list');
       mList.innerHTML = (currentState.milestones || FALLBACK_STATE.milestones).map(m => `
-        <div class="milestone-item ${m.id === (currentState.latest_milestone || 'T-015') ? 'highlight' : ''}">
+        <div class="milestone-item ${m.id === (currentState.latest_milestone || 'T-015') ? 'highlight' : ''}" onclick="openTaskContextDrawer('${m.id}')" style="cursor:pointer" title="Inspect ${m.id} Master Ledger context">
           <span class="m-id">${m.id}</span>
           <span class="m-desc">${m.desc}</span>
           <span class="m-meta">${m.phase} &bull; <strong style="color:var(--matrix-green)">${m.status}</strong></span>
         </div>
       `).join('');
 
-      const diag = currentState.ipc_diagnostic || FALLBACK_STATE.ipc_diagnostic;
-      document.getElementById('diag-causes').innerHTML = (diag.root_causes_identified || []).map(c => `<li>${c}</li>`).join('');
-      document.getElementById('diag-fixes').innerHTML = (diag.remediations_applied || []).map(r => `<li>${r}</li>`).join('');
+      const healthBadge = document.getElementById('rust-health-badge');
+      const rt = currentState.rust_telemetry;
+      if (healthBadge) {
+        if (rt && typeof rt.ram_used_pct === 'number') {
+          healthBadge.textContent = `${rt.ok ? 'OK' : 'WARN'} · RAM ${rt.ram_used_pct}% · DISK ${rt.disk_used_pct}%`;
+        } else {
+          healthBadge.textContent = currentState.db_online === false ? 'DEGRADED' : 'OK';
+        }
+      }
 
       const tasks = currentState.recent_workforce_tasks || FALLBACK_STATE.recent_workforce_tasks;
-      document.getElementById('workforce-tasks-list').innerHTML = tasks.slice(0, 5).map(t => `
-        <li><strong style="color:var(--cyan-accent)">[${t.assigned_agent.toUpperCase()}]</strong> ${t.title} &mdash; <span style="color:var(--matrix-green)">${t.status}</span></li>
-      `).join('');
+      document.getElementById('workforce-tasks-list').innerHTML = tasks.slice(0, 5).map(t => {
+        const tm = String(t.title || '').match(/\b(T-\d{3,5}(?:\.\d+)?)\b/);
+        const clickAttr = tm ? `onclick="openTaskContextDrawer('${tm[1]}')" style="cursor:pointer"` : '';
+        return `<li ${clickAttr}><strong style="color:var(--cyan-accent)">[${t.assigned_agent.toUpperCase()}]</strong> ${t.title} &mdash; <span style="color:var(--matrix-green)">${t.status}</span></li>`;
+      }).join('');
     }
 
     function renderPodAndAnchors() {
@@ -1535,9 +1529,87 @@
       renderPodAndAnchors();
     }
 
+    function showTaskToast(msg) {
+      const el = document.getElementById('task-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 3200);
+    }
+
+    function closeTaskContextDrawer() {
+      const bd = document.getElementById('task-drawer-backdrop');
+      const dr = document.getElementById('task-drawer');
+      if (bd) bd.classList.remove('open');
+      if (dr) dr.classList.remove('open');
+    }
+
+    async function openTaskContextDrawer(taskId) {
+      const cleanId = String(taskId || '').trim().toUpperCase();
+      if (!/^T-\d{3,5}(\.\d+)?$/.test(cleanId)) return;
+      const bd = document.getElementById('task-drawer-backdrop');
+      const dr = document.getElementById('task-drawer');
+      const body = document.getElementById('task-drawer-body');
+      const title = document.getElementById('task-drawer-title');
+      if (title) title.textContent = cleanId + ' — Master Ledger Context';
+      if (body) body.innerHTML = '<div class="task-drawer-pre">Loading synced Master Ledger context...</div>';
+      if (bd) bd.classList.add('open');
+      if (dr) dr.classList.add('open');
+
+      try {
+        const res = await fetch('/api/ledger/task/' + encodeURIComponent(cleanId));
+        const data = await res.json();
+        if (!data.ok) {
+          body.innerHTML = `<div class="task-drawer-pre">${data.error || 'Task not found in synced Master Ledger snapshot.'}</div>`;
+          return;
+        }
+        const depsHtml = (data.depends_on || []).length
+          ? `<div style="margin:8px 0;font-size:0.74rem;font-family:var(--font-mono);">DEPENDS_ON: ${data.depends_on.map(d => `<button class="filter-btn" style="padding:2px 6px;margin-right:4px" onclick="openTaskContextDrawer('${d}')">${d}</button>`).join('')}</div>`
+          : '';
+        const verifyHtml = data.verify_footer
+          ? `<div style="margin:10px 0;"><div class="diag-heading">3-Part VERIFY Provenance</div><div class="task-drawer-pre">${data.verify_footer}</div></div>`
+          : '';
+        const ctxHtml = (data.surrounding_context || []).map(l => `<div>${l}</div>`).join('<hr style="border-color:rgba(255,255,255,0.06);margin:6px 0"/>');
+        body.innerHTML = `
+          <div style="font-family:var(--font-mono);font-size:0.72rem;color:var(--cyan-accent);margin-bottom:6px;">
+            SECTION: ${data.section} &bull; LINE ${data.line_number}
+          </div>
+          <div class="task-drawer-actions">
+            ${data.docs_reader_url ? `<a class="btn-sync" style="text-decoration:none" href="${data.docs_reader_url}" target="_blank" rel="noopener noreferrer">Open at Exact Line (Docs Reader)</a>` : ''}
+            ${data.docs_editor_url ? `<button class="btn-sync" id="btn-open-docs-editor">Open in Docs Editor</button>` : ''}
+          </div>
+          ${depsHtml}
+          <div class="diag-heading">Verbatim Master Ledger Directive</div>
+          <div class="task-drawer-pre">${data.verbatim_line}</div>
+          ${verifyHtml}
+          <div class="diag-heading" style="margin-top:12px;">Surrounding Ledger Context</div>
+          <div class="task-drawer-pre">${ctxHtml}</div>
+        `;
+        const edBtn = document.getElementById('btn-open-docs-editor');
+        if (edBtn && data.docs_editor_url) {
+          edBtn.onclick = async () => {
+            try { await navigator.clipboard.writeText(cleanId); } catch (_) {}
+            showTaskToast(`Copied ${cleanId} — press Ctrl+F in Docs Editor`);
+            window.open(data.docs_editor_url, '_blank', 'noopener,noreferrer');
+          };
+        }
+      } catch (err) {
+        if (body) body.innerHTML = `<div class="task-drawer-pre">Failed to fetch /api/ledger/task/${cleanId}: ${err}</div>`;
+      }
+    }
+
     // Boot render immediately with embedded snapshot, then attempt non-blocking live state sync
     renderAll();
     syncEngineState();
   </script>
+  <div id="task-drawer-backdrop" class="task-drawer-backdrop" onclick="closeTaskContextDrawer()"></div>
+  <aside id="task-drawer" class="task-drawer" aria-label="Task Master Ledger Context Drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+      <strong id="task-drawer-title" style="font-family:var(--font-mono);color:var(--matrix-green);">Task Context</strong>
+      <button class="filter-btn" onclick="closeTaskContextDrawer()">CLOSE &times;</button>
+    </div>
+    <div id="task-drawer-body"></div>
+  </aside>
+  <div id="task-toast" class="task-toast"></div>
 </body>
 </html>

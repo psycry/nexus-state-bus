@@ -1,0 +1,13 @@
+[Unit]
+Description=Digital Nomad LLC - Agent Smith Native Rust Telemetry Service
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/agent_smith
+ExecStart=/opt/agent_smith/target/release/agent_smith_telemetry --interval 15
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
