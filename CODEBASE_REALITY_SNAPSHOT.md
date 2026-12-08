@@ -1,6 +1,6 @@
 # Agent Smith & Hive — Grounded Codebase & Capability Snapshot
 
-- **Generated At:** `2026-12-08T20:50:00Z` (auto-refreshed by `engine/reality_snapshot.py`)
+- **Generated At:** `2026-12-08T21:31:35Z` (auto-refreshed by `engine/reality_snapshot.py`)
 - **Purpose:** Give Gemini (Cloud Architect) an accurate, zero-hype inventory of what actually exists in `psycry/agent_smith` and `psycry/hive`, what is running right now, and what is **not** implemented.
 - **Rule:** Never assume a staged or R&D item in the Google Doc Master Ledger is implemented in code unless it appears under **Implemented & Running** below.
 
@@ -26,8 +26,8 @@
 
 | Component | Language | Files | Lines of Code | Role |
 | :--- | :--- | ---: | ---: | :--- |
-| `agent_smith/claw-mcp-server/src` | Rust | 28 | 8,074 | MCP server (`v0.2.0`), `TaskRouter`, HumSynth DSP (`audio/`), Discord/CLI C2, sandboxing |
-| `agent_smith/engine` | Python | 40 | 12,723 | Lead ingestion, 768-dim `pgvector` scoring, KEOV, dossiers, QA, ledger sync, dashboard API |
+| `agent_smith/claw-mcp-server/src` | Rust | 28 | 9,005 | MCP server (`v0.2.0`), `TaskRouter`, HumSynth DSP (`audio/`), Discord/CLI C2, sandboxing |
+| `agent_smith/engine` | Python | 41 | 13,162 | Lead ingestion, 768-dim `pgvector` scoring, KEOV, dossiers, QA, ledger sync, dashboard API |
 | `hive/hive` | Python | 18 | 4,058 | Provider adapters, `self_improve` worktree runner, `CONTEXT_CAPSULE.md`, IPC |
 
 ## 2b. Recently Implemented Master Ledger Modules
