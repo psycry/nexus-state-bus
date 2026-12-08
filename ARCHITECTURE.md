@@ -113,3 +113,11 @@ curl -s http://127.0.0.1:8799/health && curl -s http://127.0.0.1:8799/status
 python3 -m hive.gateway &
 python3 -m hive.perpetual
 ```
+
+---
+
+## 8. LSA Runtime Binding Profile (`v2.7`), Conditional Boundary-Doc Parity, & Modular Policy Overrides
+
+The Hive conforms to the single-root three-layer runtime binding contract (`GEMINI.md` / `AGENTS.md` `0444` shims → `0444` SHA-pinned `SOUL.md` → portable `binding.md` → `binding_settings.md` + optional `binding_learning.md`):
+1. **Modular Partial Subsystem Adoption & `binding_settings.md` Custom Overrides:** Adopters are never locked into all-or-nothing methodology adoption. Teams may deploy individual subsystems (such as the local-first provider router, dead-letter poison quarantine, or clean-context 4-Vector auditor) independently, and may override default methodology conventions in `binding_settings.md`—such as requiring traditional `unittest` suites, coverage thresholds, pull-request review approvals, or custom CI/CD, SLA, and Definition-of-Done workflows—without mutating portable `binding.md`, LSM v1.3, or LSA v5.3.3.
+2. **Pre-Audit Conditional Boundary-Documentation Parity (`USER_DOCS_TARGET` / `ARCH_DOCS_TARGET`):** Bound documentation (`ARCHITECTURE.md`) updates inside the same atomic commit whenever user-facing controls, CLI flags, configuration options, or architectural/schema/protocol/topology boundaries change, skipping internal refactors or parameter tuning and prohibiting task-completion changelogs inside manuals.
