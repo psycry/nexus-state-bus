@@ -378,3 +378,5 @@ Active `DOSSIER_READY` / Staged Leads (`count=4`):
 - **`NSF-SBIR-2026-AGENTIC-AI`** [`HIGH_TICKET_GRANT_RFP` | `PROJECT_PITCH_READY_T032`] fit=`0.5738` | anchor=`agent_smith` | val=`$305,000.00` | artifact=`submissions/NSF-SBIR-2026-AGENTIC-AI_SUBMISSION_PACKAGE.md`
 **Total Staged Pipeline Valuation:** `$425,500.00` (Live: `$405,000.00` | Projected/Curated: `$20,500.00`)
 ------------------------------------------------------------------------
+🔧 **Agent Smith Self-Heal (2026-12-09T23:45:26Z)**: hive-ollama (docker start/restart hive-ollama -> healthy=False)
+------------------------------------------------------------------------
