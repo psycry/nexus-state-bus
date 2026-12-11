@@ -41,6 +41,20 @@
       "bytes": 155
     },
     {
+      "logical_id": "repo_claude_vendor_shims",
+      "paths": [
+        "/home/psycry/Projects/agent_smith/CLAUDE.md",
+        "/opt/agent_smith/CLAUDE.md",
+        "/home/psycry/Projects/phronarch/CLAUDE.md",
+        "/root/phronarch/CLAUDE.md",
+        "/home/psycry/Projects/hive/CLAUDE.md",
+        "/opt/hive/CLAUDE.md",
+        "/home/psycry/Projects/nexus-state-bus/CLAUDE.md"
+      ],
+      "sha256": "4f6ca48bc2bd06f2b3b62b37e7282a497230c5661634d1cb7c8c0c7136fdf798",
+      "bytes": 117
+    },
+    {
       "logical_id": "hive_soul_charter",
       "paths": [
         "/home/psycry/.gemini/SOUL.md",
