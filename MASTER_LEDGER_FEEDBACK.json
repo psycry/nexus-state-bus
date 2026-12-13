@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1",
-  "timestamp": "2026-12-10T06:18:35Z",
+  "timestamp": "2026-12-13T01:04:37Z",
   "google_doc_id": "1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs",
   "latest_milestone": "T-054",
   "status": "COMPLETED",
@@ -286,29 +286,37 @@
   "note": "T-014 Harness IPC Diagnostic & Pipe Unblock resolved; concurrent async stdio drain + stdin null isolation verified.",
   "gdoc_push_mode": "GITHUB_STATE_BUS_CANONICAL (GDOC_WEBHOOK_URL/OAUTH unset -> published to psycry/nexus-state-bus)",
   "lsa_control_plane": {
-    "cycle_cut_policy": "FIFO_POP_AND_STOP",
+    "cycle_cut_policy": "RUN_TO_EOF",
     "burst_queue": {
-      "has_cycle_cut": true,
-      "stop_boundary": "CYCLE_CUT",
-      "un_cut_run_to_eof": false,
-      "above_cut_count": 0,
-      "eligible_above_cut_count": 0,
-      "below_cut_count": 2,
-      "ready_to_pop_and_stop": true,
-      "eligible_item_ids": []
+      "has_cycle_cut": false,
+      "stop_boundary": "EOF",
+      "un_cut_run_to_eof": true,
+      "above_cut_count": 11,
+      "eligible_above_cut_count": 7,
+      "below_cut_count": 0,
+      "ready_to_pop_and_stop": false,
+      "eligible_item_ids": [
+        "T-297",
+        "T-298",
+        "T-299",
+        "T-072",
+        "T-302",
+        "T-304",
+        "T-306"
+      ]
     },
     "headroom": {
       "ok": true,
       "lsa_conformance_version": "v5.3.3",
-      "ram_used_pct": 14.54,
+      "ram_used_pct": 12.53,
       "max_ram_pct": 75.0,
-      "mem_avail_mb": 34141,
+      "mem_avail_mb": 34944,
       "mem_total_mb": 39950,
       "disk_path": "/",
-      "disk_used_pct": 18.38,
+      "disk_used_pct": 18.55,
       "data_disk_used_pct": null,
       "max_disk_pct": 80.0,
-      "disk_free_gb": 758.94,
+      "disk_free_gb": 757.19,
       "single_node_profile": {
         "in_process_only": true,
         "new_oci_instances_allowed": 0,
