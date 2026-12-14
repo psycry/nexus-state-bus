@@ -116,8 +116,17 @@ python3 -m hive.perpetual
 
 ---
 
-## 8. LSA Runtime Binding Profile (`v2.7`), Conditional Boundary-Doc Parity, & Modular Policy Overrides
+## 8. LSA Runtime Binding Profile (`v2.9`), Conditional Boundary-Doc Parity, & Modular Policy Overrides
 
 The Hive conforms to the single-root three-layer runtime binding contract (`GEMINI.md` / `AGENTS.md` `0444` shims → `0444` SHA-pinned `SOUL.md` → portable `binding.md` → `binding_settings.md` + optional `binding_learning.md`):
 1. **Modular Partial Subsystem Adoption & `binding_settings.md` Custom Overrides:** Adopters are never locked into all-or-nothing methodology adoption. Teams may deploy individual subsystems (such as the local-first provider router, dead-letter poison quarantine, or clean-context 4-Vector auditor) independently, and may override default methodology conventions in `binding_settings.md`—such as requiring traditional `unittest` suites, coverage thresholds, pull-request review approvals, or custom CI/CD, SLA, and Definition-of-Done workflows—without mutating portable `binding.md`, LSM v1.3, or LSA v5.3.3.
 2. **Pre-Audit Conditional Boundary-Documentation Parity (`USER_DOCS_TARGET` / `ARCH_DOCS_TARGET`):** Bound documentation (`ARCHITECTURE.md`) updates inside the same atomic commit whenever user-facing controls, CLI flags, configuration options, or architectural/schema/protocol/topology boundaries change, skipping internal refactors or parameter tuning and prohibiting task-completion changelogs inside manuals.
+
+---
+
+## 9. Zed Dual-Agent & Boot-Chain Wiring (Profile v2.9)
+- **Zed dual-agent setup** (`~/.config/zed/settings.json` → `agent_servers`): `claude-acp` (Claude via ACP, default model `claude-sonnet-5`) and `antigravity-acp` (Gemini via ACP, default model `gemini-4-hydrogen`, `thinking_level: medium`) run side-by-side as independent ACP agents, each with its own Plan/Auto permission mode and model default; `opencode` (`gemini-4-neon`, `effort: medium`) is wired as a third profile.
+- **Headless auth on THE-HIVE (`a1`):** `claude auth login` (plan-based, no `ANTHROPIC_API_KEY`) and `agy` (`antigravity` CLI; `/usage` checks quota) both run without `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` set — `claude` CLI is not yet installed on `a1` as of this pass; `agy` is present at `~/.local/bin/agy`.
+- **`bootloader.md` boot chain (Profile v2.9):** `GEMINI.md` / `AGENTS.md` / `CLAUDE.md` are `0444` one-line `@bootloader.md` stubs; `bootloader.md` is a new `0444`, SHA-256-pinned, byte-identical file (`repo_bootloader_shims` in `config/immutable_core_manifest.json`) holding the session-boot checklist, layered `binding_settings.md` config contract, vendor-shim routing, and Inbox-only intake rule previously duplicated inline in `binding.md`. `SOUL.md` is unchanged.
+- **Git hooks:** `.git/hooks/post-merge` / `post-checkout` / `post-rewrite` re-assert `0444` on `SOUL.md`, `GEMINI.md`, `AGENTS.md`, `CLAUDE.md`, and `bootloader.md` after every merge/checkout/rewrite, since Git does not preserve the owner-write bit on checked-out blobs.
+- **`claw-mcp-server` MCP wiring:** a `context_servers` entry in Zed (`/home/psycry/Projects/agent_smith/target/release/claw-mcp-server`), mirrored into Claude Code's user-level `~/.claude.json` `mcpServers`; both run with an empty `env` (no `ANTHROPIC_API_KEY`).
