@@ -51,8 +51,8 @@
         "/opt/hive/CLAUDE.md",
         "/home/psycry/Projects/nexus-state-bus/CLAUDE.md"
       ],
-      "sha256": "72a9df48817029c51043b05a1c39d9fb08051bdd24901d93a8ede2565bcead83",
-      "bytes": 90
+      "sha256": "0ddc70098f94ceaf6ffa7b3a9ef7af527684a8e444aa4e827f546a4467fcaca8",
+      "bytes": 15
     },
     {
       "logical_id": "repo_bootloader_shims",
