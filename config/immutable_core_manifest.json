@@ -24,8 +24,8 @@
         "/home/psycry/Projects/hive/GEMINI.md",
         "/opt/hive/GEMINI.md"
       ],
-      "sha256": "90d50119ae8dc0ee8a85eb271cca7585f83f1b194993fa53219a3d8d45c4adf5",
-      "bytes": 155
+      "sha256": "0ddc70098f94ceaf6ffa7b3a9ef7af527684a8e444aa4e827f546a4467fcaca8",
+      "bytes": 15
     },
     {
       "logical_id": "repo_agents_vendor_shims",
@@ -37,8 +37,8 @@
         "/home/psycry/Projects/hive/AGENTS.md",
         "/opt/hive/AGENTS.md"
       ],
-      "sha256": "90d50119ae8dc0ee8a85eb271cca7585f83f1b194993fa53219a3d8d45c4adf5",
-      "bytes": 155
+      "sha256": "0ddc70098f94ceaf6ffa7b3a9ef7af527684a8e444aa4e827f546a4467fcaca8",
+      "bytes": 15
     },
     {
       "logical_id": "repo_claude_vendor_shims",
@@ -51,8 +51,22 @@
         "/opt/hive/CLAUDE.md",
         "/home/psycry/Projects/nexus-state-bus/CLAUDE.md"
       ],
-      "sha256": "4f6ca48bc2bd06f2b3b62b37e7282a497230c5661634d1cb7c8c0c7136fdf798",
-      "bytes": 117
+      "sha256": "72a9df48817029c51043b05a1c39d9fb08051bdd24901d93a8ede2565bcead83",
+      "bytes": 90
+    },
+    {
+      "logical_id": "repo_bootloader_shims",
+      "paths": [
+        "/home/psycry/Projects/agent_smith/bootloader.md",
+        "/opt/agent_smith/bootloader.md",
+        "/home/psycry/Projects/phronarch/bootloader.md",
+        "/root/phronarch/bootloader.md",
+        "/home/psycry/Projects/hive/bootloader.md",
+        "/opt/hive/bootloader.md",
+        "/home/psycry/Projects/nexus-state-bus/bootloader.md"
+      ],
+      "sha256": "fcceb7b51a34ea05e3f85e52f00fc4bcdf2f68066189736aa3e6ee8a698a5f26",
+      "bytes": 1893
     },
     {
       "logical_id": "hive_soul_charter",

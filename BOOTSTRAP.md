@@ -59,3 +59,11 @@ If migrating or setting up a fresh Gemini Cloud Architect workspace, import the 
 - [`skills/lsa-spec-ledger-sync/SKILL.md`](skills/lsa-spec-ledger-sync/SKILL.md)
 
 Canonical living documents remain linked in [`bindings/lsa_runtime_binding_profile.md`](bindings/lsa_runtime_binding_profile.md) and [`graph/`](graph/).
+
+## 6. Zed Dual-Agent & Boot-Chain Wiring (Profile v2.9)
+
+- **Zed dual-agent setup** (`~/.config/zed/settings.json` → `agent_servers`): `claude-acp` (Claude via ACP, default model `claude-sonnet-5`) and `antigravity-acp` (Gemini via ACP, default model `gemini-4-hydrogen`, `thinking_level: medium`) run side-by-side as independent ACP agents, each with its own Plan/Auto permission mode and model default; `opencode` (`gemini-4-neon`, `effort: medium`) is wired as a third profile.
+- **Headless auth on THE-HIVE (`a1`):** `claude auth login` (plan-based, no `ANTHROPIC_API_KEY`) and `agy` (`antigravity` CLI; `/usage` checks quota) both run without `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` set — `claude` CLI is not yet installed on `a1` as of this pass; `agy` is present at `~/.local/bin/agy`.
+- **`bootloader.md` boot chain (Profile v2.9):** `GEMINI.md` / `AGENTS.md` / `CLAUDE.md` are `0444` one-line `@bootloader.md` stubs; `bootloader.md` is a new `0444`, SHA-256-pinned, byte-identical file (`repo_bootloader_shims` in `config/immutable_core_manifest.json`) holding the session-boot checklist, layered `binding_settings.md` config contract, vendor-shim routing, and Inbox-only intake rule previously duplicated inline in `binding.md`. `SOUL.md` is unchanged.
+- **Git hooks:** `.git/hooks/post-merge` / `post-checkout` / `post-rewrite` re-assert `0444` on `SOUL.md`, `GEMINI.md`, `AGENTS.md`, `CLAUDE.md`, and `bootloader.md` after every merge/checkout/rewrite, since Git does not preserve the owner-write bit on checked-out blobs.
+- **`claw-mcp-server` MCP wiring:** a `context_servers` entry in Zed (`/home/psycry/Projects/agent_smith/target/release/claw-mcp-server`), mirrored into Claude Code's user-level `~/.claude.json` `mcpServers`; both run with an empty `env` (no `ANTHROPIC_API_KEY`).
