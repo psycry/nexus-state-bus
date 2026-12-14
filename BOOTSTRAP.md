@@ -1,6 +1,6 @@
 # Digital Nomad LLC — Fresh Workstation & Cloud Takeover Bootstrap (`BOOTSTRAP.md`)
 
-> **Architecture Conformance:** `LSA v5.3.3` (`LSM v1.3` | `LSA Runtime Binding Profile v1.5` | `LSA-INV-01..09`)  
+> **Architecture Conformance:** `LSA v5.3.4` (`LSM v1.3` | `LSA Runtime Binding Profile v2.9` | `LSA-INV-01..09`)  
 > **Single Lease & Sequence Authority:** `THE-HIVE` (OCI Ampere A1 `4 OCPUs / 24 GB RAM`, Always-Free)  
 > **Google Drive Containers (ID-Addressed):** `"/Phronarch"` (`1trij1I7eEO8susYDhhr3aGqxqXlm37Y_`) $\rightarrow$ `"Nexus State Bus & Ledgers"` (`1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE`) & `"LSM & LSA Documents"` (`1vYonpIa_An-D_rYQVrS8HRWV56A8evrT`)
 
@@ -60,10 +60,11 @@ If migrating or setting up a fresh Gemini Cloud Architect workspace, import the 
 
 Canonical living documents remain linked in [`bindings/lsa_runtime_binding_profile.md`](bindings/lsa_runtime_binding_profile.md) and [`graph/`](graph/).
 
-## 6. Zed Dual-Agent & Boot-Chain Wiring (Profile v2.9)
+## 6. Zed Dual-Agent, Boot-Chain Wiring & Single-Gate Deploy Rule (Profile v2.9)
 
+- **Single-Gate End-to-End Deploy Authorization (`[MOD-03]` / `[MOD-04]`):** Once the operator confirms a `[PREFLIGHT_GATE]` (or during an authorized Active Ledger Run / auto-proceeding Tier-0 routine pass), that single confirmation covers the complete uninterrupted Builder lifecycle—code edits, deterministic verification probes, local atomic commits, `git push`, `THE-HIVE` (`a1`) `sudo` mirror sync, and paper/non-live container deploy plus `/health` verification—with zero secondary mid-run deploy re-gating whenever `armed_live=0` and `.env` secrets remain untouched.
 - **Zed dual-agent setup** (`~/.config/zed/settings.json` → `agent_servers`): `claude-acp` (Claude via ACP, default model `claude-sonnet-5`) and `antigravity-acp` (Gemini via ACP, default model `gemini-4-hydrogen`, `thinking_level: medium`) run side-by-side as independent ACP agents, each with its own Plan/Auto permission mode and model default; `opencode` (`gemini-4-neon`, `effort: medium`) is wired as a third profile.
-- **Headless auth on THE-HIVE (`a1`):** `claude auth login` (plan-based, no `ANTHROPIC_API_KEY`) and `agy` (`antigravity` CLI; `/usage` checks quota) both run without `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` set — `claude` CLI is not yet installed on `a1` as of this pass; `agy` is present at `~/.local/bin/agy`.
-- **`bootloader.md` boot chain (Profile v2.9):** `GEMINI.md` / `AGENTS.md` / `CLAUDE.md` are `0444` one-line `@bootloader.md` stubs; `bootloader.md` is a new `0444`, SHA-256-pinned, byte-identical file (`repo_bootloader_shims` in `config/immutable_core_manifest.json`) holding the session-boot checklist, layered `binding_settings.md` config contract, vendor-shim routing, and Inbox-only intake rule previously duplicated inline in `binding.md`. `SOUL.md` is unchanged.
+- **Headless auth & key isolation (`Garuda` + `THE-HIVE` / `a1`):** Plan-backed interactive sessions (`claude` CLI, `claude-acp`, `antigravity-acp`, and `agy`) run with `ANTHROPIC_API_KEY` and `GEMINI_API_KEY` unset/empty so interactive or MCP calls never consume billed API fallback credits unintentionally.
+- **`bootloader.md` boot chain (Profile v2.9):** `GEMINI.md` / `AGENTS.md` / `CLAUDE.md` are `0444` `@bootloader.md` shims; `bootloader.md` (`0444`, SHA-256-pinned, byte-identical across `phronarch`, `agent_smith`, `hive`, and `nexus-state-bus`) holds the session-boot checklist, layered `binding_settings.md` config contract, vendor-shim routing, and Inbox-only intake rule. `SOUL.md` is unchanged.
 - **Git hooks:** `.git/hooks/post-merge` / `post-checkout` / `post-rewrite` re-assert `0444` on `SOUL.md`, `GEMINI.md`, `AGENTS.md`, `CLAUDE.md`, and `bootloader.md` after every merge/checkout/rewrite, since Git does not preserve the owner-write bit on checked-out blobs.
-- **`claw-mcp-server` MCP wiring:** a `context_servers` entry in Zed (`/home/psycry/Projects/agent_smith/target/release/claw-mcp-server`), mirrored into Claude Code's user-level `~/.claude.json` `mcpServers`; both run with an empty `env` (no `ANTHROPIC_API_KEY`).
+- **`claw-mcp-server` MCP wiring:** Registered under `context_servers` in Zed and `mcpServers` in `~/.claude.json` with explicit empty `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` environment overrides.

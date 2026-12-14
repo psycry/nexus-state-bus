@@ -1,0 +1,23 @@
+# Project Custom Bindings Override (`binding_settings.md`)
+
+- **project_name**: Nexus State Bus & Sanitized Living-Doc Mirror
+- **repo_slug**: psycry/nexus-state-bus
+- **binding_profile_version**: v2.9
+- **MODEL_TIER_FAST**: gemini-4-hydrogen (`low` / `medium` / `high` / `xhigh` dedicated full models)
+- **MODEL_TIER_WORKHORSE**: gemini-4-neon (`low` / `medium` / `high` / `xhigh` dedicated full models, plus `claude-sonnet-5-5-thinking` when plan quota is active)
+- **MODEL_TIER_REASONING**: gemini-4-carbon (`low` / `medium` / `high` dedicated full models, plus `claude-opus-5-5-thinking` when plan quota is active)
+- **default_workhorse_model**: gemini-4-neon-medium
+- **architectural_escalation_model**: gemini-4-carbon-high
+- **every_task_bidirectional_model_selector**: true (`orchestrator_bypassed=true`)
+- **USER_DOCS_TARGET**: README.md, BOOTSTRAP.md
+- **ARCH_DOCS_TARGET**: BOOTSTRAP.md, bindings/lsa_runtime_binding_profile.md
+- **primary_deploy_host**: THE-HIVE (`/opt/agent_smith` -> `psycry/nexus-state-bus`)
+- **single_gate_deploy_policy**: One `[PREFLIGHT_GATE]` operator confirmation authorizes end-to-end state-bus synchronization, sanitized mirror commits, and `git push` to `psycry/nexus-state-bus` with zero secondary re-gating whenever `armed_live=0` and `.env` secrets remain untouched
+- **master_ledger_doc_id**: 1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs
+- **inbox_folder_id**: 1E4hwzS2-U6gecXd5XKwppDPFvWGFZ3vw
+- **archives_folder_id**: 1-YhtW4gy5MfS4hNL24neusUi2aTn6oSr
+- **max_ram_pct**: 75
+- **max_disk_pct**: 80
+- **role_dispatch_default**: Ledger/task execution runs are `ROLE=BUILDER` and clean-context 4-Vector passes are `ROLE=AUDITOR` regardless of model family (no vendor-to-role lock); runners stamp `builder_family` + `builder_model` on every high-consequence commit logged to `audits/pending_audit_backlog.jsonl`
+- **model_family_registry**: `claude-*`/`sonnet`/`opus`/`haiku` -> `anthropic`; `gemini-*`/`hydrogen`/`neon`/`carbon`/`argon` -> `google`; `qwen`/`deepseek`/`llama`/`mistral`/`gemma` -> local open-weight families; unknown families fail closed to `PENDING_REVIEW` (audit claim requires `auditor_family != builder_family`)
+- **vendor_boot_shims**: `GEMINI.md`, `AGENTS.md`, and `CLAUDE.md` are 0444 repo-root shims pinned in `config/immutable_core_manifest.json`; all route through `bootloader.md` to `SOUL.md -> binding.md -> binding_settings.md`
