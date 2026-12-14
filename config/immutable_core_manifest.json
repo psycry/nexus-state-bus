@@ -1,5 +1,5 @@
 {
-  "schema_version": "lsa_v5.3.3_inv05_profile_v2.3",
+  "schema_version": "lsa_v5.4.0_inv05_profile_v3.0",
   "tier_lock": "TIER_2_SOVEREIGN_RING_FENCED",
   "authority": [
     "[OPERATOR_PSYCRY]",
@@ -65,8 +65,8 @@
         "/opt/hive/bootloader.md",
         "/home/psycry/Projects/nexus-state-bus/bootloader.md"
       ],
-      "sha256": "fcceb7b51a34ea05e3f85e52f00fc4bcdf2f68066189736aa3e6ee8a698a5f26",
-      "bytes": 1893
+      "sha256": "ff782d4225de8c2c8c3edb95210a9dae9fc61220a22c852862aeaa6a588755cd",
+      "bytes": 2335
     },
     {
       "logical_id": "hive_soul_charter",
@@ -80,8 +80,8 @@
         "/root/phronarch/SOUL.md",
         "/home/psycry/Projects/nexus-state-bus/SOUL.md"
       ],
-      "sha256": "3a0697c9869f6273fa34844c02076ccdd90a81faebc31b6f44d8280c3d677edb",
-      "bytes": 3255
+      "sha256": "143bff3c1731721f394996f4b3a31d28d5583f2ce1508190761b19a425919b9c",
+      "bytes": 4319
     }
   ],
   "heuristic_layer_bounds": {

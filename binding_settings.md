@@ -2,7 +2,7 @@
 
 - **project_name**: Nexus State Bus & Sanitized Living-Doc Mirror
 - **repo_slug**: psycry/nexus-state-bus
-- **binding_profile_version**: v2.9
+- **binding_profile_version**: v3.0
 - **MODEL_TIER_FAST**: gemini-4-hydrogen (`low` / `medium` / `high` / `xhigh` dedicated full models)
 - **MODEL_TIER_WORKHORSE**: gemini-4-neon (`low` / `medium` / `high` / `xhigh` dedicated full models, plus `claude-sonnet-5-5-thinking` when plan quota is active)
 - **MODEL_TIER_REASONING**: gemini-4-carbon (`low` / `medium` / `high` dedicated full models, plus `claude-opus-5-5-thinking` when plan quota is active)
@@ -21,3 +21,4 @@
 - **role_dispatch_default**: Ledger/task execution runs are `ROLE=BUILDER` and clean-context 4-Vector passes are `ROLE=AUDITOR` regardless of model family (no vendor-to-role lock); runners stamp `builder_family` + `builder_model` on every high-consequence commit logged to `audits/pending_audit_backlog.jsonl`
 - **model_family_registry**: `claude-*`/`sonnet`/`opus`/`haiku` -> `anthropic`; `gemini-*`/`hydrogen`/`neon`/`carbon`/`argon` -> `google`; `qwen`/`deepseek`/`llama`/`mistral`/`gemma` -> local open-weight families; unknown families fail closed to `PENDING_REVIEW` (audit claim requires `auditor_family != builder_family`)
 - **vendor_boot_shims**: `GEMINI.md`, `AGENTS.md`, and `CLAUDE.md` are 0444 repo-root shims pinned in `config/immutable_core_manifest.json`; all route through `bootloader.md` to `SOUL.md -> binding.md -> binding_settings.md`
+- **dual_teleology**: Digital Nomad LLC dual teleology — revenue is sovereign compute fuel; systems artistry, zero-debt clean code, and frontier autopoietic novelty are co-equal intrinsic ends (surface superior designs via `[CRAFT_ESCALATION]` at `[PREFLIGHT_GATE]` or Backlog intake rather than silently shipping expediencies)
