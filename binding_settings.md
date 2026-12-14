@@ -3,11 +3,11 @@
 - **project_name**: Nexus State Bus & Sanitized Living-Doc Mirror
 - **repo_slug**: psycry/nexus-state-bus
 - **binding_profile_version**: v3.0
-- **MODEL_TIER_FAST**: gemini-4-hydrogen (`low` / `medium` / `high` / `xhigh` dedicated full models)
-- **MODEL_TIER_WORKHORSE**: gemini-4-neon (`low` / `medium` / `high` / `xhigh` dedicated full models, plus `claude-sonnet-5-5-thinking` when plan quota is active)
-- **MODEL_TIER_REASONING**: gemini-4-carbon (`low` / `medium` / `high` dedicated full models, plus `claude-opus-5-5-thinking` when plan quota is active)
-- **default_workhorse_model**: gemini-4-neon-medium
-- **architectural_escalation_model**: gemini-4-carbon-high
+- **MODEL_TIER_FAST**: `google`: `gemini-4-hydrogen` (`low`..`xhigh`) | `anthropic`: `claude-haiku`
+- **MODEL_TIER_WORKHORSE**: `google`: `gemini-4-neon` (`low`..`xhigh`) | `anthropic`: `claude-sonnet` (e.g., `claude-sonnet-5` / `claude-sonnet-5-5-thinking`)
+- **MODEL_TIER_REASONING**: `google`: `gemini-4-carbon` (`low`..`xhigh`) | `anthropic`: `claude-opus` (e.g., `claude-opus-5-5-thinking`)
+- **default_workhorse_model**: `google`: `gemini-4-neon-medium` | `anthropic`: `claude-sonnet` (resolved dynamically per active runner family via `SessionStart` hook or provider `/v1/models` registry)
+- **architectural_escalation_model**: `google`: `gemini-4-carbon-high` | `anthropic`: `claude-opus`
 - **every_task_bidirectional_model_selector**: true (`orchestrator_bypassed=true`)
 - **USER_DOCS_TARGET**: README.md, BOOTSTRAP.md
 - **ARCH_DOCS_TARGET**: BOOTSTRAP.md, bindings/lsa_runtime_binding_profile.md
