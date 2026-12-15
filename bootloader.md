@@ -15,20 +15,6 @@ Boot chain: `SOUL.md -> bootloader.md -> binding.md -> binding_settings.md`.
 
 ## Operator Context & Execution Guardrails
 
-1. **Ledger & Target Routing:**
-   - `"the ledger"` / `"run the ledger"` / `"check the ledger"` always routes to the **Nexus State Bus Master Ledger** (`1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs`), never `phronarch/sync_ledger.py` unless explicitly named.
-   - Ambiguous commands that collide across multiple targets require one brief clarification before running any mutating script.
-
-2. **Node & Storage Hygiene:**
-   - Resolve repo/DB paths dynamically (local user `~/Projects/...` checkout on workstation; service checkout on OCI). Never assume root paths or `sudo` locally.
-   - Create any new Google Drive files/folders in **Drive root** (never inside shared folders, which hang on permission prompts) and notify the operator when creating root folders.
-
-3. **Execution Loop (Master Ledger Rule 8):**
-   - Prioritize operator tasks before greenfield cycles.
-   - Antigravity (`agy`) must verify `Agent Smith` outputs; use `[NEXT_AUTONOMOUS_CYCLE]` at clean cycle cuts.
-   - Never purge mock data without explicit human sign-off.
-   - Mirror any human-assigned action items to **Google Keep** (do not use Google Tasks).
-
-4. **Model & Revenue Discipline:**
-   - Use lightweight/local models for routine agent coordination; reserve high-reasoning models for complex engineering. Check quotas via `agy /usage`.
-   - Optimize product and trading system decisions (Phronarch, Digital Nomad LLC) for sustained revenue and profitability.
+- **Ledger routing:** `"the ledger"` / `"run the ledger"` / `"check the ledger"` always refers to the **Nexus State Bus Master Ledger** (`1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs`), never `phronarch/sync_ledger.py` unless explicitly named.
+- **Ambiguity gate:** If a command collides across multiple valid targets or lacks an explicit target, ask one brief clarification question before running any mutating script.
+- **Environment hygiene:** Resolve paths dynamically (`~/Projects/...` locally vs. OCI service checkout); never assume root paths or `sudo` on local nodes.

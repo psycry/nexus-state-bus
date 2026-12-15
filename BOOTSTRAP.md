@@ -68,3 +68,16 @@ Canonical living documents remain linked in [`bindings/lsa_runtime_binding_profi
 - **`bootloader.md` boot chain (Profile v2.9):** `GEMINI.md` / `AGENTS.md` / `CLAUDE.md` are `0444` `@bootloader.md` shims; `bootloader.md` (`0444`, SHA-256-pinned, byte-identical across `phronarch`, `agent_smith`, `hive`, and `nexus-state-bus`) holds the session-boot checklist, layered `binding_settings.md` config contract, vendor-shim routing, and Inbox-only intake rule. `SOUL.md` is unchanged.
 - **Git hooks:** `.git/hooks/post-merge` / `post-checkout` / `post-rewrite` re-assert `0444` on `SOUL.md`, `GEMINI.md`, `AGENTS.md`, `CLAUDE.md`, and `bootloader.md` after every merge/checkout/rewrite, since Git does not preserve the owner-write bit on checked-out blobs.
 - **`claw-mcp-server` MCP wiring:** Registered under `context_servers` in Zed and `mcpServers` in `~/.claude.json` with explicit empty `ANTHROPIC_API_KEY` / `GEMINI_API_KEY` environment overrides.
+
+## Execution Loop, Drive/Keep Hygiene & Model Discipline
+
+1. **Execution Loop (Master Ledger Rule 8):**
+   - Prioritize operator tasks before greenfield cycles.
+   - Antigravity (`agy`) must verify `Agent Smith` outputs; use clean cycle cuts (`=== CYCLE_CUT ===` / `[NEXT_AUTONOMOUS_CYCLE]`).
+   - Never purge mock data without explicit human sign-off.
+2. **Drive & Keep Storage Hygiene:**
+   - Mirror any human-assigned action items to **Google Keep** (do not use Google Tasks).
+   - Create any new Google Drive files/folders in **Drive root** (never inside shared folders, which hang on permission prompts) and notify the operator when creating root folders.
+3. **Model & Revenue Discipline:**
+   - Use lightweight/local models for routine agent coordination; reserve high-reasoning models for complex engineering. Check quotas via `agy /usage`.
+   - Optimize product and trading system decisions (Phronarch, Digital Nomad LLC) for sustained revenue and profitability.
