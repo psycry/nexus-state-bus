@@ -1,19 +1,19 @@
 {
-  "timestamp": "2026-12-13T01:01:10Z",
-  "all_healthy": false,
-  "recoveries_triggered": 3,
+  "timestamp": "2026-12-13T01:46:42Z",
+  "all_healthy": true,
+  "recoveries_triggered": 0,
   "checks": [
     {
       "target": "agent-smith-pgvector",
       "kind": "docker",
-      "healthy": false,
-      "action": "docker start/restart agent-smith-pgvector"
+      "healthy": true,
+      "action": "NONE"
     },
     {
       "target": "hive-ollama",
       "kind": "docker",
-      "healthy": false,
-      "action": "docker start/restart hive-ollama"
+      "healthy": true,
+      "action": "NONE"
     },
     {
       "target": "nexus-state-bus.service",
@@ -24,15 +24,15 @@
     {
       "target": "agent-smith-dashboard.service",
       "kind": "systemd_user",
-      "healthy": false,
-      "action": "systemctl --user restart agent-smith-dashboard.service"
+      "healthy": true,
+      "action": "NONE"
     },
     {
       "target": "disk:/",
       "kind": "filesystem",
       "healthy": true,
-      "used_pct": 18.55,
-      "free_gb": 757.2,
+      "used_pct": 18.57,
+      "free_gb": 757.08,
       "action": "NONE"
     }
   ],
