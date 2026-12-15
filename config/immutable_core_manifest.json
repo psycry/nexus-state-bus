@@ -65,8 +65,8 @@
         "/opt/hive/bootloader.md",
         "/home/psycry/Projects/nexus-state-bus/bootloader.md"
       ],
-      "sha256": "ff782d4225de8c2c8c3edb95210a9dae9fc61220a22c852862aeaa6a588755cd",
-      "bytes": 2335
+      "sha256": "7d79d060e28b397b75483d3213a31bcab7536fe079d536db4f214efd9e6c5748",
+      "bytes": 2881
     },
     {
       "logical_id": "hive_soul_charter",
