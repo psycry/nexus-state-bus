@@ -20,7 +20,7 @@ Boot chain: `SOUL.md -> bootloader.md -> binding.md -> binding_settings.md`.
    - Ambiguous commands that collide across multiple targets require one brief clarification before running any mutating script.
 
 2. **Node & Storage Hygiene:**
-   - Resolve repo/DB paths dynamically (`THE-HIVE` runs under `/home/psycry/Projects/...`; OCI runs under `/root/...`). Never assume `/root` or `sudo` locally.
+   - Resolve repo/DB paths dynamically (local user `~/Projects/...` checkout on workstation; service checkout on OCI). Never assume root paths or `sudo` locally.
    - Create any new Google Drive files/folders in **Drive root** (never inside shared folders, which hang on permission prompts) and notify the operator when creating root folders.
 
 3. **Execution Loop (Master Ledger Rule 8):**
