@@ -4,26 +4,26 @@
   "master_ledger_lsa_spec_version": "v5.4.0",
   "spec_drift": false,
   "spec_drift_warning": null,
-  "last_issued_task_id": "T-349",
+  "last_issued_task_id": "T-353",
   "lease_authority": "THE-HIVE",
   "fail_closed": true,
-  "updated_at_utc": "2026-12-18T11:57:10Z",
+  "updated_at_utc": "2026-12-18T11:58:21Z",
   "host_id": "ANTIGRAVITY_IDE",
-  "cycle_cut_policy": "RUN_TO_EOF",
-  "stop_boundary": "EOF",
-  "un_cut_run_to_eof": true,
+  "cycle_cut_policy": "FIFO_POP_AND_STOP",
+  "stop_boundary": "CYCLE_CUT",
+  "un_cut_run_to_eof": false,
   "headroom": {
     "ok": true,
     "lsa_conformance_version": "v5.4.0",
-    "ram_used_pct": 26.94,
+    "ram_used_pct": 26.8,
     "max_ram_pct": 75.0,
-    "mem_avail_mb": 29186,
+    "mem_avail_mb": 29245,
     "mem_total_mb": 39950,
     "disk_path": "/",
     "disk_used_pct": 18.79,
     "data_disk_used_pct": null,
     "max_disk_pct": 80.0,
-    "disk_free_gb": 755.12,
+    "disk_free_gb": 755.13,
     "single_node_profile": {
       "in_process_only": true,
       "new_oci_instances_allowed": 0,
@@ -37,16 +37,15 @@
     "fail_closed_remote_mode": true
   },
   "burst_queue": {
-    "has_cycle_cut": false,
-    "stop_boundary": "EOF",
-    "un_cut_run_to_eof": true,
-    "above_cut_count": 3,
-    "eligible_above_cut_count": 2,
-    "below_cut_count": 0,
+    "has_cycle_cut": true,
+    "stop_boundary": "CYCLE_CUT",
+    "un_cut_run_to_eof": false,
+    "above_cut_count": 1,
+    "eligible_above_cut_count": 1,
+    "below_cut_count": 3,
     "ready_to_pop_and_stop": false,
     "eligible_item_ids": [
-      "T-316",
-      "T-072"
+      "T-353"
     ]
   },
   "leases": []
