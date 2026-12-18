@@ -143,3 +143,24 @@ The Hive conforms to the single-root three-layer runtime binding contract (`GEMI
 | **Local Open-Weight Auditors** (Ollama `>=7B` passing 1-shot canary) | Local API (`127.0.0.1`) | `ROLE=AUDITOR` (secondary family) | Local model registry | Valid secondary auditor when `auditor_family != builder_family` |
 
 > **Fail-Closed Single-Family Rule:** Single-family setups lacking a secondary cloud model family or a `>=7B` local Ollama auditor MUST fail closed into `PENDING_REVIEW` (`AUDIT_PROVIDER_UNAVAILABLE`) on high-consequence tasks (`CORE_ALGO`, `ARCHITECTURE`, `SECURITY_AUTH`) rather than self-certifying identical weights.
+
+## 10. Self-Hosted Security Scanner Pipeline (`hive/security_scan.py`, T-353)
+
+Account-free, zero-SaaS replacement for the Aikido SAST / Secrets / CVE layer across `phronarch`, `agent_smith`, `hive`, and `nexus-state-bus`.
+
+| Scanner | Covers | Offline data |
+|---|---|---|
+| `vault` (built-in) | `.env*` vault files tracked in git | — |
+| `gitleaks` 8.30.1 | Secrets in **git-tracked** files (untracked/ignored host vaults are out-of-band by design) | `config/security/gitleaks.toml` |
+| `semgrep` 1.190.0 | SAST (python, ts/js, rust, bash, dockerfile, yaml, generic secrets) | Community rules pinned to a commit in `config/security_scan.json`, run with `--metrics=off` |
+| `trivy fs` 0.77.0 | Dependency CVEs (all lockfiles incl. `go.mod`) + IaC/Dockerfile misconfig | Cached DB, scans use `--skip-db-update --offline-scan` |
+| `npm audit` / `cargo audit` 0.23.0 / `pip-audit` 2.10.1 | Native dependency audits per tracked manifest | RustSec DB cached (`--no-fetch`); npm/pip-audit query public registries (no account) |
+
+- **Install / refresh:** `scripts/security_tools_setup.sh` installs SHA-256-verified pinned binaries into `/opt/hive-security` (Node and a private Python 3.12 via `uv`, because THE-HIVE ships Python 3.9). `--refresh` updates only the trivy DB, RustSec DB, and semgrep-rules pin (~3.2G on disk; the Java DB is deliberately skipped).
+- **Run:** `python3 -m hive.security_scan [--alert] [--dry-run] [--repos a,b] [--scanners x,y]`. `--dry-run` is read-only (no `audits/` writes, no Discord). `--offline-smoke` needs no scanners or network and checks the alert gate.
+- **Output:** `audits/security_scan_findings.jsonl` (latest run, overwritten) and `audits/security_scan_runs.jsonl` (append-only run summaries with per-scanner status). Both are gitignored runtime state beside the audit queue. `pending_audit_backlog.jsonl` / `completed_audits.jsonl` are untouched. Each finding has the schema `timestamp_utc, repo, scanner, rule_id, severity, file, line, summary, remediation_hint, fingerprint`. Every text field passes through the T-337 scrubber, and gitleaks runs with `--redact=100`.
+- **Severity:** trivy/npm native; cargo-audit from the CVSS v3 base score (MEDIUM when absent); pip-audit MEDIUM (PyPI advisories carry no score); semgrep `ERROR` maps to HIGH only for `category: security` rules (other categories are LOW).
+- **Alerts:** with `--alert`, a deterministic digest of only CRITICAL/HIGH findings goes through the T-337 relay (`engine.log_digest.deliver_discord_digest`: ≤1850-char chunks, 429 `retry_after`, Redis dedup). An identical finding set is suppressed for 6 days, and any change re-posts. Clean or LOW/MEDIUM-only runs post nothing. The webhook is read from the operator-provisioned `~opc/.config/phronarch/alerts.env` (`DISCORD_WEBHOOK_URL`); if it's unset, the run records `DISCORD_WEBHOOK_UNSET`.
+- **Schedule:** `systemd/hive-security-scan.{service,timer}` runs daily at 04:40 UTC as root (needs `/root/phronarch`), with `Nice=15`, `CPUQuota=200%`, and `MemoryMax=6G`. It skips with `HEADROOM_MUTEX_EXCEEDED` above 75% RAM / 80% disk. A full four-repo run takes about 7 min, peaking at about 650 MB RSS.
+- **False positives:** add the gitleaks `Fingerprint` to the target repo's `.gitleaksignore`, or a `nosemgrep` comment on the line.
+- **T-181 disposition (operator decision):** this pipeline can **supersede** the Aikido SAST, Secrets, and dependency-CVE portion of T-181. It does **not** cover DAST, mTLS, Cloudflare Access JWT, or edge zero-trust provisioning; those stay with T-181 before any public SaaS routing. Recommended: mark the Aikido SAST/Secrets/CVE sign-off as satisfied by T-353 and keep T-181 BLOCKED on the DAST and edge items.
