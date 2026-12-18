@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
 interface LeaseRecord {
   item_id: string;
@@ -63,6 +63,7 @@ type FilterMode = "ALL" | "ACTIVE_RUN" | "OPERATOR_REQUIRED" | "BACKLOG";
 export default function App() {
   const [state, setState] = useState<OpsState | null>(null);
   const [loading, setLoading] = useState(true);
+  const [stale, setStale] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [operatorId, setOperatorId] = useState("OPERATOR_PSYCRY");
   const [filter, setFilter] = useState<FilterMode>("ALL");
@@ -71,32 +72,62 @@ export default function App() {
   const [commitSha, setCommitSha] = useState("");
   const [verifySummary, setVerifySummary] = useState("");
   const [rollbackCmd, setRollbackCmd] = useState("");
+  const reqSeqRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
 
   const fetchState = useCallback(async () => {
+    const seq = ++reqSeqRef.current;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     try {
-      const resp = await fetch("/api/ops/state", { cache: "no-store" });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) {
-        throw new Error(data.error || `HTTP ${resp.status}`);
+      const resp = await fetch("/api/ops/state", { cache: "no-store", signal: controller.signal });
+      if (!resp.ok) {
+        const text = await resp.text().catch(() => "");
+        throw new Error(`HTTP ${resp.status}${text ? `: ${text.slice(0, 120)}` : ""}`);
       }
-      setState(data);
+      const data = await resp.json();
+      if (!data.ok) {
+        throw new Error(data.error || "State endpoint returned ok=false");
+      }
+      if (seq === reqSeqRef.current) {
+        setState(data);
+        setStale(false);
+      }
     } catch (err) {
-      setFeedback({
-        kind: "err",
-        text: `Live state-bus endpoint unreachable: ${err instanceof Error ? err.message : String(err)}`,
-      });
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      if (seq === reqSeqRef.current) {
+        setStale(true);
+        setFeedback({
+          kind: "err",
+          text: `Live state-bus endpoint unreachable (data stale): ${err instanceof Error ? err.message : String(err)}`,
+        });
+      }
     } finally {
-      setLoading(false);
+      if (seq === reqSeqRef.current) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     void fetchState();
-    const timer = window.setInterval(() => void fetchState(), 15000);
-    return () => window.clearInterval(timer);
+    const timer = window.setInterval(() => {
+      if (!document.hidden) {
+        void fetchState();
+      }
+    }, 15000);
+    return () => {
+      window.clearInterval(timer);
+      abortRef.current?.abort();
+    };
   }, [fetchState]);
 
   const postAction = async (endpoint: string, payload: Record<string, string>, taskId: string) => {
+    if (!operatorId.trim()) {
+      setFeedback({ kind: "err", text: "Operator ID is required before mutating task state." });
+      return false;
+    }
     setBusyId(taskId);
     setFeedback(null);
     try {
@@ -105,7 +136,13 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await resp.json();
+      const text = await resp.text();
+      let data: { ok?: boolean; error?: string } = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        throw new Error(`HTTP ${resp.status}: non-JSON response`);
+      }
       if (!resp.ok || !data.ok) {
         throw new Error(data.error || `HTTP ${resp.status}`);
       }
@@ -123,14 +160,24 @@ export default function App() {
   const handleCompleteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!completingTask) return;
+    const trimmedSha = commitSha.trim();
+    const trimmedVerify = verifySummary.trim();
+    if (trimmedSha.length < 7 || trimmedSha.length > 80) {
+      setFeedback({ kind: "err", text: "Commit SHA must be 7–80 characters (e.g. phronarch@59a4fcda)." });
+      return;
+    }
+    if (!trimmedVerify) {
+      setFeedback({ kind: "err", text: "Verify summary is required." });
+      return;
+    }
     const ok = await postAction(
       "/api/ops/complete",
       {
         task_id: completingTask,
-        operator_id: operatorId,
-        commit_sha: commitSha,
-        verify_summary: verifySummary,
-        rollback_cmd: rollbackCmd,
+        operator_id: operatorId.trim(),
+        commit_sha: trimmedSha,
+        verify_summary: trimmedVerify,
+        rollback_cmd: rollbackCmd.trim(),
       },
       completingTask,
     );
@@ -252,9 +299,9 @@ export default function App() {
                         {t.lease ? (
                           <button
                             type="button"
-                            disabled={busyId === t.id}
+                            disabled={stale || busyId === t.id}
                             onClick={() =>
-                              void postAction("/api/ops/release", { task_id: t.id, operator_id: operatorId }, t.id)
+                              void postAction("/api/ops/release", { task_id: t.id, operator_id: operatorId.trim() }, t.id)
                             }
                           >
                             Release ({t.lease.holder_host})
@@ -263,9 +310,9 @@ export default function App() {
                           <button
                             type="button"
                             className="primary"
-                            disabled={busyId === t.id}
+                            disabled={stale || busyId === t.id}
                             onClick={() =>
-                              void postAction("/api/ops/claim", { task_id: t.id, operator_id: operatorId }, t.id)
+                              void postAction("/api/ops/claim", { task_id: t.id, operator_id: operatorId.trim() }, t.id)
                             }
                           >
                             Claim Lease
@@ -273,7 +320,7 @@ export default function App() {
                         )}
                         <button
                           type="button"
-                          disabled={busyId === t.id}
+                          disabled={stale || busyId === t.id}
                           onClick={() => setCompletingTask(completingTask === t.id ? null : t.id)}
                         >
                           Complete...
