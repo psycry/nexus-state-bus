@@ -1,0 +1,18 @@
+[Unit]
+Description=Agent Smith Phronarch Alert Relay (Redis phronarch:alerts:queue -> Discord, T-336)
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/agent_smith
+# Optional operator-provisioned Discord alert credentials (DISCORD_ALERT_CHANNEL_ID, webhook or bot token).
+EnvironmentFile=-%h/.config/phronarch/alerts.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m engine.phronarch_alert_relay
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
