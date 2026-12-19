@@ -1,0 +1,673 @@
+file	line	category	code
+index.ts	181	COOLDOWN	PostStopCooldownTracker,
+index.ts	204	LOSS_COUNTER	nextSharedCryptoLossStreak,
+index.ts	210	COOLDOWN	resolveSharedCryptoPostExitCooldowns,
+index.ts	276	COOLDOWN	import { AlpacaCalendarDay, AlpacaClient, AlpacaPostStopSymbolCooldown, CRYPTO_REGIME_THRESHOLDS, EQUITY_REGIME_THRESHOLDS, IntradaySessionRegime, LedgerBaselineReconciliation, MarketSessionPhase, NON_FRACTIONAL_INVERSE_
+index.ts	538	COOLDOWN	createCooldownGuard,
+index.ts	581	LOSS_COUNTER	const alpacaStopCount24h: Record<string, { count: number; lastStopMs: number }> = (() => {
+index.ts	589	DURATION	if (v && typeof v === 'object' && Number.isFinite(Number(v.lastStopMs)) && now - Number(v.lastStopMs) < 24 * 3_600_000) {
+index.ts	783	DURATION	const rtFeeBps = fees.makerRate * 20_000;
+index.ts	786	DURATION	? ((l1.bestAsk - l1.bestBid) / ((l1.bestBid + l1.bestAsk) / 2)) * 10_000
+index.ts	811	BARE_CMP	{ vote: val > 0.05 ? 1 : (val < -0.05 ? -1 : 0), confidence: Math.min(1, Math.abs(val)) },
+index.ts	839	LOSS_COUNTER	const recentSymLoss = cryptoLossStreakBySymbol[sym];
+index.ts	949	DURATION	setInterval(() => { void runCryptoAutoSiloRebalancer(); }, 5 * 60_000);
+index.ts	950	DURATION	setTimeout(() => { void runCryptoAutoSiloRebalancer(); }, 15_000);
+index.ts	992	DURATION	spreads.push(((ask - bid) / ((bid + ask) / 2)) * 10_000);
+index.ts	1013	PCT_BPS_CUTOFF	realizedAtrPct: realizedAtrPct && realizedAtrPct > 0 ? realizedAtrPct : null,
+index.ts	1071	DURATION	const AUTH_WINDOW_MS = 5 * 60_000;
+index.ts	1389	BARE_CMP	const riskPerTrade = () => 0.05;
+index.ts	1513	DURATION	function getCoinbaseL1(symbol: string, maxAgeMs = 20_000): OFIState | null {
+index.ts	1523	DURATION	const tradeFlowTracker = new TradeFlowTracker(30_000, 120);
+index.ts	1524	DURATION	const headlineShockBreaker = new HeadlineShockBreaker(5 * 60_000, 3 * 60_000);
+index.ts	1612	COOLDOWN	const coinbasePostStopCooldowns = new PostStopCooldownTracker();
+index.ts	1613	COOLDOWN	const alpacaPostStopCooldown = new AlpacaPostStopSymbolCooldown();
+index.ts	1826	DURATION	const ageMin = Math.max(0, (params.nowUtcMs - parseUtcMs(lot.opened_at, params.nowUtcMs)) / 60_000);
+index.ts	1831	PCT_BPS_CUTOFF	(lotSleeveId === 'CRYPTO_HGH_FRQ_MR' && (ageMin >= 60 || (ageMin >= 45 && grossPnlPct <= 0.05) || grossPnlPct <= -1.25 || grossPnlPct >= 1.15)) ||
+index.ts	1832	PCT_BPS_CUTOFF	(lotSleeveId === 'DIP_SWING' && (grossPnlPct >= 2.20 || grossPnlPct <= -2.60));
+index.ts	1845	PCT_BPS_CUTOFF	reason: `OPPOSING_SLEEVE_EXIT (${grossPnlPct >= 0 ? '+' : ''}${grossPnlPct.toFixed(2)}%, ${ageMin.toFixed(0)}m)`,
+index.ts	1886	BARE_CMP	if (takeFrac >= 0.995 || (sellerQty - tr.qty) * params.midPrice < params.minVenueNotionalUsd) {
+index.ts	1895	BARE_CMP	side: takeFrac >= 0.995 ? 'SELL' : 'PARTIAL_SELL',
+index.ts	1980	COOLDOWN	}, { cooldownMs: 0, skipHttp: true });
+index.ts	2153	COOLDOWN	onCooldownExpiredRestoreGovernor: () => {
+index.ts	2282	DURATION	const KRAKEN_LIVE_LEDGER_MAX_STALENESS_MS = 5 * 60_000;
+index.ts	2350	DURATION	const l1 = await resolveLiveCryptoL1(ex, symbol, 20_000);
+index.ts	2722	DURATION	setInterval(updateMarketHealth, 15 * 60 * 1000); // 15 mins
+index.ts	2759	BARE_CMP	if (lower.includes('?') && /\b(drop below|crash|plunge|sell-off|selloff|over|bubble|collapse)\b/.test(lower) && score > -0.10) {
+index.ts	2765	COOLDOWN	let sentimentCooldownUntilMs = 0;
+index.ts	2774	COOLDOWN	function enterSentimentCooldown(reason: string): void {
+index.ts	2775	COOLDOWN	if (Date.now() < sentimentCooldownUntilMs) return; // already cooling down; avoid duplicate spam
+index.ts	2776	COOLDOWN	sentimentCooldownUntilMs = Date.now() + 60 * 60 * 1000;
+index.ts	2792	BARE_CMP	if (parsed.is_noise || conf < 0.35) return 0;
+index.ts	2794	BARE_CMP	if (Math.abs(clamped) >= 0.25 && parsed.rationale) {
+index.ts	2819	BARE_CMP	- Reserve |score| >= 0.70 for concrete catalysts (ETF approvals/rejections, hacks/exploits, FOMC/CPI shocks, major institutional launches).
+index.ts	2857	COOLDOWN	enterSentimentCooldown(`${isRateLimit ? 'RATE_LIMIT_429' : 'TRANSIENT_ERROR'} (gemini:${SENTIMENT_MODEL_CANDIDATES[activeSentimentModelIdx]}: ${msg.slice(0, 120)})`);
+index.ts	2880	COOLDOWN	enterSentimentCooldown(`${resp.status === 429 ? 'RATE_LIMIT_429' : 'TRANSIENT_ERROR'} (openai-compatible: HTTP ${resp.status})`);
+index.ts	2887	COOLDOWN	enterSentimentCooldown(`TRANSIENT_ERROR (openai-compatible: ${String(err?.message || err).slice(0, 120)})`);
+index.ts	2897	COOLDOWN	if (SENTIMENT_PROVIDER === 'local' || Date.now() < sentimentCooldownUntilMs) {
+index.ts	3219	BARE_CMP	if (zScore > 1.5) return { ofi: normalizedOFI, signal: 'BUY_PRESSURE' };
+index.ts	3220	BARE_CMP	if (zScore < -1.5) return { ofi: normalizedOFI, signal: 'SELL_PRESSURE' };
+index.ts	3342	BARE_CMP	if (corr > 0.7) {
+index.ts	3357	DURATION	if (Date.now() - lastCorrelationUpdate > 10 * 60_000) {
+index.ts	3424	BARE_CMP	if (rate > 0.00035) return { signal: 'BEARISH', rate }; // > +3.5 bps / 8h
+index.ts	3426	BARE_CMP	if (rate < -0.00025) return { signal: 'BULLISH', rate }; // < -2.5 bps / 8h
+index.ts	3436	BARE_CMP	if (winRate < 0.35) return 0.5; // Penalty for poor performance
+index.ts	3493	DURATION	setInterval(() => { if (currentMode === 'live') void refreshLiveEquity(); }, 60_000);
+index.ts	3608	BARE_CMP	? (Math.abs(cycChg) >= 0.55 ? (cycChg >= 0 ? 'BULL_TREND' : 'BEAR_TREND') : 'CHOP')
+index.ts	3614	BARE_CMP	rawRegime = Math.abs(chg) >= 0.55 ? (chg >= 0 ? 'BULL_TREND' : 'BEAR_TREND') : 'CHOP';
+index.ts	3619	DURATION	const q = alpacaRealtimeStream?.getLiveQuote(sym, 120_000);
+index.ts	3620	PCT_BPS_CUTOFF	if (q && Number.isFinite(q.spreadBps) && q.spreadBps >= 0) {
+index.ts	3847	DURATION	async function resolveLiveCryptoL1(ex: ccxt.Exchange, symbol: string, maxAgeMs = 20_000): Promise<OFIState | null> {
+index.ts	3885	DURATION	if (cached && cached.bestBid > 0 && cached.bestAsk >= cached.bestBid && cached.bestBidVol > 0 && cached.bestAskVol > 0 && ageMs >= 0 && ageMs <= 25_000) {
+index.ts	3986	COOLDOWN	const venueDiscoveryCooldown = createCooldownGuard(VENUE_DISCOVERY_COOLDOWN_MS);
+index.ts	3988	COOLDOWN	if (!force && !venueDiscoveryCooldown.tryAcquire()) {
+index.ts	4245	BARE_CMP	if (eqAgeMin <= 45 && Math.abs(eqScore) >= 0.25) {
+index.ts	4301	BARE_CMP	const shockState = (ageMin <= 20 && (Math.abs(sentiment) >= 0.30 || headlinePolicy.hardVeto))
+index.ts	4344	DURATION	setInterval(updateDynamicCorrelations, 5 * 60 * 1000);
+index.ts	4355	DURATION	const since5dMs = nowMs - Math.ceil(fiveDaysBars * 1.1) * 15 * 60_000;
+index.ts	4406	DURATION	setInterval(poll15mCandles, 3 * 60 * 1000); // Every 3 min
+index.ts	4410	DURATION	const SWING_MAX_HOLD_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+index.ts	4476	DURATION	setInterval(poll4hCandles, 30 * 60 * 1000); // Every 30 min
+index.ts	4481	DURATION	}, 10_000); // Early boot 1d (>=5d..365d) structural backfill before first scan
+index.ts	4484	COOLDOWN	const cryptoTechCooldown: Record<string, number> = (() => {
+index.ts	4500	LOSS_COUNTER	const cryptoLossStreakBySymbol: Record<string, { count: number; lastLossMs: number }> = (() => {
+index.ts	4552	DURATION	const spreadBps = midPrice > 0 ? ((bestAsk - bestBid) / midPrice) * 10_000 : 0;
+index.ts	4561	DURATION	roundTripMakerFeeBps: Number((fees.makerRate * 20_000).toFixed(2)),
+index.ts	4669	DURATION	const realizedRtFeeBps = (sim.feeRate + fees.makerRate) * 10_000;
+index.ts	4759	DURATION	modeledFeeBps: fees.makerRate * 10_000,
+index.ts	4760	DURATION	realizedFeeBps: sim.feeRate * 10_000,
+index.ts	4832	DURATION	netEdgeBps: Number((evalRes.ensemble.expectedGrossMoveBps - (r.effectiveFeeRate + fees.makerRate) * 10_000).toFixed(2)),
+index.ts	4847	DURATION	feeBps: (r.effectiveFeeRate + fees.makerRate) * 10_000,
+index.ts	4865	DURATION	modeledFeeBps: fees.makerRate * 10_000,
+index.ts	4866	DURATION	realizedFeeBps: r.effectiveFeeRate * 10_000,
+index.ts	4969	DURATION	const l1 = await resolveLiveCryptoL1(ex, symbol, 20_000);
+index.ts	5076	DURATION	if (routed === 0 && now - lastSharedCryptoEntryDiagTs >= 15 * 60_000) {
+index.ts	5310	DURATION	const ALPACA_REENTRY_COOLDOWN_MS = 30 * 60_000;
+index.ts	5320	DURATION	const ALPACA_CLOSED_BACKOFF_MS = 2 * 60 * 1000;
+index.ts	5324	DURATION	const equityShockBreaker = new HeadlineShockBreaker(5 * 60_000, 3 * 60_000);
+index.ts	5344	DURATION	if (lastDynamicUniverseRefreshMs > 0 && now - lastDynamicUniverseRefreshMs < 15 * 60_000) return;
+index.ts	5447	PCT_BPS_CUTOFF	if (pnlPct < -0.5 || exitReason.includes('Stop-loss') || ctx.intentKind === 'PROTECTIVE_STOP') {
+index.ts	5449	LOSS_COUNTER	const prev = alpacaStopCount24h[sym];
+index.ts	5450	DURATION	const within24h = prev && (nowStopMs - prev.lastStopMs < 24 * 3_600_000);
+index.ts	5451	LOSS_COUNTER	alpacaStopCount24h[sym] = { count: within24h ? prev.count + 1 : 1, lastStopMs: nowStopMs };
+index.ts	5452	LOSS_COUNTER	for (const [scSym, scVal] of Object.entries(alpacaStopCount24h)) {
+index.ts	5453	LOSS_COUNTER	if (!scVal || nowStopMs - scVal.lastStopMs >= 24 * 3_600_000) delete alpacaStopCount24h[scSym];
+index.ts	5455	LOSS_COUNTER	setSetting('alpaca_stop_counts_json', JSON.stringify(alpacaStopCount24h));
+index.ts	5720	BARE_CMP	if (safeRearmQty <= 0.000001) return true;
+index.ts	5748	BARE_CMP	if (safeRearmQty > 0.000001) {
+index.ts	5769	BARE_CMP	if (safeQty <= 0.000001) {
+index.ts	5875	DURATION	if (cachedSpyBenchmarkPct === null || now - cachedSpyBenchmarkTs >= 30 * 60_000) {
+index.ts	5886	DURATION	if (lastInverseHeadroomAuditMs === 0 || now - lastInverseHeadroomAuditMs >= 30 * 60_000) {
+index.ts	5909	DURATION	if (lastUnifiedReconcileMs === 0 || now - lastUnifiedReconcileMs >= 30 * 60_000) {
+index.ts	5980	DURATION	setInterval(() => void refreshAlpacaSnapshot(false), 10_000);
+index.ts	6020	DURATION	const wsQ = alpacaRealtimeStream?.getLiveQuote(sym, 15_000);
+index.ts	6083	LOSS_COUNTER	const stopRec = alpacaStopCount24h[sym];
+index.ts	6106	DURATION	setInterval(() => { void runAlpacaAutoSiloRebalancer({ trigger: 'scheduled_5m' }); }, 5 * 60_000);
+index.ts	6107	DURATION	setTimeout(() => { void runAlpacaAutoSiloRebalancer({ trigger: 'boot' }); }, 18_000);
+index.ts	6124	DURATION	now < alpacaNextOpenMs - 60_000 &&
+index.ts	6299	DURATION	if (isAlpacaOrderStale(ord.created_at, nowMs, 20 * 60_000, rthOpenMs)) {
+index.ts	6327	DURATION	const recentBuyCutoffIso = new Date(nowMs - 120_000).toISOString();
+index.ts	6510	DURATION	if (Number.isFinite(ageMs) && ageMs <= 72 * 3_600_000 && item.headline) {
+index.ts	6522	DURATION	if (!Number.isFinite(ageMs) || ageMs > 45 * 60_000) continue;
+index.ts	6535	DURATION	if (ageMs <= 30 * 60_000 && Math.abs(score) >= 0.30) {
+index.ts	6542	DURATION	if (nowMs - entry.createdMs > 45 * 60_000) {
+index.ts	6546	DURATION	const freshNewsBySym = aggregateNewsCatalysts(alpacaNewsSentimentCache.values(), nowMs, 45 * 60_000);
+index.ts	6628	BARE_CMP	const benchBearish = ((spyChangePct ?? 0) <= -0.50 && spyDowntrend) || ((qqqChangePct ?? 0) <= -0.50 && qqqDowntrend);
+index.ts	6629	BARE_CMP	const tickerBearish = down1hc && down15c && rsi15c >= 28 && rsi15c <= 49 && (benchBearish || candNews <= -0.45);
+index.ts	6764	BARE_CMP	if (prev2 > 0 && ((liveUnderlyingPx - prev2) / prev2) * 100 >= 0.35 && lastBar.close >= lastBar.open) {
+index.ts	6948	PCT_BPS_CUTOFF	quote.spreadBps <= 25
+index.ts	6992	PCT_BPS_CUTOFF	if (paceEqBottom.triggered && Number.isFinite(quote.spreadBps) && quote.spreadBps <= 20) {
+index.ts	7008	BARE_CMP	} else if (pos && decision.action === 'HOLD' && pos.unrealized_plpc >= 1.35 && sym15mBars.length >= 10) {
+index.ts	7068	BARE_CMP	const alignedNewsCatalyst = (kind === 'inverse' && symNewsScore <= -0.45)
+index.ts	7069	BARE_CMP	|| (kind !== 'inverse' && symNewsScore >= 0.45);
+index.ts	7072	BARE_CMP	|| (kind === 'news' && Math.abs(symNewsScore) >= 0.60)
+index.ts	7226	PCT_BPS_CUTOFF	(underlyingChange4hPct !== undefined && underlyingChange4hPct >= -0.35 && regimeChange24h > regimeThresholds.bearishEntryPct * 2)
+index.ts	7236	PROB_CUTOFF	alpacaEnsemble.winProbability >= 0.56 &&
+index.ts	7238	BARE_CMP	alpacaCoreInd.pacePeak.peakExhaustionScore < 0.50 &&
+index.ts	7269	PROB_CUTOFF	} else if (decision.action === 'BUY' && alpacaEnsemble.winProbability < 0.50) {
+index.ts	7280	BARE_CMP	if (clock.is_open && decision.action !== 'BUY' && Math.abs(alpacaEnsemble.zScore) >= 0.12 && !hasRecentCounterfactualSignal('ALPACA', sym, 14) && Number.isFinite(quote.spreadBps) && (quote.mid || quote.ask || quote.bid) 
+index.ts	7358	BARE_CMP	let canEnterNow = runningCash >= 1.0 && t1WaterLevel.availableTodayUsd >= 1.0 && (effectiveEquity <= 0 || curGrossPct < effectiveMaxGrossPct);
+index.ts	7362	BARE_CMP	|| Math.abs(symNewsScore) >= 0.55
+index.ts	7364	BARE_CMP	const t1ConserveBlocked = !account.pattern_day_trader && effectiveEquity > 0 && effectiveEquity < 2000 && settledRatio < 0.45 && !highConvictionT1;
+index.ts	7390	LOSS_COUNTER	const stopRecord = alpacaStopCount24h[sym];
+index.ts	7391	COOLDOWN	const escalatedCooldownMs = (stopRecord && nowMs - stopRecord.lastStopMs < 24 * 3_600_000 && stopRecord.count >= 2)
+index.ts	7392	DURATION	? 4 * 3_600_000
+index.ts	7394	COOLDOWN	const cooldownRemainingMs = lastExitMs > 0 ? Math.max(0, escalatedCooldownMs - (nowMs - lastExitMs)) : 0;
+index.ts	7406	LOSS_COUNTER	const symStopRec = alpacaStopCount24h[sym];
+index.ts	7497	COOLDOWN	const alpacaStopCd = alpacaPostStopCooldown.isBlocked(sym, nowMs, activeAlpacaAcctId);
+index.ts	7501	COOLDOWN	reason: `Per-symbol post-stop cooldown active on ${sym} (${Math.ceil(alpacaStopCd.remainingMs / 60_000)}m remaining)`,
+index.ts	7563	BARE_CMP	quote.bid >= 10.0 &&
+index.ts	7565	PCT_BPS_CUTOFF	quote.spreadBps <= 20
+index.ts	7671	PCT_BPS_CUTOFF	: (quote.bid && quote.bid > 0 && (!Number.isFinite(quote.spreadBps) || quote.spreadBps <= 45) ? quote.bid : perSleeveEx.safeMarkPrice);
+index.ts	7679	COOLDOWN	alpacaPostStopCooldown.recordStop(sym, 45 * 60_000, nowMs, activeAlpacaAcctId);
+index.ts	7766	LOSS_COUNTER	const symStopRec = alpacaStopCount24h[sym];
+index.ts	7932	BARE_CMP	if (alpacaHeadlineScalar.scalar < 1.0 && !alpacaHeadlineScalar.catastrophicHalt) {
+index.ts	7958	COOLDOWN	cooldownRemainingMs === 0;
+index.ts	7979	DURATION	const incHoldMin = Math.max(0, (nowMs - incOpenMs) / 60_000);
+index.ts	8008	BARE_CMP	const incDipIntact = alpacaPositionMeta[incSym]?.lane === 'DIP_SWING' && !incStructBroken && incPos.unrealized_plpc > -1.2;
+index.ts	8123	BARE_CMP	if (evictAvailQty > 0.000001) {
+index.ts	8233	BARE_CMP	canEnterNow = runningCash >= 1.0 && effAvailWaterLevelUsd >= 1.0 && postRotMaxGrossUsd >= minTrancheFloorUsd;
+index.ts	8311	BARE_CMP	} else if (decision.action === 'BUY' && effAvailWaterLevelUsd < 1.0 && t1WaterLevel.blockedReason) {
+index.ts	8315	COOLDOWN	} else if (decision.action === 'BUY' && cooldownRemainingMs > 0) {
+index.ts	8316	COOLDOWN	cycleDecisions[cycleDecisions.length - 1].reason += ` | ENTRY SKIPPED: post-exit cooldown (${Math.ceil(cooldownRemainingMs / 60_000)}m remaining)`;
+index.ts	8317	BARE_CMP	} else if (decision.action === 'BUY' && runningCash < 1.0) {
+index.ts	8338	PCT_BPS_CUTOFF	const effectiveLimitPrice = liveAlpacaSpreadBps > 5.0
+index.ts	8628	PCT_BPS_CUTOFF	} else if (isFractionableAsset && alpacaTierCfg.allowFractionalRthLimit && sleevePlan.totalNotionalUsd >= minTrancheUsd && quote.spreadBps <= 20.0) {
+index.ts	8754	PCT_BPS_CUTOFF	: (quote.spreadBps > 20.0
+index.ts	8850	PCT_BPS_CUTOFF	const passivePartPx = quote.bid > 0 && quote.ask >= quote.bid && liveAlpacaSpreadBps > 5.0
+index.ts	8920	BARE_CMP	} else if (partCancelCheck.canceledProtectiveStop && safeAutoQty > 0.000001) {
+index.ts	8988	BARE_CMP	if (exitAvailQty > 0.000001) {
+index.ts	8991	BARE_CMP	const safeDecisionExitPx = (decision.limitPrice && decision.limitPrice > 0 && (!pos.current_price || Math.abs(decision.limitPrice - pos.current_price) / pos.current_price <= 0.02))
+index.ts	9076	DURATION	const exitPnlBps = pos.unrealized_plpc * 10_000;
+index.ts	9144	BARE_CMP	.filter(([, v]) => Math.abs(v.score) >= 0.25)
+index.ts	9192	DURATION	setInterval(runAlpacaInverseCycle, 5 * 60 * 1000);
+index.ts	9205	DURATION	}, 45 * 1000);
+index.ts	9231	DURATION	setInterval(pollFundingRates, 15 * 60 * 1000); // Every 15 minutes (T-100 Directive 1)
+index.ts	9296	DURATION	if (Date.now() - prevTs > 12_000 || !previousL1[sym]) {
+index.ts	9310	DURATION	setInterval(() => { void pollSecondaryCryptoReferenceL1(); }, 10_000);
+index.ts	9320	COOLDOWN	await wsAwaitExchangeCooldown(ex.id);
+index.ts	9478	DURATION	setInterval(() => { void runDynamicCryptoUniverseRefresh(); }, 20 * 60_000);
+index.ts	9479	DURATION	setTimeout(() => { void runDynamicCryptoUniverseRefresh(); }, 15_000);
+index.ts	9505	COOLDOWN	const wsExchangeCooldowns = new Map<string, { notBeforeMs: number; attempt: number; healthySinceMs: number }>();
+index.ts	9506	COOLDOWN	function wsCooldownState(exId: string) {
+index.ts	9507	COOLDOWN	let st = wsExchangeCooldowns.get(exId);
+index.ts	9508	COOLDOWN	if (!st) { st = { notBeforeMs: 0, attempt: 0, healthySinceMs: 0 }; wsExchangeCooldowns.set(exId, st); }
+index.ts	9513	COOLDOWN	const st = wsCooldownState(exId);
+index.ts	9521	COOLDOWN	const st = wsCooldownState(exId);
+index.ts	9526	COOLDOWN	async function wsAwaitExchangeCooldown(exId: string): Promise<void> {
+index.ts	9527	COOLDOWN	const st = wsCooldownState(exId);
+index.ts	9608	DURATION	setInterval(() => { void sync365dYearlyHighsFromApi(ex); }, 12 * 60 * 60 * 1000);
+index.ts	9631	COOLDOWN	await wsAwaitExchangeCooldown(ex.id);
+index.ts	9797	DURATION	if (Date.now() - lastDustSweepMs >= 60_000) {
+index.ts	9842	DURATION	const curL1 = (isCoinbaseExchangeId(ex.id) ? null : previousL1[pos.symbol]) || await resolveLiveCryptoL1(ex, pos.symbol, 20_000);
+index.ts	9852	PCT_BPS_CUTOFF	if (pos.direction === 'BUY' && activeSleeve === 'normal' && costFillablePnlPct >= 5.5) {
+index.ts	9926	DURATION	? 365 * 24 * 3_600_000
+index.ts	9928	DURATION	? 180 * 24 * 3_600_000
+index.ts	9930	DURATION	? ((isTech15m || pos.source === 'MANUAL_UI') ? 90 * 60 * 1000 : 45 * 60 * 1000)
+index.ts	9935	DURATION	if (!isSwing && baseline && curL1 && curL1.bestBidVol > 0 && monitorAgeMs >= 10_000 && monitorAgeMs <= 45_000 && pnlPercent <= -0.18) {
+index.ts	9969	PCT_BPS_CUTOFF	const isHighFeePos = rtFeePct >= 0.60;
+index.ts	9970	BARE_CMP	const isLowVolMajorSwing = isSwing && !isLongHorizonSleeve && isMajorCryptoPos && atr < 1.65;
+index.ts	10131	PCT_BPS_CUTOFF	? (costFillablePnlPct >= 20.0 ? 2.0 : 3.2)
+index.ts	10132	PCT_BPS_CUTOFF	: (costFillablePnlPct >= 15.0 ? 1.5 : 2.4);
+index.ts	10183	DURATION	&& monitorAgeMs <= maxHoldMs + 30 * 60_000
+index.ts	10184	PCT_BPS_CUTOFF	&& pnlPercent >= -0.15
+index.ts	10230	DURATION	ageMinutes: monitorAgeMs / 60_000,
+index.ts	10231	DURATION	maxHghFrqHoldMinutes: maxHoldMs / 60_000,
+index.ts	10272	DURATION	? 7 * 24 * 3_600_000
+index.ts	10273	DURATION	: Math.max(maxHoldMs, Math.min(maxHoldMs * 2, 240 * 60_000));
+index.ts	10289	DURATION	holdMinutes: monitorAgeMs / 60_000,
+index.ts	10549	DURATION	if (Date.now() - lastCounterfactualSweepMs >= 30_000) {
+index.ts	10556	DURATION	const freshRestMid = cachedRest && (Date.now() - cachedRest.updatedAtMs <= 20 * 60_000) && cachedRest.mid > 0
+index.ts	10559	DURATION	return alpacaRealtimeStream?.getLiveQuote(cleanSym, 60_000)?.mid
+index.ts	10607	DURATION	setTimeout(() => { try { sweepOrphanedEdgeSignals(s => getCurrentMid(s)); } catch { /* non-fatal */ } }, 12_000);
+index.ts	10608	DURATION	setInterval(() => { try { sweepOrphanedEdgeSignals(s => getCurrentMid(s)); } catch { /* non-fatal */ } }, 5 * 60_000);
+index.ts	10870	COOLDOWN	postLossCooldownMinutes: 90,
+index.ts	11156	DURATION	if (Date.now() - cached.updatedAtMs > 20_000) {
+index.ts	11295	DURATION	if (ageMs > 45_000 && !alpacaMarketSnap.body?.stale) {
+index.ts	11332	BARE_CMP	: Math.abs(rawScore) >= 0.55 ? 'HIGH' : Math.abs(rawScore) >= 0.20 ? 'MED' : 'LOW';
+index.ts	11540	DURATION	const wsQ = alpacaRealtimeStream?.getLiveQuote(sym, 10_000);
+index.ts	11590	PCT_BPS_CUTOFF	if (parsedSellPct !== undefined && (!Number.isFinite(parsedSellPct) || parsedSellPct <= 0 || parsedSellPct > 100)) {
+index.ts	11728	DURATION	15_000,
+index.ts	11961	DURATION	const createdMs = Date.parse(acct.createdAtUtc) || (nowMs - 60_000);
+index.ts	11988	DURATION	} else if (createdMs >= cutoffMs && rawPts[0].tsMs - createdMs > 60_000 && seed > 0) {
+index.ts	11999	BARE_CMP	if (nowMs - rawPts[rawPts.length - 1].tsMs >= 1_000 || Math.abs(rawPts[rawPts.length - 1].equity - curEq) >= 0.01) {
+index.ts	12046	DURATION	if (!cached || Date.now() - cached.updatedAtMs > 60_000) {
+index.ts	12240	DURATION	if (Date.now() - cached.updatedAtMs > 60_000) {
+index.ts	12589	DURATION	const isHighFeeManualVenue = (getVenueFeeRates(venueId, currentMode).makerRate * 20_000) >= 60;
+index.ts	12878	PCT_BPS_CUTOFF	if (partialOpts.sellPct !== undefined && (partialOpts.sellPct === null || !Number.isFinite(partialOpts.sellPct) || partialOpts.sellPct <= 0 || partialOpts.sellPct > 100)) {
+index.ts	12892	PCT_BPS_CUTOFF	if (partialOpts.sellPct < 99.5) {
+index.ts	13236	PCT_BPS_CUTOFF	: params.sellPct !== undefined && params.sellPct > 0
+index.ts	13387	PCT_BPS_CUTOFF	? `Sold ${summary.qtySold.toFixed(6)} ${sym.split('/')[0]} (~$${summary.totalProceedsUsd.toFixed(2)}) @ $${summary.lastExitPx.toFixed(2)} (PnL ${summary.totalRealizedPnlUsd >= 0 ? '+' : ''}$${summary.totalRealizedPnlUsd.
+index.ts	13388	PCT_BPS_CUTOFF	: `Sold ${summary.qtySold.toFixed(6)} ${sym.split('/')[0]} @ $${summary.lastExitPx.toFixed(2)} (PnL ${summary.totalRealizedPnlUsd >= 0 ? '+' : ''}$${summary.totalRealizedPnlUsd.toFixed(2)} · Cash: $${summary.cashLedger.s
+index.ts	13465	PCT_BPS_CUTOFF	? `Sold ${summary.qtySold.toFixed(6)} ${sym.split('/')[0]} (~$${summary.totalProceedsUsd.toFixed(2)}) @ $${summary.lastExitPx.toFixed(2)} · ${summary.remainingQtyAfter.toFixed(6)} ${sym.split('/')[0]} remaining (PnL ${su
+index.ts	13466	PCT_BPS_CUTOFF	: `Sold 100% (${summary.qtySold.toFixed(6)} ${sym.split('/')[0]}) @ $${summary.lastExitPx.toFixed(2)} (PnL ${summary.totalRealizedPnlUsd >= 0 ? '+' : ''}$${summary.totalRealizedPnlUsd.toFixed(2)} · Cash: $${summary.cashL
+index.ts	13624	DURATION	? ((l1.bestAsk - l1.bestBid) / ((l1.bestBid + l1.bestAsk) / 2)) * 10_000
+index.ts	13626	PCT_BPS_CUTOFF	if (spreadBps > 25.0) {
+index.ts	13627	PCT_BPS_CUTOFF	warnings.push(`Wide L1 spread on ${sym} (${spreadBps.toFixed(1)} bps > 25 bps execution threshold).`);
+index.ts	13927	DURATION	timeout: 10_000,
+index.ts	13964	BARE_CMP	if (px > 0 && mv < 0.01) continue;
+index.ts	14091	DURATION	setInterval(() => { void syncAllCredentialedVenueAccounts(false); }, 60_000);
+index.ts	14419	DURATION	timeout: 10_000,
+index.ts	14535	COOLDOWN	coinbasePostStopCooldowns.clearAccount('coinbase', resetAcct.accountUuid);
+index.ts	14620	COOLDOWN	kg.clearAccountCooldowns(existing.accountUuid);
+index.ts	14626	COOLDOWN	coinbasePostStopCooldowns.clearAccount('coinbase', existing.accountUuid);
+index.ts	14733	DURATION	}, 60_000);
+index.ts	14818	DURATION	if (analyticsSnap && Date.now() - analyticsSnap.updatedAtMs < 15_000) {
+index.ts	15054	DURATION	if (limit === 80 && headlinesSnap && Date.now() - headlinesSnap.updatedAtMs < 15_000) {
+index.ts	15087	DURATION	if (cachedChart && Date.now() - cachedChart.updatedAtMs < 10_000) {
+index.ts	15234	DURATION	const chartL1 = previousL1[cryptoCandidate] || (chartEx ? await withTimeout(resolveLiveCryptoL1(chartEx, cryptoCandidate, 20_000), 2_500, `CHART_L1_${cryptoCandidate}`).catch(() => null) : null);
+index.ts	15239	DURATION	? Number((((chartL1.bestAsk - chartL1.bestBid) / ((chartL1.bestBid + chartL1.bestAsk) / 2)) * 10_000).toFixed(2))
+index.ts	15358	DURATION	const wsCachedQuote = alpacaRealtimeStream?.getLiveQuote(rawSym, 15_000) || null;
+index.ts	15646	COOLDOWN	Object.keys(cryptoTechCooldown).forEach(k => delete cryptoTechCooldown[k]);
+index.ts	15647	LOSS_COUNTER	Object.keys(cryptoLossStreakBySymbol).forEach(k => delete cryptoLossStreakBySymbol[k]);
+index.ts	15751	DURATION	signal: AbortSignal.timeout(20_000),
+index.ts	15893	DURATION	attributeSymbolExitToEdgeWeights('ALPACA', p.symbol.toUpperCase(), ((p.current_price - p.avg_entry_price) / p.avg_entry_price) * 10_000);
+index.ts	15915	BARE_CMP	if (autoQty > 0.000001) {
+index.ts	15924	DURATION	attributeSymbolExitToEdgeWeights('ALPACA', sym, ((pos.current_price - pos.avg_entry_price) / pos.avg_entry_price) * 10_000);
+index.ts	16120	PROB_CUTOFF	convictionTier: winProb >= 0.58 ? 'HIGH' : winProb >= 0.51 ? 'MED' : 'LOW',
+index.ts	16434	DURATION	if (now - (paperMakerExitNoteMsByPosId.get(posId) || 0) < 60_000) return;
+index.ts	16716	DURATION	realizedNetPnlBps: (totalRealizedPnl / totalUsdBasis) * 10_000,
+index.ts	16751	COOLDOWN	cryptoTechCooldown[lead.symbol] = exitNowMs; // Legacy summary map; authoritative gating uses scoped sharedCryptoSleeveLatchRegistry below
+index.ts	16759	LOSS_COUNTER	const nextStreak = nextSharedCryptoLossStreak(cryptoLossStreakBySymbol[lead.symbol], totalRealizedPnl, exitNowMs);
+index.ts	16760	LOSS_COUNTER	if (nextStreak) cryptoLossStreakBySymbol[lead.symbol] = nextStreak;
+index.ts	16761	LOSS_COUNTER	else delete cryptoLossStreakBySymbol[lead.symbol];
+index.ts	16762	LOSS_COUNTER	setSetting('crypto_loss_streak_json', JSON.stringify(cryptoLossStreakBySymbol));
+index.ts	16763	COOLDOWN	const cooldowns = resolveSharedCryptoPostExitCooldowns({
+index.ts	16765	LOSS_COUNTER	lossStreak: cryptoLossStreakBySymbol[lead.symbol],
+index.ts	16775	COOLDOWN	baseCycleCooldownMs: cooldowns.baseCycleCooldownMs,
+index.ts	16776	COOLDOWN	postStopCooldownMs: cooldowns.postStopCooldownMs,
+index.ts	16783	DURATION	const netCloseBps = totalUsdBasis > 0 ? (totalRealizedPnl / totalUsdBasis) * 10_000 : 0;
+index.ts	16997	DURATION	ttlMs: 90_000,
+index.ts	17445	DURATION	? new ccxt.kraken({ apiKey, secret, enableRateLimit: true, timeout: 10_000 })
+index.ts	17451	DURATION	timeout: 10_000,
+index.ts	17461	DURATION	30_000,
+index.ts	17474	BARE_CMP	if (px > 0 && qty * px < 0.05) continue;
+index.ts	17551	DURATION	setTimeout(() => { void runStartupAndPeriodicReconciliation(); }, 15_000);
+index.ts	17552	DURATION	setInterval(() => { void runStartupAndPeriodicReconciliation(); }, 5 * 60_000);
+index.ts	17580	DURATION	setTimeout(runRealizedExpectancyGovernor, 20_000);
+index.ts	17581	DURATION	setInterval(runRealizedExpectancyGovernor, 5 * 60_000);
+index.ts	17597	DURATION	setInterval(() => { void refreshAlpacaMarketSnapshot(); }, 12_000);
+index.ts	17598	DURATION	setInterval(() => { void refreshActiveAlpacaBars(); }, 15_000);
+index.ts	17599	DURATION	setInterval(() => { void refreshAlpacaHistoryAll(); }, 30_000);
+index.ts	17611	DURATION	}, 5 * 60_000);
+index.ts	17735	DURATION	now - lastAlpacaHeadlineSyncMs < 60 * 60_000
+index.ts	17784	DURATION	setInterval(() => { void syncHeldAndWatchlistAlpacaHeadlines(); }, 15 * 60_000);
+index.ts	17793	DURATION	}, 2 * 3_600_000);
+index.ts	17803	DURATION	}, 12 * 3_600_000);
+kraken_gate.ts	73	COOLDOWN	PostStopCooldownTracker,
+kraken_gate.ts	80	LOSS_COUNTER	CryptoLossStreakRecord,
+kraken_gate.ts	82	COOLDOWN	computeSharedCryptoCooldownMs,
+kraken_gate.ts	126	LOSS_COUNTER	nextSharedCryptoLossStreak,
+kraken_gate.ts	131	COOLDOWN	resolveSharedCryptoPostExitCooldowns,
+kraken_gate.ts	197	DURATION	export const KRAKEN_RATE_LIMIT_DECAY_COOLDOWN_MS = 45_000;
+kraken_gate.ts	199	COOLDOWN	export interface KrakenCooldownState {
+kraken_gate.ts	206	COOLDOWN	export class KrakenRateLimitCooldownTracker {
+kraken_gate.ts	210	COOLDOWN	public trip(errMessage: string, nowMs: number = Date.now()): KrakenCooldownState {
+kraken_gate.ts	213	COOLDOWN	const cooldownMs = isTempLockout
+kraken_gate.ts	214	DURATION	? 90_000
+kraken_gate.ts	217	DURATION	: 30_000;
+kraken_gate.ts	218	COOLDOWN	this.retryAfterTs = Math.max(this.retryAfterTs, nowMs + cooldownMs);
+kraken_gate.ts	220	COOLDOWN	? 'EGeneral:Temporary lockout (timed decay cooldown)'
+kraken_gate.ts	222	COOLDOWN	? 'EOrder:Rate limit exceeded (timed decay cooldown)'
+kraken_gate.ts	227	COOLDOWN	public getState(nowMs: number = Date.now()): KrakenCooldownState {
+kraken_gate.ts	453	DURATION	if (vol >= 100_000) {
+kraken_gate.ts	457	DURATION	} else if (vol >= 50_000) {
+kraken_gate.ts	461	DURATION	} else if (vol >= 10_000 || aop >= 20_000) {
+kraken_gate.ts	464	DURATION	tierName = aop >= 20_000 && vol < 10_000
+kraken_gate.ts	476	DURATION	makerRate: makerFeeBps / 10_000,
+kraken_gate.ts	477	DURATION	takerRate: takerFeeBps / 10_000,
+kraken_gate.ts	920	DURATION	const PING_INTERVAL_MS = 30_000;
+kraken_gate.ts	921	DURATION	const IDLE_TIMEOUT_MS = 55_000; // < 60s Kraken idle connection drop
+kraken_gate.ts	922	DURATION	export const WS_HEALTHY_OPEN_RESET_MS = 30_000; // T-309: reset backoff attempt=0 only after >=30s healthy open messages
+kraken_gate.ts	927	DURATION	const baseMs = Math.min(60_000, 1_000 * Math.pow(2, safeAttempt));
+kraken_gate.ts	939	DURATION	private readonly tradeFlow = new TradeFlowTracker(60_000);
+kraken_gate.ts	971	COOLDOWN	private readonly postStopCooldowns = new PostStopCooldownTracker();
+kraken_gate.ts	978	COOLDOWN	private readonly symbolCooldownMs = new Map<string, number>();
+kraken_gate.ts	980	LOSS_COUNTER	private readonly symbolLossStreak = new Map<string, CryptoLossStreakRecord>();
+kraken_gate.ts	1115	DURATION	}, 12_000);
+kraken_gate.ts	1119	DURATION	this.restBackfillTimer = setInterval(() => { void this.refreshPublicRestMetadataAndBackfill(); }, 15 * 60_000);
+kraken_gate.ts	1148	DURATION	const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+kraken_gate.ts	1185	DURATION	polledAtUtcMs - existing.polledAtUtcMs < 60_000;
+kraken_gate.ts	1225	DURATION	const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+kraken_gate.ts	1360	DURATION	const cutoff = nowMs - 10 * 60_000;
+kraken_gate.ts	1408	COOLDOWN	const cooldownMs = Math.max(30_000, oldest + 10 * 60_000 - now + 2_000);
+kraken_gate.ts	1409	COOLDOWN	this.lastWsError = `Cloudflare 10m reconnect budget guard (${this.reconnectTimestamps10m.length}/${MAX_RECONNECT_ATTEMPTS_PER_10M}) — cooling ${Math.round(cooldownMs / 1000)}s`;
+kraken_gate.ts	1413	COOLDOWN	}, cooldownMs);
+kraken_gate.ts	1849	COOLDOWN	public clearAccountCooldowns(accountUuid?: string): void {
+kraken_gate.ts	1850	COOLDOWN	this.postStopCooldowns.clearAccount('kraken', accountUuid || this.getActiveAccountUuid());
+kraken_gate.ts	1851	COOLDOWN	this.symbolCooldownMs.clear();
+kraken_gate.ts	1852	LOSS_COUNTER	this.symbolLossStreak.clear();
+kraken_gate.ts	1894	DURATION	signal: AbortSignal.timeout(10_000),
+kraken_gate.ts	1937	DURATION	signal: AbortSignal.timeout(10_000),
+kraken_gate.ts	1951	PCT_BPS_CUTOFF	if (!(Number.isFinite(takerPct) && takerPct > 0 && Number.isFinite(makerPct) && makerPct >= 0)) {
+kraken_gate.ts	1960	DURATION	makerRate: makerBps / 10_000,
+kraken_gate.ts	1961	DURATION	takerRate: takerBps / 10_000,
+kraken_gate.ts	2014	DURATION	signal: AbortSignal.timeout(10_000),
+kraken_gate.ts	2079	BARE_CMP	if (qty <= 0 || (px > 0 && mv < 0.01)) continue;
+kraken_gate.ts	2139	DURATION	signal: AbortSignal.timeout(10_000),
+kraken_gate.ts	2242	DURATION	signal: AbortSignal.timeout(10_000),
+kraken_gate.ts	2332	DURATION	const makerBps = Number((persistedLive.makerRate * 10_000).toFixed(2));
+kraken_gate.ts	2333	DURATION	const takerBps = Number((persistedLive.takerRate * 10_000).toFixed(2));
+kraken_gate.ts	2473	PCT_BPS_CUTOFF	if (q && Number.isFinite(q.spreadBps) && q.spreadBps >= 0) {
+kraken_gate.ts	2505	PCT_BPS_CUTOFF	rawRegime = Math.abs(retPct) >= 0.85 ? (retPct >= 0 ? 'BULL_TREND' : 'BEAR_TREND') : 'CHOP';
+kraken_gate.ts	2682	DURATION	spreadBps: Number((((ask - bid) / mid) * 10_000).toFixed(3)),
+kraken_gate.ts	2895	BARE_CMP	const mtmMoved = prevVal === undefined || Math.abs(ledger.totalEquityUsd - prevVal) >= 0.01;
+kraken_gate.ts	2896	DURATION	if (!force && now - prevSnapMs < 15_000 && !mtmMoved) return;
+kraken_gate.ts	2945	COOLDOWN	this.clearAccountCooldowns(acct);
+kraken_gate.ts	2998	BARE_CMP	ok: driftUsd <= 0.02 && orphanedNullOpenRows === 0,
+kraken_gate.ts	3036	DURATION	? new Date(Date.now() + params.autoResumeMinutes * 60_000).toISOString()
+kraken_gate.ts	3066	DURATION	['markout_1m_bps', 60_000],
+kraken_gate.ts	3067	DURATION	['markout_15m_bps', 15 * 60_000],
+kraken_gate.ts	3068	DURATION	['markout_1h_bps', 60 * 60_000],
+kraken_gate.ts	3069	DURATION	['markout_4h_bps', 4 * 3_600_000],
+kraken_gate.ts	3100	DURATION	trSum += (tr / cur.close) * 10_000;
+kraken_gate.ts	3129	DURATION	const spreadRate = ((quote?.spreadBps ?? 4) / 10_000);
+kraken_gate.ts	3261	COOLDOWN	postFillCooldownMs?: number;
+kraken_gate.ts	3344	BARE_CMP	if (maxAffordableNotional <= 0.01 || (desiredRawNotional > unreservedCashNow + 0.05 && params.qty !== undefined)) {
+kraken_gate.ts	3388	COOLDOWN	postFillCooldownMs: params.postFillCooldownMs,
+kraken_gate.ts	3763	LOSS_COUNTER	private recordAutoExitLossStreak(sym: string, realizedPnlUsd: number, exitTs: number): void {
+kraken_gate.ts	3764	COOLDOWN	this.symbolCooldownMs.set(sym, exitTs);
+kraken_gate.ts	3765	PCT_BPS_CUTOFF	if (realizedPnlUsd < 0) this.symbolLastLossMs.set(sym, exitTs);
+kraken_gate.ts	3766	LOSS_COUNTER	const next = nextSharedCryptoLossStreak(this.symbolLossStreak.get(sym), realizedPnlUsd, exitTs);
+kraken_gate.ts	3767	LOSS_COUNTER	if (next) this.symbolLossStreak.set(sym, next);
+kraken_gate.ts	3768	LOSS_COUNTER	else this.symbolLossStreak.delete(sym);
+kraken_gate.ts	3846	PCT_BPS_CUTOFF	} else if (params.sellPct !== undefined && params.sellPct > 0 && params.sellPct < 99.9) {
+kraken_gate.ts	3942	DURATION	const exitFeeBps = Number((exitFeeRate * 10_000).toFixed(2));
+kraken_gate.ts	4046	LOSS_COUNTER	this.recordAutoExitLossStreak(sym, totalRealizedPnl, Date.now());
+kraken_gate.ts	4092	DURATION	const netPnlBps = (totalRealizedPnl / basisUsd) * 10_000;
+kraken_gate.ts	4147	PCT_BPS_CUTOFF	message: `Kraken Paper SELL ${totalSold.toFixed(6)} ${sym.split('/')[0]} @ $${exitPrice.toFixed(2)} across ${targets.length} tranche(s) (Net PnL ${totalRealizedPnl >= 0 ? '+' : ''}$${totalRealizedPnl.toFixed(2)} after $$
+kraken_gate.ts	4378	DURATION	ttlMs: 90_000,
+kraken_gate.ts	4548	LOSS_COUNTER	this.recordAutoExitLossStreak(sym, sweepRealizedPnlUsd, exitTs);
+kraken_gate.ts	4556	COOLDOWN	const sweepCooldowns = resolveSharedCryptoPostExitCooldowns({
+kraken_gate.ts	4558	LOSS_COUNTER	lossStreak: this.symbolLossStreak.get(sym),
+kraken_gate.ts	4568	COOLDOWN	baseCycleCooldownMs: sweepCooldowns.baseCycleCooldownMs,
+kraken_gate.ts	4569	COOLDOWN	postStopCooldownMs: sweepCooldowns.postStopCooldownMs,
+kraken_gate.ts	4861	BARE_CMP	l2OfiSignal = l2OfiValue >= 0.14
+kraken_gate.ts	4863	BARE_CMP	: l2OfiValue <= -0.24
+kraken_gate.ts	4958	DURATION	if (opts.advanceRiskGovernor && entryHalts.length > 0 && nowMs - this.lastSharedCycleHaltLogMs >= 15 * 60_000) {
+kraken_gate.ts	5127	BARE_CMP	ofiSignal: quote ? (tfi.tfiScore > 0.15 ? 'BUY_PRESSURE' : tfi.tfiScore < -0.15 ? 'SELL_PRESSURE' : 'NEUTRAL') : 'NEUTRAL',
+kraken_gate.ts	5241	DURATION	realizedEntryFeeRate: weightedEntryFeeBps / 10_000,
+kraken_gate.ts	5368	COOLDOWN	const exitCooldowns = resolveSharedCryptoPostExitCooldowns({
+kraken_gate.ts	5370	LOSS_COUNTER	lossStreak: this.symbolLossStreak.get(sym),
+kraken_gate.ts	5380	COOLDOWN	baseCycleCooldownMs: exitCooldowns.baseCycleCooldownMs,
+kraken_gate.ts	5381	COOLDOWN	postStopCooldownMs: exitCooldowns.postStopCooldownMs,
+kraken_gate.ts	5582	COOLDOWN	}, { cooldownMs: 0, skipHttp: true });
+kraken_gate.ts	5721	COOLDOWN	onCooldownExpiredRestoreGovernor: () => {
+kraken_gate.ts	5816	DURATION	realizedEntryFeeRate: pos.entry_fee_bps / 10_000,
+kraken_gate.ts	6087	DURATION	time: Math.floor((now - 60_000) / 1000),
+kraken_gate.ts	6088	DURATION	label: fmt(now - 60_000),
+crypto_shared_entry_router.ts	43	LOSS_COUNTER	type CryptoLossStreakRecord,
+crypto_shared_entry_router.ts	45	COOLDOWN	computeSharedCryptoCooldownMs,
+crypto_shared_entry_router.ts	88	DURATION	CRYPTO_HGH_FRQ_MR: 15 * 60_000,
+crypto_shared_entry_router.ts	89	DURATION	DIP_SWING: 45 * 60_000,
+crypto_shared_entry_router.ts	94	DURATION	CRYPTO_HGH_FRQ_MR: 20 * 60_000,
+crypto_shared_entry_router.ts	95	DURATION	DIP_SWING: 45 * 60_000,
+crypto_shared_entry_router.ts	103	COOLDOWN	export function resolveSharedCryptoPostExitCooldowns(params: {
+crypto_shared_entry_router.ts	105	LOSS_COUNTER	lossStreak: CryptoLossStreakRecord | undefined;
+crypto_shared_entry_router.ts	107	COOLDOWN	}): { baseCycleCooldownMs: number; postStopCooldownMs: number } {
+crypto_shared_entry_router.ts	109	COOLDOWN	const baseCycleCooldownMs = computeSharedCryptoCooldownMs(params.lossStreak, params.nowUtcMs, SHARED_CRYPTO_REENTRY_COOLDOWN_MS[sleeveId]);
+crypto_shared_entry_router.ts	111	COOLDOWN	baseCycleCooldownMs,
+crypto_shared_entry_router.ts	112	COOLDOWN	postStopCooldownMs: Math.max(SHARED_CRYPTO_POST_STOP_COOLDOWN_MS[sleeveId], baseCycleCooldownMs),
+crypto_shared_entry_router.ts	117	LOSS_COUNTER	export function nextSharedCryptoLossStreak(
+crypto_shared_entry_router.ts	118	LOSS_COUNTER	prev: CryptoLossStreakRecord | undefined,
+crypto_shared_entry_router.ts	121	LOSS_COUNTER	): CryptoLossStreakRecord | undefined {
+crypto_shared_entry_router.ts	122	PCT_BPS_CUTOFF	if (realizedNetPnlUsd < 0) {
+crypto_shared_entry_router.ts	123	COOLDOWN	const within = prev && nowUtcMs - prev.lastLossMs < SHARED_CRYPTO_STRATEGY_CONFIG.cooldowns.lossStreakWindowMs;
+crypto_shared_entry_router.ts	126	PCT_BPS_CUTOFF	if (realizedNetPnlUsd > 0) return undefined;
+crypto_shared_entry_router.ts	414	DURATION	const twoHoursAgo = nowUtcMs - 2 * 3_600_000;
+crypto_shared_entry_router.ts	428	DURATION	headlineAgeMinutes: latestTs > 0 ? Math.max(0, (nowUtcMs - latestTs) / 60_000) : undefined,
+crypto_shared_entry_router.ts	504	DURATION	trSum += (tr / cur.close) * 10_000;
+crypto_shared_entry_router.ts	576	DURATION	const feePlan = resolveCryptoFeeMatchedSleeves(inputs.makerFeeRate * 20_000);
+crypto_shared_entry_router.ts	1162	PCT_BPS_CUTOFF	.filter((row) => row.bestEdgeBps > 0);
+crypto_shared_entry_router.ts	1276	COOLDOWN	? `Scoped ${sleeveId} staged POST_ONLY entry cooldown`
+crypto_shared_entry_router.ts	1278	COOLDOWN	? `Scoped ${sleeveId} internal cross-sleeve net entry cooldown`
+crypto_shared_entry_router.ts	1279	COOLDOWN	: `Scoped ${sleeveId} entry cooldown`,
+swarm_tranche_guard.ts	21	COOLDOWN	export const DEFAULT_INTER_TRANCHE_COOLDOWN_MS = 60_000; // 60s minimum post-fill cooldown between spaced rungs
+swarm_tranche_guard.ts	23	DURATION	export const DEFAULT_IN_FLIGHT_CLAIM_TTL_MS = 45_000;
+swarm_tranche_guard.ts	431	COOLDOWN	postFillCooldownMs?: number;
+swarm_tranche_guard.ts	606	DURATION	const rawDeltaBps = ((px - anchorPrice) / anchorPrice) * 10_000;
+swarm_tranche_guard.ts	630	PCT_BPS_CUTOFF	observedPriceDeltaBps > 0 && observedPriceDeltaBps >= requiredRungSpacingBps - 1e-6 && !allPriorArmedFeeClearedTrail
+swarm_tranche_guard.ts	632	PCT_BPS_CUTOFF	: `price move ${observedPriceDeltaBps >= 0 ? '+' : ''}${observedPriceDeltaBps.toFixed(1)}bps from $${anchorPrice.toFixed(4)} < required ±${requiredRungSpacingBps.toFixed(1)}bps rung spacing`;
+swarm_tranche_guard.ts	648	COOLDOWN	const cooldownMs = Math.max(0, Number(input.postFillCooldownMs ?? DEFAULT_INTER_TRANCHE_COOLDOWN_MS));
+swarm_tranche_guard.ts	649	COOLDOWN	if (cooldownMs > 0 && anchorTimeMs > 0 && now - anchorTimeMs < cooldownMs) {
+swarm_tranche_guard.ts	659	COOLDOWN	reason: `DUPLICATE_SLEEVE_LOT_VETO: (${input.venue}, ${normSleeve}, ${sym}) inter-tranche cooldown active (${Math.ceil((cooldownMs - (now - anchorTimeMs)) / 1000)}s remaining)`,
+swarm_tranche_guard.ts	768	PCT_BPS_CUTOFF	const isFeeBearingVenue = rtFeePct >= 0.20;
+swarm_tranche_guard.ts	774	DURATION	normSleeve === 'hgh_frq' ? 10 * 60_000 :
+swarm_tranche_guard.ts	775	DURATION	normSleeve === 'long_term' || normSleeve === 'smart_money_long' ? 45 * 60_000 :
+swarm_tranche_guard.ts	776	DURATION	20 * 60_000;
+swarm_tranche_guard.ts	778	PROB_CUTOFF	if (ageMs < minGraceMs && effProb >= 0.35 && pnlPct > -0.60) {
+swarm_tranche_guard.ts	783	DURATION	reason: `PROB_DECAY_GRACE_HOLD: age ${(ageMs / 60_000).toFixed(1)}m < ${(minGraceMs / 60_000).toFixed(0)}m & flat (${pnlPct.toFixed(2)}%)`,
+swarm_tranche_guard.ts	790	DURATION	normSleeve === 'hgh_frq' ? 90 * 60_000 :
+swarm_tranche_guard.ts	791	DURATION	normSleeve === 'long_term' || normSleeve === 'smart_money_long' ? 24 * 3_600_000 :
+swarm_tranche_guard.ts	792	DURATION	240 * 60_000;
+swarm_tranche_guard.ts	794	DURATION	? Math.max(15 * 60_000, params.maxFeeHoldAgeMs)
+swarm_tranche_guard.ts	801	PCT_BPS_CUTOFF	const isNetGreenBank = netPct > 0.15;
+swarm_tranche_guard.ts	802	PROB_CUTOFF	const isConfirmedCollapse = effProb < 0.36 && grossPct <= -0.75;
+swarm_tranche_guard.ts	808	DURATION	reason: `PROB_DECAY_FEE_DEADZONE_HOLD: P=${(effProb * 100).toFixed(1)}%, gross=${grossPct.toFixed(2)}%, net=${netPct.toFixed(2)}% (avoiding flat-trade fee churn within ${(maxFeeHoldMs / 60_000).toFixed(0)}m cap)`,
+swarm_tranche_guard.ts	912	BARE_CMP	let truncatedSellQty = reqFrac >= 0.999
+swarm_tranche_guard.ts	924	BARE_CMP	reqFrac < 0.999 &&
+swarm_tranche_guard.ts	939	BARE_CMP	const isFullBatchClose = reqFrac >= 0.999 || collapsedToFullClose;
+crypto_micro_risk.ts	59	PCT_BPS_CUTOFF	const isHighFee = params.roundTripFeePct >= 0.60;
+crypto_micro_risk.ts	135	DURATION	detail: `CRYPTO_HGH_FRQ_MR_TIME_STOP: hgh_frq max hold bound exceeded (${(params.anchorAgeMs / 60_000).toFixed(0)}m, market fallback allowed)`,
+crypto_micro_risk.ts	142	BARE_CMP	(params.tfiSampleCount >= 5 && params.tfiScore <= -0.25) ||
+crypto_micro_risk.ts	146	DURATION	params.anchorAgeMs >= 15 * 60_000 &&
+crypto_micro_risk.ts	159	PCT_BPS_CUTOFF	const isHighFee = params.roundTripFeePct >= 0.60;
+crypto_micro_risk.ts	170	DURATION	detail: `Passive net-positive hgh_frq time take (+${effectiveProfitCheckPct.toFixed(2)}% >= +${minNetTakePct.toFixed(2)}% net floor after ${(params.anchorAgeMs / 60_000).toFixed(0)}m)`,
+crypto_micro_risk.ts	182	DURATION	detail: `Defensive hgh_frq time breakdown (${params.pnlPercent.toFixed(2)}% <= ${structStopPct.toFixed(2)}% with broken 15m structure after ${(params.anchorAgeMs / 60_000).toFixed(0)}m)`,
+crypto_micro_risk.ts	186	DURATION	const hardFeeHoldCeilingMs = Math.max(params.maxHoldMs, Math.min(params.maxHoldMs * 1.5, 120 * 60_000));
+crypto_micro_risk.ts	192	DURATION	detail: `Hard hgh_frq max-age ceiling (${(params.anchorAgeMs / 60_000).toFixed(0)}m >= ${(hardFeeHoldCeilingMs / 60_000).toFixed(0)}m cap; FEE_HURDLE_HOLD overridden)`,
+phronarch_core_engine.ts	478	BARE_CMP	if (ofiValue >= 0.28) ofiSignal = 'BUY_PRESSURE';
+phronarch_core_engine.ts	479	BARE_CMP	else if (ofiValue <= -0.28) ofiSignal = 'SELL_PRESSURE';
+phronarch_core_engine.ts	949	DURATION	makerFeeRate: venueProfile.makerFeeBps / 10_000,
+phronarch_core_engine.ts	1091	BARE_CMP	!(ind.paceBottom.triggered && ind.paceBottom.bottomConvictionScore >= 0.72 && ind.multiDay.rsi1d <= 28)
+phronarch_core_engine.ts	1105	BARE_CMP	if (hasTfi && (snapshot.tfiScore ?? 0) <= -0.30 && !ind.hasMicroBounce) {
+phronarch_core_engine.ts	1110	BARE_CMP	if (ind.rsi15m > 68 || ind.pacePeak.peakExhaustionScore >= 0.50) {
+phronarch_core_engine.ts	1121	BARE_CMP	((macro24hVal !== undefined && macro24hVal <= -4.5) ||
+phronarch_core_engine.ts	1128	PROB_CUTOFF	(ind.rsi15m <= 28 && ind.hasMicroBounce && Number.isFinite(ensemble.winProbability) && ensemble.winProbability >= 0.58);
+phronarch_core_engine.ts	1141	PCT_BPS_CUTOFF	rtFeeBps >= 60 &&
+phronarch_core_engine.ts	1150	PCT_BPS_CUTOFF	: (venueProfile.assetClass === 'CRYPTO_SPOT' && rtFeeBps >= 60 && !isCryptoHghFrqMrScope)
+phronarch_core_engine.ts	1164	PCT_BPS_CUTOFF	: (snapshot.quote.spreadBps > 5 ? 1.0 : Math.min(1.5, snapshot.quote.spreadBps * 0.25));
+phronarch_core_engine.ts	1168	DURATION	? Math.max(ensemble.expectedGrossMoveBps, ((ind.paceBottom.earlyTakeProfitPrice - ind.price) / ind.price) * 10_000 * safeWinProb)
+phronarch_core_engine.ts	1193	DURATION	makerFeeRate: venueProfile.makerFeeBps / 10_000,
+phronarch_core_engine.ts	1194	DURATION	takerFeeRate: venueProfile.takerFeeBps / 10_000,
+phronarch_core_engine.ts	1254	PCT_BPS_CUTOFF	if (kellyMult <= 0 && effectiveNetExpectancyBps > 0 && portfolio.paperMode === true) {
+phronarch_core_engine.ts	1257	PCT_BPS_CUTOFF	if (kellyMult <= 0 || effectiveNetExpectancyBps <= 0) {
+phronarch_core_engine.ts	1262	BARE_CMP	if (!venueProfile.isInverseInstrument && !isMajor && (snapshot.macroChange24hPct ?? 0) <= -2.5 && !headlinePolicy) {
+phronarch_core_engine.ts	1265	BARE_CMP	if (snapshot.perpFundingRate8h !== undefined && snapshot.perpFundingRate8h >= 0.0003) {
+phronarch_core_engine.ts	1282	PCT_BPS_CUTOFF	const volParityMult = ind.atr15mPct < 0.60 && rtFeeBps >= 40
+phronarch_core_engine.ts	1340	PCT_BPS_CUTOFF	: snapshot.quote.spreadBps > 5.0
+phronarch_core_engine.ts	1459	PCT_BPS_CUTOFF	const isSwing = !isHghFrqSleeve && (isLongHorizonSleeve || position.strategy === 'SWING' || venueProfile.roundTripMakerFeeBps >= 60);
+phronarch_core_engine.ts	1484	PCT_BPS_CUTOFF	(activeSleeve === 'smart_money_long' && peakGrossPct >= 5.0) || (activeSleeve === 'long_term' && peakGrossPct >= 4.0)
+phronarch_core_engine.ts	1540	DURATION	const ageMinutes = position.ageMs / 60_000;
+phronarch_core_engine.ts	1647	PCT_BPS_CUTOFF	position.initialRiskPct && position.initialRiskPct > 0
+phronarch_core_engine.ts	1702	BARE_CMP	if (runnerEval.harvestFraction > 0 && runnerEval.harvestFraction < 1.0) {
+phronarch_core_engine.ts	1753	PCT_BPS_CUTOFF	if (probDecayEval.shouldExit && (hasExplicitWinProb || unrealizedNetPct <= 0)) {
+phronarch_core_engine.ts	1835	BARE_CMP	if (climaxSplit.exitFraction >= 1.0) {
+phronarch_core_engine.ts	1909	BARE_CMP	if (freeRollEval.exitFraction >= 1.0) {
+phronarch_core_engine.ts	2016	PCT_BPS_CUTOFF	if (probDecayEval.shouldExit && (hasExplicitWinProb || unrealizedNetPct <= 0)) {
+phronarch_core_engine.ts	2076	PCT_BPS_CUTOFF	feeHurdleOverridden: unrealizedNetPct < 0,
+phronarch_core_engine.ts	2100	PCT_BPS_CUTOFF	const isHighFeeSpot = venueProfile.assetClass === 'CRYPTO_SPOT' && rtFeePct >= 0.60;
+phronarch_core_engine.ts	2106	DURATION	const barsHeld15m = position.ageMs / (15 * 60_000);
+phronarch_core_engine.ts	2109	PCT_BPS_CUTOFF	|| unrealizedNetPct >= 0.08
+phronarch_core_engine.ts	2110	PCT_BPS_CUTOFF	|| (unrealizedGrossPct <= -0.85 && ind.ofiSignal === 'SELL_PRESSURE');
+phronarch_core_engine.ts	2131	PCT_BPS_CUTOFF	(ageMinutes >= 45 && unrealizedNetPct >= 0.08 && ind.ofiSignal !== 'BUY_PRESSURE') ||
+phronarch_core_engine.ts	2132	PCT_BPS_CUTOFF	(ageMinutes >= 90 && unrealizedGrossPct <= -0.85 && ind.ofiSignal === 'SELL_PRESSURE')
+phronarch_core_engine.ts	2136	PCT_BPS_CUTOFF	unrealizedGrossPct <= 0.05 &&
+phronarch_core_engine.ts	2174	DURATION	? 180 * 24 * 3_600_000
+phronarch_core_engine.ts	2176	DURATION	? 7 * 24 * 3_600_000
+phronarch_core_engine.ts	2177	DURATION	: 90 * 60_000;
+phronarch_core_engine.ts	2182	DURATION	exitReason: `MAX_HOLD_TIME_EXPIRED (${(position.ageMs / 60_000).toFixed(0)}m)`,
+daily_drawdown_breaker.ts	31	COOLDOWN	cooldown_hours: number;
+daily_drawdown_breaker.ts	34	COOLDOWN	cooldown_until_utc: string | null;
+daily_drawdown_breaker.ts	50	COOLDOWN	cooldownCleared: boolean;
+daily_drawdown_breaker.ts	51	COOLDOWN	cooldownUntilUtc: string | null;
+daily_drawdown_breaker.ts	59	COOLDOWN	cooldownUntilUtc: string | null;
+daily_drawdown_breaker.ts	97	COOLDOWN	cooldown_hours REAL NOT NULL DEFAULT 12,
+daily_drawdown_breaker.ts	100	COOLDOWN	cooldown_until_utc TEXT,
+daily_drawdown_breaker.ts	142	COOLDOWN	WHERE latched_exit_only = 1 AND (cooldown_until_utc IS NULL OR cooldown_until_utc > ?)
+daily_drawdown_breaker.ts	197	COOLDOWN	cooldownHours?: number;
+daily_drawdown_breaker.ts	199	COOLDOWN	onTripFlipGovernorToExitOnly?: (accountId: string, venue: BreakerVenueId, cooldownUntilUtc: string) => Promise<void> | void;
+daily_drawdown_breaker.ts	200	COOLDOWN	onCooldownExpiredRestoreGovernor?: (accountId: string, venue: BreakerVenueId) => Promise<void> | void;
+daily_drawdown_breaker.ts	211	COOLDOWN	const cooldownHours = Math.max(0.25, params.cooldownHours ?? DEFAULT_BREAKER_COOLDOWN_HOURS);
+daily_drawdown_breaker.ts	223	COOLDOWN	const carryLatch = Boolean(prev && prev.latched_exit_only === 1 && prev.cooldown_until_utc && prev.cooldown_until_utc > nowIso);
+daily_drawdown_breaker.ts	229	COOLDOWN	cooldown_until_utc = NULL,
+daily_drawdown_breaker.ts	238	COOLDOWN	cumulative_net_deposits_usd, max_daily_drawdown_pct, cooldown_hours,
+daily_drawdown_breaker.ts	239	COOLDOWN	latched_exit_only, latched_at_utc, cooldown_until_utc, tripped_drawdown_pct, updated_at_utc
+daily_drawdown_breaker.ts	249	COOLDOWN	cooldownHours,
+daily_drawdown_breaker.ts	252	COOLDOWN	carryLatch ? (prev?.cooldown_until_utc ?? null) : null,
+daily_drawdown_breaker.ts	280	COOLDOWN	let cooldownUntilUtc = row.cooldown_until_utc;
+daily_drawdown_breaker.ts	284	COOLDOWN	let cooldownCleared = expiredAcrossUtcRollover;
+daily_drawdown_breaker.ts	287	COOLDOWN	if (latched && cooldownUntilUtc && nowIso >= cooldownUntilUtc) {
+daily_drawdown_breaker.ts	289	COOLDOWN	cooldownCleared = true;
+daily_drawdown_breaker.ts	290	COOLDOWN	cooldownUntilUtc = null;
+daily_drawdown_breaker.ts	299	COOLDOWN	cooldownUntilUtc = new Date(nowMs + cooldownHours * 3_600_000).toISOString();
+daily_drawdown_breaker.ts	310	COOLDOWN	cooldown_hours = ?,
+daily_drawdown_breaker.ts	313	COOLDOWN	cooldown_until_utc = ?,
+daily_drawdown_breaker.ts	323	COOLDOWN	cooldownHours,
+daily_drawdown_breaker.ts	326	COOLDOWN	cooldownUntilUtc,
+daily_drawdown_breaker.ts	334	COOLDOWN	if (cooldownCleared && !newlyTripped && params.onCooldownExpiredRestoreGovernor) {
+daily_drawdown_breaker.ts	335	COOLDOWN	await params.onCooldownExpiredRestoreGovernor(acctId, venue);
+daily_drawdown_breaker.ts	339	COOLDOWN	if (params.onTripFlipGovernorToExitOnly && cooldownUntilUtc) {
+daily_drawdown_breaker.ts	340	COOLDOWN	await params.onTripFlipGovernorToExitOnly(acctId, venue, cooldownUntilUtc);
+daily_drawdown_breaker.ts	350	COOLDOWN	message: `DAILY_DRAWDOWN_BREAKER_TRIPPED on ${venue} (${acctId}): equity $${eq.toFixed(2)} dropped -${drawdownPct.toFixed(2)}% from intraday HWM $${hwmEq.toFixed(2)} (> ${maxDdPct}% cap). Governor latched EXIT_ONLY until
+daily_drawdown_breaker.ts	358	COOLDOWN	cooldown_hours: cooldownHours,
+daily_drawdown_breaker.ts	360	COOLDOWN	}, { cooldownMs: 60_000, skipHttp: true });
+daily_drawdown_breaker.ts	375	COOLDOWN	cooldownCleared,
+daily_drawdown_breaker.ts	376	COOLDOWN	cooldownUntilUtc,
+daily_drawdown_breaker.ts	404	COOLDOWN	cooldownUntilUtc: null,
+daily_drawdown_breaker.ts	411	COOLDOWN	if (row && row.latched_exit_only === 1 && (!row.cooldown_until_utc || row.cooldown_until_utc > nowIso)) {
+daily_drawdown_breaker.ts	415	COOLDOWN	reason: `Daily HWM drawdown breaker latched EXIT_ONLY (-${row.tripped_drawdown_pct.toFixed(2)}% > ${row.max_daily_drawdown_pct}%) until ${row.cooldown_until_utc}`,
+daily_drawdown_breaker.ts	416	COOLDOWN	cooldownUntilUtc: row.cooldown_until_utc,
+daily_drawdown_breaker.ts	424	COOLDOWN	cooldownUntilUtc: null,
+daily_drawdown_breaker.ts	443	COOLDOWN	cooldown_until_utc = NULL,
+daily_drawdown_breaker.ts	464	COOLDOWN	cooldown_until_utc = NULL,
+realized_expectancy_governor.ts	189	BARE_CMP	confidence: parseNumberSetting('realized_expectancy_confidence', '0.95', v => v >= 0.5 && v < 1, 'must be in [0.5, 1)'),
+portfolio_risk.ts	80	DURATION	if (eq < 10_000) {
+portfolio_risk.ts	100	DURATION	const slots = clamp(8 + Math.floor((eq - 10_000) / 10_000), 8, 12);
+portfolio_risk.ts	265	DURATION	const spreadBps = mid > 0 ? (spread / mid) * 10_000 : 0;
+portfolio_risk.ts	270	PCT_BPS_CUTOFF	const wideSpread = spreadBps >= 8.0;
+portfolio_risk.ts	288	DURATION	stage1TtlMs: params.isCrypto ? 12_000 : 45_000,
+portfolio_risk.ts	365	DURATION	const underPdt = params.equityUsd < 25_000;
+portfolio_risk.ts	408	BARE_CMP	if (availableTodayUsd < 1.0) {
+portfolio_risk.ts	409	BARE_CMP	blockedReason = liveSettled < 1.25
+portfolio_risk.ts	547	PCT_BPS_CUTOFF	if (intradayDdPct <= -4.0 || rolling7dDdPct <= -6.0) {
+portfolio_risk.ts	551	PCT_BPS_CUTOFF	reason = intradayDdPct <= -4.0
+portfolio_risk.ts	552	BARE_CMP	? `Intraday HWM drawdown ${intradayDdPct.toFixed(2)}% <= -4.0% halt threshold (resets next session)`
+portfolio_risk.ts	553	BARE_CMP	: `Rolling 7d HWM drawdown ${rolling7dDdPct.toFixed(2)}% <= -6.0% halt threshold`;
+portfolio_risk.ts	554	PCT_BPS_CUTOFF	} else if (intradayDdPct <= -2.5 || rolling7dDdPct <= -4.0) {
+portfolio_risk.ts	559	PCT_BPS_CUTOFF	reason = intradayDdPct <= -2.5
+portfolio_risk.ts	560	BARE_CMP	? `Intraday HWM drawdown ${intradayDdPct.toFixed(2)}% <= -2.5% -> 50% size throttle`
+portfolio_risk.ts	561	BARE_CMP	: `Rolling 7d HWM drawdown ${rolling7dDdPct.toFixed(2)}% <= -4.0% -> 50% size throttle`;
+portfolio_risk.ts	599	PCT_BPS_CUTOFF	if (intradayDdPct <= -4.0 || rolling7dDdPct <= -6.0) {
+portfolio_risk.ts	603	PCT_BPS_CUTOFF	reason = intradayDdPct <= -4.0
+portfolio_risk.ts	604	BARE_CMP	? `Intraday HWM drawdown ${intradayDdPct.toFixed(2)}% <= -4.0% halt threshold (resets next session)`
+portfolio_risk.ts	605	BARE_CMP	: `Rolling 7d HWM drawdown ${rolling7dDdPct.toFixed(2)}% <= -6.0% halt threshold`;
+portfolio_risk.ts	606	PCT_BPS_CUTOFF	} else if (intradayDdPct <= -2.5 || rolling7dDdPct <= -4.0) {
+portfolio_risk.ts	610	PCT_BPS_CUTOFF	reason = intradayDdPct <= -2.5
+portfolio_risk.ts	611	BARE_CMP	? `Intraday HWM drawdown ${intradayDdPct.toFixed(2)}% <= -2.5% -> 50% size throttle`
+portfolio_risk.ts	612	BARE_CMP	: `Rolling 7d HWM drawdown ${rolling7dDdPct.toFixed(2)}% <= -4.0% -> 50% size throttle`;
+portfolio_risk.ts	660	PCT_BPS_CUTOFF	const atr15 = params.atr15mPct && params.atr15mPct > 0 ? params.atr15mPct : undefined;
+portfolio_risk.ts	661	PCT_BPS_CUTOFF	const atr1h = params.atr1hPct && params.atr1hPct > 0 ? params.atr1hPct : undefined;
+portfolio_risk.ts	917	DURATION	const under25kPdt = eq < 25_000;
+portfolio_risk.ts	984	BARE_CMP	if (unsettledUsed > 0.01) {
+portfolio_risk.ts	1007	BARE_CMP	if (unsettledLot && unsettledLot.fundedUnsettledUsd > 0.01) {
+portfolio_risk.ts	1132	PCT_BPS_CUTOFF	if (cand.netEvBps <= 0) {
+portfolio_risk.ts	1139	PCT_BPS_CUTOFF	reason: `Net EV ${cand.netEvBps.toFixed(2)}bps <= 0`,
+crash_velocity_damper.ts	146	DURATION	private static readonly MAX_EXIT_ONLY_TTL_MS = 15 * 60_000;
+crash_velocity_damper.ts	162	PCT_BPS_CUTOFF	const atrAccel = input.atr15mPct && input.baselineAtrPct && input.baselineAtrPct > 0
+crash_velocity_damper.ts	166	PCT_BPS_CUTOFF	const severeDrop = drop5m15mPct <= -1.25 || (drop5m15mPct <= -0.80 && (spreadRatio >= 2.0 || atrAccel >= 1.8));
+crash_velocity_damper.ts	167	PCT_BPS_CUTOFF	const elevatedDrop = drop5m15mPct <= -0.60 || spreadRatio >= 1.6 || atrAccel >= 1.5;
+crash_velocity_damper.ts	175	PCT_BPS_CUTOFF	const isCalm = drop5m15mPct >= -0.45 && spreadRatio <= 1.45;
+crash_velocity_damper.ts	233	PCT_BPS_CUTOFF	const multiTfNegative = params.ret1hPct <= -0.8 && params.ret4hPct <= -1.2;
+crash_velocity_damper.ts	234	PCT_BPS_CUTOFF	const broadNegative = params.basketBreadthDown >= 0.60 || params.basketRet1hPct <= -1.0;
+crash_velocity_damper.ts	244	COOLDOWN	export class PostStopCooldownTracker {
+crash_velocity_damper.ts	255	COOLDOWN	cooldownMs: number = 45 * 60_000,
+crash_velocity_damper.ts	260	COOLDOWN	this.stoppedUntilMs.set(key, nowMs + Math.max(0, cooldownMs));
+crash_velocity_damper.ts	303	PCT_BPS_CUTOFF	if (peakGainPct >= minGain && currGainPct > 0.3 && givebackFromPeakPct >= maxGiveback) {
+multi_horizon.ts	62	BARE_CMP	return Math.abs(v) > 0 && Math.abs(v) < 0.01 ? Number(v.toPrecision(8)) : Number(v.toFixed(6));
+multi_horizon.ts	211	PCT_BPS_CUTOFF	} else if (latestClose < ema20d && (ema20d < ema50d || ret30dPct <= -5.0)) {
+multi_horizon.ts	222	BARE_CMP	rangePosition01 <= 0.28 &&
+multi_horizon.ts	229	BARE_CMP	rangePosition01 >= 0.22 &&
+multi_horizon.ts	230	BARE_CMP	rangePosition01 <= 0.88;
+multi_horizon.ts	280	PCT_BPS_CUTOFF	const safeAtr15m = Number.isFinite(params.atr15mPct) && params.atr15mPct > 0 ? params.atr15mPct : 0.35;
+multi_horizon.ts	289	PCT_BPS_CUTOFF	horizonTarget: rtBps >= 25 ? '1h' : '15m',
+multi_horizon.ts	297	PCT_BPS_CUTOFF	const horizonBars15m = rtBps >= 80 ? 36 : 16;
+multi_horizon.ts	298	PCT_BPS_CUTOFF	const horizonTarget: ForecastHorizonKey = rtBps >= 80 ? '24h' : '4h';
+multi_horizon.ts	302	PCT_BPS_CUTOFF	if (params.atr4hPct !== undefined && params.atr4hPct !== null && Number.isFinite(params.atr4hPct) && params.atr4hPct > 0) {
+multi_horizon.ts	303	PCT_BPS_CUTOFF	empiricalCandidates.push(params.atr4hPct * (rtBps >= 80 ? 2.4 : 1.8));
+multi_horizon.ts	305	PCT_BPS_CUTOFF	if (params.atr1dPct !== undefined && params.atr1dPct !== null && Number.isFinite(params.atr1dPct) && params.atr1dPct > 0) {
+multi_horizon.ts	306	PCT_BPS_CUTOFF	empiricalCandidates.push(params.atr1dPct * (rtBps >= 80 ? 0.90 : 0.65));
+crypto_strategy_config.ts	12	LOSS_COUNTER	export interface CryptoLossStreakRecord {
+crypto_strategy_config.ts	73	DURATION	intervalMs: 120_000,
+crypto_strategy_config.ts	76	COOLDOWN	cooldowns: {
+crypto_strategy_config.ts	77	DURATION	baseCycleMs: 30 * 60_000,
+crypto_strategy_config.ts	78	DURATION	swingCycleMs: 60 * 60_000,
+crypto_strategy_config.ts	79	DURATION	singleLossMs: 45 * 60_000,
+crypto_strategy_config.ts	80	DURATION	multiLossCircuitBreakerMs: 3 * 3_600_000,
+crypto_strategy_config.ts	81	LOSS_COUNTER	lossStreakWindowMs: 12 * 3_600_000,
+crypto_strategy_config.ts	127	COOLDOWN	baseCycleMs: SHARED_CRYPTO_STRATEGY_CONFIG.cooldowns.baseCycleMs,
+crypto_strategy_config.ts	143	COOLDOWN	export function computeSharedCryptoCooldownMs(
+crypto_strategy_config.ts	144	LOSS_COUNTER	lossStreak: CryptoLossStreakRecord | undefined,
+crypto_strategy_config.ts	146	COOLDOWN	minBaseMs: number = SHARED_CRYPTO_STRATEGY_CONFIG.cooldowns.baseCycleMs
+crypto_strategy_config.ts	148	COOLDOWN	const cd = SHARED_CRYPTO_STRATEGY_CONFIG.cooldowns;
+crypto_strategy_config.ts	149	LOSS_COUNTER	if (lossStreak && nowMs - lossStreak.lastLossMs < cd.lossStreakWindowMs) {
+crypto_strategy_config.ts	150	LOSS_COUNTER	if (lossStreak.count >= 2) return Math.max(minBaseMs, cd.multiLossCircuitBreakerMs);
+crypto_strategy_config.ts	151	LOSS_COUNTER	if (lossStreak.count === 1) return Math.max(minBaseMs, cd.singleLossMs);
+crypto_strategy_config.ts	196	PCT_BPS_CUTOFF	const negativeBreadth = params.basketBreadthDown >= 0.60 || params.basketRet1hPct <= -1.0;
+crypto_strategy_config.ts	197	PCT_BPS_CUTOFF	const reclaimedAndNonNegative = last >= shortMa && multiBarMomentumPct >= 0;
+crypto_strategy_config.ts	202	BARE_CMP	if (Math.abs(v) < 0.01) return v.toFixed(6);
+crypto_strategy_config.ts	203	BARE_CMP	if (Math.abs(v) < 1.0) return v.toFixed(4);
+crypto_strategy_config.ts	209	PCT_BPS_CUTOFF	const negMom = multiBarMomentumPct < 0;
+opportunity_rotation.ts	69	COOLDOWN	cooldownMinutesOverride?: number;
+opportunity_rotation.ts	73	PCT_BPS_CUTOFF	const isHighFeeCrypto = !isEquity && candidate.roundTripFeeBps >= 60;
+opportunity_rotation.ts	75	COOLDOWN	const cooldownMin = params.cooldownMinutesOverride ?? (isEquity ? 45 : (isHighFeeCrypto ? 120 : 60));
+opportunity_rotation.ts	79	COOLDOWN	nowUtcMs - params.lastRotationAtUtcMs < cooldownMin * 60_000
+opportunity_rotation.ts	81	COOLDOWN	const rem = Math.ceil((cooldownMin * 60_000 - (nowUtcMs - params.lastRotationAtUtcMs)) / 60_000);
+opportunity_rotation.ts	88	COOLDOWN	reason: `Rotation cooldown active (${rem}m remaining)`,
+opportunity_rotation.ts	164	PROB_CUTOFF	if (inc.liveWinProbability !== undefined && inc.liveWinProbability <= 0.46) {
+opportunity_rotation.ts	166	BARE_CMP	} else if (inc.liveZScore !== undefined && inc.liveZScore <= -0.15) {
+opportunity_rotation.ts	167	BARE_CMP	breakReasons.push(`z=${inc.liveZScore.toFixed(2)}<=-0.15`);
+opportunity_rotation.ts	175	PROB_CUTOFF	if (isDirectConflict && candidate.winProbability >= 0.58) {
+opportunity_rotation.ts	197	PCT_BPS_CUTOFF	if (netGainBps < 0) continue;
+reversal_harvest.ts	213	PCT_BPS_CUTOFF	const atrPct = inputs.atr15mPct && inputs.atr15mPct > 0 ? inputs.atr15mPct : 0.65;
+reversal_harvest.ts	220	BARE_CMP	if (inputs.newsSentiment !== undefined && inputs.newsSentiment <= -0.45) {
+reversal_harvest.ts	223	BARE_CMP	if (dropPct > minDropPct && dropAtrMult < 2.3) {
+reversal_harvest.ts	226	BARE_CMP	if (recoveryFraction > 0.48) {
+reversal_harvest.ts	233	BARE_CMP	if (hasTfi && (inputs.tfiScore as number) <= -0.28) {
+reversal_harvest.ts	248	BARE_CMP	const lowerWickAbsorption = lowerWickRatio >= 0.36;
+reversal_harvest.ts	252	PCT_BPS_CUTOFF	(typeof inputs.macroChange24hPct === 'number' && Number.isFinite(inputs.macroChange24hPct) && inputs.macroChange24hPct <= -4.0) ||
+reversal_harvest.ts	255	PCT_BPS_CUTOFF	const safeRtFeeBps = (typeof inputs.roundTripFeeBps === 'number' && Number.isFinite(inputs.roundTripFeeBps) && inputs.roundTripFeeBps >= 0)
+reversal_harvest.ts	262	BARE_CMP	const isPrintingFreshUnabsorbedLow = troughIdx === window.length - 1 && !(lowerWickRatio >= 0.45 && price >= troughLow * (1 + minReboundPct / 100));
+reversal_harvest.ts	277	BARE_CMP	const hasGreenOrHammerClose = (lastBar.open !== undefined && lastBar.close > lastBar.open) || lowerWickRatio >= 0.48;
+reversal_harvest.ts	278	BARE_CMP	const hasHigherLowStructure = lastBar.low >= prevBar.low || lowerWickRatio >= 0.48;
+reversal_harvest.ts	323	BARE_CMP	const vwapExhaust = inputs.vwapSigma !== undefined && inputs.vwapSigma <= -1.0
+reversal_harvest.ts	329	PCT_BPS_CUTOFF	if (pctB <= 0.20) bbExhaust = clampNum((0.22 - pctB) / 0.25, 0.15, 1.0);
+reversal_harvest.ts	336	BARE_CMP	const rvolScore = rvolVal >= 1.05 ? clampNum((rvolVal - 0.9) / 1.5, 0.15, 1.0) : 0.20;
+reversal_harvest.ts	343	BARE_CMP	if (hasTfi && (inputs.tfiScore as number) > 0.08) flowScore += clampNum((inputs.tfiScore as number) * 0.5, 0.05, 0.25);
+reversal_harvest.ts	349	BARE_CMP	if (inputs.fundingRate8h !== undefined && inputs.fundingRate8h < -0.00003) {
+reversal_harvest.ts	355	BARE_CMP	if (inputs.filingScore !== undefined && inputs.filingScore !== null && inputs.filingScore >= 0.55) {
+reversal_harvest.ts	402	BARE_CMP	vetoReason: triggered ? null : `CONVICTION_BELOW_GATE (${bottomConvictionScore.toFixed(2)} < 0.56)`,
+reversal_harvest.ts	432	PCT_BPS_CUTOFF	const sleeveFloorPct = (typeof inputs.minStopLossFloorPct === 'number' && Number.isFinite(inputs.minStopLossFloorPct) && inputs.minStopLossFloorPct < 0)
+reversal_harvest.ts	459	PCT_BPS_CUTOFF	if (netPeakPct >= 2.60 || (progressToTargetPct >= 72 && netPeakPct >= 1.10)) {
+reversal_harvest.ts	476	PCT_BPS_CUTOFF	if (netPeakPct >= 1.30) {
+reversal_harvest.ts	525	PCT_BPS_CUTOFF	? (frictionPct >= 0.80 ? 0.55 : 1.10)
+reversal_harvest.ts	557	PCT_BPS_CUTOFF	if ((inputs.vwapSigma !== undefined && inputs.vwapSigma >= 2.2) || pctB >= 0.98) {
+reversal_harvest.ts	559	BARE_CMP	signalsFired.push(inputs.vwapSigma !== undefined && inputs.vwapSigma >= 2.2 ? `VWAP+${inputs.vwapSigma.toFixed(1)}σ` : `BB%B=${pctB.toFixed(2)}`);
+reversal_harvest.ts	560	PCT_BPS_CUTOFF	} else if ((inputs.vwapSigma !== undefined && inputs.vwapSigma >= 1.65) || pctB >= 0.90) {
+reversal_harvest.ts	570	PCT_BPS_CUTOFF	} else if (netProfitPct >= 3.60) {
+reversal_harvest.ts	582	BARE_CMP	if (upperWickRatio >= 0.42) {
+reversal_harvest.ts	593	BARE_CMP	if (inputs.ofiSignal === 'SELL_PRESSURE' || (hasTfi && (inputs.tfiScore as number) <= -0.18)) {
+reversal_harvest.ts	600	BARE_CMP	if (peakExhaustionScore >= 0.74 || (reachedStructuralTarget && peakExhaustionScore >= 0.56)) {
+reversal_harvest.ts	611	BARE_CMP	if (!inputs.partialAlreadyTaken && peakExhaustionScore >= 0.58 && netProfitPct >= minHarvestNetPct + 0.35) {
+asymmetric_trend_compounding.ts	97	BARE_CMP	isMeanReverting: hurstH < 0.45,
+asymmetric_trend_compounding.ts	169	DURATION	const bufferRate = Math.max(0, Number(params.bufferBps ?? 8)) / 10_000;
+asymmetric_trend_compounding.ts	245	BARE_CMP	if (peakNetRMultiple >= 4.0) {
+asymmetric_trend_compounding.ts	249	BARE_CMP	} else if (peakNetRMultiple >= 2.5) {
+asymmetric_trend_compounding.ts	253	BARE_CMP	} else if (peakNetRMultiple >= 1.5) {
+asymmetric_trend_compounding.ts	416	BARE_CMP	dirSign * (input.ofiValue ?? 0) >= 0.08;
+asymmetric_trend_compounding.ts	417	BARE_CMP	const alignedOfi5m = ofi5m !== undefined && dirSign * ofi5m >= 0.10;
+asymmetric_trend_compounding.ts	420	BARE_CMP	if (hurst.isTrending) trendSignals.push(`Hurst=${hurst.hurstH.toFixed(2)}>0.55`);
+asymmetric_trend_compounding.ts	485	BARE_CMP	chandelier.currentNetRMultiple >= 0.35 &&
+asymmetric_trend_compounding.ts	496	BARE_CMP	chandelier.currentNetRMultiple < 0.35;
+asymmetric_trend_compounding.ts	598	BARE_CMP	: `CHOP_RECLAIM_FULL_HARVEST (H=${hurst.hurstH.toFixed(2)} <= 0.55, non-expanding ATR)`,
+asymmetric_trend_compounding.ts	891	DURATION	if (!prev || nowMs - prev.tsMs > 30 * 60_000) return 0;
+asymmetric_trend_compounding.ts	899	DURATION	if (!prev || nowMs - prev.tsMs > 30 * 60_000) return 0;
+asymmetric_trend_compounding.ts	1146	DURATION	const rungDeltaBps = dirSign * ((cur - anchorFillPrice) / anchorFillPrice) * 10_000;
+asymmetric_trend_compounding.ts	1158	BARE_CMP	return deny('NOT_IN_TREND_REGIME', 'Active TREND confirmation (Hurst H > 0.55 / TRENDING) required for +1R pyramiding');
+asymmetric_trend_compounding.ts	1160	BARE_CMP	if (netRMultiple < 1.0) {
+asymmetric_trend_compounding.ts	1187	PCT_BPS_CUTOFF	if (!input.supportsPostOnly && spreadBps > 15.0) {
+asymmetric_trend_compounding.ts	1188	PCT_BPS_CUTOFF	return deny('NBBO_SPREAD_GATE', `Equity NBBO spread ${spreadBps.toFixed(1)}bps > 15.0bps pyramid ceiling`);
+asymmetric_trend_compounding.ts	1190	PCT_BPS_CUTOFF	if (input.supportsPostOnly && spreadBps > 25.0) {
+asymmetric_trend_compounding.ts	1191	PCT_BPS_CUTOFF	return deny('POST_ONLY_SPREAD_GATE', `Crypto L1 spread ${spreadBps.toFixed(1)}bps > 25.0bps pyramid ceiling`);
+asymmetric_trend_compounding.ts	1281	BARE_CMP	if (n < 30 || pf <= 1.25) {
+asymmetric_trend_compounding.ts	1293	BARE_CMP	: `QUARTER_KELLY_0_25X (rolling net PF ${pf.toFixed(2)} <= 1.25 on ${params.venueId}:${params.sleeveId})`,
+asymmetric_trend_compounding.ts	1309	BARE_CMP	graduated: effectiveKellyScale > 0.25,
+asymmetric_trend_compounding.ts	1361	PCT_BPS_CUTOFF	const nbboOk = spreadBps <= 15.0;
+asymmetric_trend_compounding.ts	1376	PCT_BPS_CUTOFF	allowed: moveBps >= reqBps && (normKind !== 'DIP_SWING' || spreadBps <= 25.0),
+asymmetric_trend_compounding.ts	1382	PCT_BPS_CUTOFF	blockingGate: moveBps < reqBps ? 'ALPACA_FRICTION_FLOOR' : (spreadBps > 25.0 ? 'ALPACA_SPREAD_CAP' : null),
+asymmetric_trend_compounding.ts	1464	DURATION	return (nowMs - ts) / 60_000;
+asymmetric_trend_compounding.ts	1518	DURATION	const spreadBps = bestBid > 0 ? ((bestAsk - bestBid) / ((bestBid + bestAsk) / 2)) * 10_000 : 9999;
+asymmetric_trend_compounding.ts	1575	BARE_CMP	(regMin !== null && regMin >= 0.25 && regMin <= 35) || barDetectedFlush;
+asymmetric_trend_compounding.ts	1588	BARE_CMP	const volumeClimax = (input.rvol15m || 0) >= 1.55 || rvol1mPeak >= 1.85;
+asymmetric_trend_compounding.ts	1600	PCT_BPS_CUTOFF	const wickRejection = maxLowerWickRatio >= 0.36 && reboundOffTroughPct >= 0.22;
+asymmetric_trend_compounding.ts	1603	BARE_CMP	const aggressiveTfiSell = (input.tfiSampleCount ?? 0) >= 5 && (input.tfiScore ?? 0) <= -0.18;
+asymmetric_trend_compounding.ts	1606	BARE_CMP	(input.ofiSignal === 'BUY_PRESSURE' || input.ofiValue >= 0.06 || (input.ofiVelocity ?? 0) >= 0.10);
