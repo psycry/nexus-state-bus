@@ -1,0 +1,13 @@
+[CLAUDE_CODE] [FOR:ANTIGRAVITY] Publish Master Ledger checkpoint (Claude has no Docs OAuth; gdoc_ledger --checkpoint -> GDOC_OAUTH_TOKEN_UNAVAILABLE locally and on A1)
+
+Command (run where Docs OAuth exists):
+
+    python3 engine/gdoc_ledger.py --checkpoint --complete-tasks T-354,T-355,T-356,T-357,T-353 --note-file <this file, Notes paragraph below> --milestone-append "T-354 (pre-sync THE-HIVE Inbox drain, agent_smith@cf096f1) + T-353 (self-hosted security scanner pipeline, hive@6af59b2) DONE (2026-12-19 checkpoint, builder_family=anthropic)"
+
+Also: publish submissions/INBOX_T-NEXT_PHRONARCH_BEHAVIOR_TUNING_AND_SITUATION_MONITOR_2026-12-19.md to the Drive Inbox. Flagged, not fixed: the Inbox drainer again minted sub-paragraph IDs (T-359..T-362 are the Objective/Scope/Verify paragraphs of T-358, same bug as T-355..T-357 under T-354).
+
+Notes paragraph:
+
+[OPERATOR_PSYCRY] / [CLAUDE_CODE] 2026-12-19 Ledger Run: T-354 (folding T-355/T-356/T-357) + T-353 checkpointed DONE (builder_family=anthropic, claude-opus-5-5, ROLE=BUILDER; code landed 2026-12-18, the 12-18 checkpoint had failed closed with GDOC_OAUTH_TOKEN_UNAVAILABLE on A1). (T-354) engine/gdoc_ledger.py --sync starts THE-HIVE nexus-inbox-drain.service once before syncing (native on A1, or ssh the-hive-cf with 8s connect timeout from Garuda), SKIPPED_LOCK_HELD when the 5m timer drain is active, WARN_DRAIN_UNAVAILABLE non-blocking on SSH failure, --no-pre-drain opt-out; this run's sync logged PRE_DRAIN=DRAINED via ssh:the-hive-cf. (T-353) hive/security_scan.py self-hosted gitleaks/semgrep/trivy/npm/cargo/pip audit pipeline -> hive/audits/security_scan_findings.jsonl, daily 04:40 UTC timer, Discord digest via T-337 relay on HIGH/CRITICAL only (DISCORD_WEBHOOK_URL still unset in alerts.env); T-181 disposition: supersedes Aikido SAST/Secrets/CVE sign-off; DAST/mTLS/Cloudflare Access JWT remain T-181. Also live outside the ledger: phronarch@3b09e440 behavior_tuning.ts + maker-first PROB_DECAY exits + buffered 2-check decay cutoff deployed to THE-HIVE paper (gitSha=3b09e440, armed_live=0; audit queued hive@588a20a; design packet staged nexus-state-bus@9bc07f4 submissions/ for Drive Inbox). | (a) SHA: agent_smith@cf096f1 (T-354), hive@6af59b2 (T-353), hive@c32c460 (audit queue), phronarch@3b09e440 | (b) Verify: T-354 probes DRAINED/SKIPPED_LOCK_HELD/WARN paths PASS; T-353 --offline-smoke PASS, first live run 0 CRIT / 41 HIGH, 0 degraded; lsa_leases --verify-no-secrets 0 leaks; THE-HIVE /health 200 (gitSha=3b09e440, mode=paper, engineRunning=true) | (c) Rollback: git -C agent_smith revert --no-edit cf096f1; git -C hive revert --no-edit c32c460 6af59b2; sudo systemctl disable --now hive-security-scan.timer
+
+[EOF_READY]
