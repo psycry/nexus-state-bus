@@ -1,0 +1,17 @@
+[Unit]
+Description=Agent Smith read-only Live Fleet Cockpit (ops-dashboard + /api/ops/*, loopback + Tailscale only, T-599)
+After=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/agent_smith
+Environment=PYTHONUNBUFFERED=1
+Environment=OPS_REPO_NEXUS_STATE_BUS=/opt/nexus-state-bus
+ExecStart=/usr/bin/python3 -m engine.ops_cockpit_server --static /opt/agent_smith/ops-dashboard-dist --bind 127.0.0.1 --bind tailscale --port 8788
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
