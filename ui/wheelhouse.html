@@ -241,6 +241,18 @@
       border-radius: 6px;
       border: 1px solid var(--border-dim);
     }
+
+    /* T-599: Fleet Cockpit, Systems Roadmap & Scratchpad */
+    .fc-badge { display:inline-block; padding:2px 8px; border-radius:999px; font-family:var(--font-mono); font-size:0.72rem; border:1px solid var(--border-dim); }
+    .fc-ok { color:var(--matrix-green); border-color:var(--border-bright); }
+    .fc-warn { color:var(--amber-accent); border-color:#ffb30055; }
+    .fc-bad { color:var(--danger-accent); border-color:#ff525255; }
+    .fc-table { width:100%; border-collapse:collapse; font-family:var(--font-mono); font-size:0.76rem; }
+    .fc-table td, .fc-table th { padding:6px 8px; border-bottom:1px solid var(--border-dim); text-align:left; vertical-align:top; }
+    .fc-muted { color:var(--text-secondary); font-family:var(--font-mono); font-size:0.76rem; }
+    .fc-input { background:var(--bg-void); color:var(--text-primary); border:1px solid var(--border-dim); border-radius:6px; padding:8px 10px; font-family:var(--font-mono); font-size:0.8rem; }
+    .fc-pad-item { display:flex; gap:10px; align-items:flex-start; padding:6px 0; border-bottom:1px solid var(--border-dim); font-size:0.84rem; }
+    .fc-pad-item.done .fc-pad-text { text-decoration:line-through; color:var(--text-muted); }
   </style>
 </head>
 <body>
@@ -265,6 +277,7 @@
     <button class="tab-btn active" onclick="switchTab('overview', this)">&#x26a1; Wheelhouse Overview</button>
     <button class="tab-btn" onclick="switchTab('command-center', this)">&#x1f576;&#xfe0f; Command Center (:8787)</button>
     <button class="tab-btn" onclick="switchTab('phronarch', this)">&#x1f4c8; Phronarch Engine (:5173)</button>
+    <button class="tab-btn" onclick="switchTab('fleet', this)">&#x1f6f0;&#xfe0f; Fleet Cockpit &amp; Roadmap</button>
     <button class="tab-btn" onclick="switchTab('docs', this)">&#x1f4cb; Sanity Checklist &amp; Codebase Reality</button>
   </nav>
 
@@ -358,6 +371,38 @@
   </section>
 
   <!-- TAB 4: CHECKLIST & REALITY -->
+  <!-- TAB: FLEET COCKPIT, SYSTEMS ROADMAP & SCRATCHPAD (T-599) -->
+  <section id="tab-fleet" class="tab-panel">
+    <div class="container">
+      <div class="panel">
+        <div class="panel-head"><span>FLEET DOCTOR (READ-ONLY)</span><span id="fc-doctor-badge" class="fc-badge">--</span></div>
+        <div class="panel-body"><div id="fc-doctor" class="fc-muted">Loading /api/ops/doctor...</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head"><span>SYSTEMS ROADMAP</span><span id="fc-roadmap-meta" class="fc-muted">--</span></div>
+          <div class="panel-body"><div id="fc-roadmap" class="fc-muted">Loading /api/ops/roadmap...</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><span>TODOS, NOTES &amp; IDEAS</span><span id="fc-pad-count" class="fc-muted">--</span></div>
+          <div class="panel-body">
+            <form id="fc-quick-add" class="btn-row" onsubmit="return fcQuickAdd(event)">
+              <select id="fc-kind" class="fc-input"><option value="todo">todo</option><option value="note">note</option><option value="idea">idea</option></select>
+              <input id="fc-text" class="fc-input" style="flex:1;min-width:220px;" maxlength="2000" placeholder="Quick-add a todo, note, or idea..." />
+              <button class="ctrl-btn" type="submit">+ Add</button>
+            </form>
+            <div id="fc-pad-status" class="fc-muted" style="margin-top:6px;"></div>
+            <div id="fc-pad" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>LIVE AGENT ACTIVITY &amp; CROSS-FAMILY AUDITS</span><span id="fc-audit-badge" class="fc-badge">--</span></div>
+        <div class="panel-body"><div id="fc-activity" class="fc-muted">Loading /api/ops/activity...</div></div>
+      </div>
+    </div>
+  </section>
+
   <section id="tab-docs" class="tab-panel">
     <div class="container">
       <div class="grid-2">
@@ -508,6 +553,101 @@
         if (btn) btn.disabled = false;
       }
     }
+
+    // ---- T-599: Fleet Cockpit, Systems Roadmap & Scratchpad ----
+    const fcEsc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fcCls = (s) => (['LIVE', 'PRESENT', 'active', 'IN_SYNC', 'STABLE'].includes(s) ? 'fc-ok' : ['PARKED_TIER2_GATE', 'BEHIND_ORIGIN', 'WAITING_ON_OPERATOR', 'ACTIVE_WORK'].includes(s) ? 'fc-warn' : 'fc-bad');
+    async function fcGet(url) { const r = await fetch(url, { cache: 'no-store' }); const j = await r.json(); if (!r.ok || j.ok === false) throw new Error(j.error || ('HTTP ' + r.status)); return j; }
+
+    function fcRenderDoctor(d) {
+      const badge = document.getElementById('fc-doctor-badge');
+      badge.textContent = d.problems.length ? d.problems.length + ' problem(s)' : 'all green';
+      badge.className = 'fc-badge ' + (d.problems.length ? 'fc-bad' : 'fc-ok');
+      const r = d.resources;
+      const probes = [
+        ...d.http_probes.map((p) => `<span class="fc-badge ${p.ok ? 'fc-ok' : 'fc-bad'}">${fcEsc(p.evidence)}</span> ${fcEsc(p.name)}`),
+        ...d.tcp_probes.map((t) => `<span class="fc-badge ${t.open ? 'fc-ok' : 'fc-bad'}">${t.open ? 'open' : 'closed'}</span> ${fcEsc(t.name)} :${t.port}`),
+        ...d.units.map((u) => `<span class="fc-badge ${fcCls(u.state)}">${fcEsc(u.state)}</span> ${fcEsc(u.unit)}${u.user ? ' (user)' : ''}`),
+      ].join(' &nbsp; ');
+      const sha = (d.sha_parity || []).map((x) => `<tr><td>${fcEsc(x.repo)}</td><td>${fcEsc(x.origin_head)}</td><td>${fcEsc(x.disk_head)}</td><td>${fcEsc(x.running_sha)}</td><td><span class="fc-badge ${x.drift.length ? 'fc-bad' : fcCls(x.origin_relation)}">${fcEsc(x.drift.length ? x.drift.join(',') : x.origin_relation)}</span></td></tr>`).join('');
+      const secrets = [...d.secret_files.map((s) => `${fcEsc(s.label)}: ${fcEsc(s.status)}`), ...d.key_presence.map((k) => `${fcEsc(k.label)}: ${k.groups.map((g) => fcEsc(g.keys.join('|')) + '=' + fcEsc(g.status)).join(', ')}`)].join(' · ');
+      document.getElementById('fc-doctor').innerHTML =
+        `<div>host ${fcEsc(d.host)} · RAM ${r.ram_pct ?? '?'}% / ${r.ram_cap_pct}% · disk ${r.disk_pct}% (${r.disk_free_gb} GB free) / ${r.disk_cap_pct}%${d.problems.length ? ' · problems: ' + fcEsc(d.problems.join(', ')) : ''}</div>` +
+        `<div style="margin-top:8px;line-height:2;">${probes}</div>` +
+        `<div style="margin-top:6px;">Secrets (presence only): ${secrets}</div>` +
+        (sha ? `<table class="fc-table" style="margin-top:8px;"><tr><th>repo</th><th>origin</th><th>disk</th><th>running</th><th>status</th></tr>${sha}</table>` : '');
+    }
+
+    function fcRenderRoadmap(m) {
+      document.getElementById('fc-roadmap-meta').textContent = `${m.live_subsystems} live · ${m.inert_subsystems.length} inert · ${m.parked_tier2.length} Tier-2 parked`;
+      document.getElementById('fc-roadmap').innerHTML = `<table class="fc-table"><tr><th>system</th><th>stands</th><th>open work</th></tr>` +
+        m.systems.map((s) => `<tr><td><strong>${fcEsc(s.system)}</strong><div class="fc-muted">${fcEsc(s.deploy_root)}</div></td><td><span class="fc-badge ${fcCls(s.stand)}">${fcEsc(s.stand)}</span></td><td>${s.open_tasks.length ? s.open_tasks.map((t) => `${fcEsc(t.id)} <span class="fc-muted">${fcEsc(t.status)}</span> ${fcEsc(t.title)}`).join('<br>') : '<span class="fc-muted">none open</span>'}</td></tr>`).join('') +
+        `</table>` + (m.inert_subsystems.length ? `<div style="margin-top:8px;">Inert: ${fcEsc(m.inert_subsystems.join(', '))}</div>` : '');
+    }
+
+    function fcRenderPad(items) {
+      document.getElementById('fc-pad-count').textContent = `${items.filter((i) => !i.done).length} open / ${items.length}`;
+      const order = ['todo', 'idea', 'note'];
+      document.getElementById('fc-pad').innerHTML = order.map((k) => {
+        const rows = items.filter((i) => i.kind === k);
+        if (!rows.length) return '';
+        return `<div class="fc-muted" style="margin-top:8px;text-transform:uppercase;">${k}s</div>` + rows.map((i) =>
+          `<div class="fc-pad-item ${i.done ? 'done' : ''}">${k === 'todo' ? `<input type="checkbox" ${i.done ? 'checked' : ''} onchange="fcSetDone('${fcEsc(i.id)}', this.checked)">` : ''}<div><div class="fc-pad-text">${fcEsc(i.text)}</div><div class="fc-muted">${fcEsc(i.created_at)}</div></div></div>`).join('');
+      }).join('') || '<div class="fc-muted">Nothing yet. Use quick-add above.</div>';
+    }
+
+    async function fcPost(url, body) {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (!r.ok || !j.ok) throw new Error(j.error || ('HTTP ' + r.status));
+      return j;
+    }
+
+    async function fcQuickAdd(ev) {
+      ev.preventDefault();
+      const text = document.getElementById('fc-text');
+      const status = document.getElementById('fc-pad-status');
+      try {
+        await fcPost('/api/wheelhouse/scratchpad', { kind: document.getElementById('fc-kind').value, text: text.value });
+        text.value = '';
+        status.textContent = 'Added.';
+        fcRenderPad((await fcGet('/api/wheelhouse/scratchpad')).items);
+      } catch (e) { status.textContent = 'Add failed: ' + e.message; }
+      return false;
+    }
+
+    async function fcSetDone(id, done) {
+      try { await fcPost('/api/wheelhouse/scratchpad/done', { id, done }); fcRenderPad((await fcGet('/api/wheelhouse/scratchpad')).items); }
+      catch (e) { document.getElementById('fc-pad-status').textContent = 'Update failed: ' + e.message; }
+    }
+
+    function fcRenderActivity(a) {
+      const ab = a.audit_backlog || {};
+      const badge = document.getElementById('fc-audit-badge');
+      badge.textContent = ab.available ? `audit backlog: ${ab.unreviewed_count} unreviewed${ab.oldest_age_h != null ? ' · oldest ' + ab.oldest_age_h + 'h' : ''}` : 'audit backlog: n/a';
+      badge.className = 'fc-badge ' + (ab.stale_badge ? 'fc-bad' : 'fc-ok');
+      const pw = a.provider_waterfall;
+      const commits = Object.entries(a.commits).map(([repo, rows]) => `<div style="margin-top:8px;"><strong>${fcEsc(repo)}</strong>${rows.slice(0, 5).map((c) => `<div>${fcEsc(c.sha)} ${fcEsc(c.subject.slice(0, 90))}</div>`).join('') || '<div>not on this host</div>'}</div>`).join('');
+      document.getElementById('fc-activity').innerHTML =
+        `<div>LOCK_STATUS ${fcEsc(a.lock_status)} · last ID ${fcEsc(a.last_issued_task_id)} · leases (${fcEsc(a.leases.backend)}): ${fcEsc(a.leases.items.join(', ') || 'none')} · pending Inbox envelopes ${a.pending_inbox_envelopes}</div>` +
+        `<div>Provider waterfall ${fcEsc(pw.chain.join(' → '))} · Claude CLI overflow ${pw.claude_cli_overflow_allowed ? 'ALLOWED' : 'off'} · agy Claude models ${fcEsc(pw.agy_claude_models_exposed)}</div>` +
+        (ab.stale_badge && ab.unreviewed ? `<div style="margin-top:6px;">${ab.unreviewed.map((u) => `${fcEsc(u.repo)}@${fcEsc(u.commit_sha)} ${fcEsc((u.tasks || []).join(','))} ${u.age_h != null ? u.age_h + 'h' : ''}`).join(' · ')}</div>` : '') + commits;
+    }
+
+    async function refreshFleet() {
+      const jobs = [
+        ['/api/ops/doctor', fcRenderDoctor, 'fc-doctor'],
+        ['/api/ops/roadmap', fcRenderRoadmap, 'fc-roadmap'],
+        ['/api/wheelhouse/scratchpad', (j) => fcRenderPad(j.items), 'fc-pad'],
+        ['/api/ops/activity', fcRenderActivity, 'fc-activity'],
+      ];
+      await Promise.all(jobs.map(async ([url, fn, el]) => {
+        try { fn(await fcGet(url)); } catch (e) { document.getElementById(el).textContent = url + ' error: ' + e.message; }
+      }));
+    }
+
+    refreshFleet();
+    setInterval(refreshFleet, 20000);
 
     refreshWheelhouse();
     setInterval(refreshWheelhouse, 10000);
