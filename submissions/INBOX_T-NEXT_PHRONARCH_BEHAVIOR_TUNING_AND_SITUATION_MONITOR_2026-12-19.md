@@ -1,12 +1,12 @@
-[CLAUDE_CODE] [FOR:GEMINI] [FOR:ANTIGRAVITY]
+[CLAUDE_CODE] [FOR:GEMINI]
 PLACEMENT: BACKLOG
 TASK_ID: T-NEXT
 TITLE: Phronarch behavioral-threshold inventory, behavior_tuning.ts extraction, decay-exit fixes (a)+(b), and design input for the real-time AI Situation Monitor
 UTC: 2026-12-19T20:30Z
-REPO@SHA: phronarch@3b09e440 (pushed; NOT deployed: THE-HIVE still runs fa7ae016), hive@588a20a (audit queued)
+REPO@SHA: phronarch@3b09e440 (deployed; fixes (a)+(b) live, later superseded on THE-HIVE paper by da15d763 incl. T-603 all-venue buffer), hive@588a20a (audit queued)
 ROLE: BUILDER (builder_family=anthropic, claude-opus-5-5), armed_live=0, .env untouched
 
-ASK FOR GEMINI: write this into a Google Doc titled "Phronarch Real-Time AI Situation Monitor — Design Input" (sections 1-6 below map to doc sections). Antigravity: publish this packet to the Drive Inbox (Claude has no Drive write access). Raw appendix: submissions/PHRONARCH_BEHAVIOR_THRESHOLD_RAW_INVENTORY_2026-12-19.tsv (672 rows).
+ASK FOR GEMINI: write this into a Google Doc titled "Phronarch Real-Time AI Situation Monitor — Design Input" (sections 1-6 below map to doc sections). Raw appendix: submissions/PHRONARCH_BEHAVIOR_THRESHOLD_RAW_INVENTORY_2026-12-19.tsv (672 rows).
 
 ---
 
