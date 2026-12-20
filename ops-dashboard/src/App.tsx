@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ActivityPanel, DoctorPanel, SystemMapPanel } from "./FleetPanels";
 
 interface LeaseRecord {
   item_id: string;
@@ -229,6 +230,10 @@ export default function App() {
           Degraded telemetry: <code>engine.lsa_leases</code> offline ({state.leases_error || "DB unreachable"}). Claim/Release actions will fail closed.
         </div>
       )}
+
+      <DoctorPanel />
+      <ActivityPanel />
+      <SystemMapPanel />
 
       <div className="grid">
         <div className="card">
