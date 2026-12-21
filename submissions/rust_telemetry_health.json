@@ -1,16 +1,16 @@
 {
   "ok": true,
   "source": "agent_smith_telemetry_rust",
-  "timestamp_utc": "2026-12-21T01:06:20.874556172+00:00",
+  "timestamp_utc": "2026-12-21T01:07:54.860051046+00:00",
   "host": "THE-HIVE",
-  "ram_used_pct": 38.76,
-  "ram_used_mb": 15484,
+  "ram_used_pct": 40.31,
+  "ram_used_mb": 16103,
   "ram_total_mb": 39950,
   "ram_alert": false,
   "disk_used_pct": 18.97,
   "disk_alert": false,
-  "cpu_usage_pct": 24.816612,
-  "uptime_secs": 3319,
+  "cpu_usage_pct": 25.10601,
+  "uptime_secs": 3423,
   "services": [
     {
       "name": "agent-smith-telemetry.service",
