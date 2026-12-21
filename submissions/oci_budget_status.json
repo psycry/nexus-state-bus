@@ -1,17 +1,17 @@
 {
-  "timestamp": "2026-12-21T14:00:19Z",
+  "timestamp": "2026-12-21T14:15:52Z",
   "region": "us-ashburn-1",
   "zero_overage_compliant": true,
   "a1_ocpus_used": 4.0,
   "a1_ocpus_limit": 4.0,
   "a1_ram_gb_used": 24.0,
   "a1_ram_gb_limit": 24.0,
-  "storage_gb_used": 0.0,
+  "storage_gb_used": 177.0,
   "storage_gb_limit": 200.0,
   "headroom": {
     "ocpus_free": 0.0,
     "ram_gb_free": 0.0,
-    "storage_gb_free": 200.0
+    "storage_gb_free": 23.0
   },
   "scaling_policy": {
     "scale_mode": "CONSERVE_LOCAL_FIRST",
@@ -21,7 +21,11 @@
   },
   "budgets": [
     {
-      "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+      "name": "oracle_free_tier_cap",
+      "amount": 5.0,
+      "actual_spend": 0.0,
+      "forecasted_spend": 0.0,
+      "lifecycle_state": "ACTIVE"
     }
   ],
   "instances": [
