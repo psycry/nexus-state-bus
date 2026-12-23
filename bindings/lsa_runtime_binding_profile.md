@@ -20,7 +20,7 @@
 | :--- | :--- | :--- | :--- | ---: |
 | `MOD-01` | `LSA-INV-03` | `shared/wire_enums` | `TIER_2` | `247` |
 | `MOD-02` | `LSA-INV-01,LSA-INV-04` | `shared/boundary_contracts` | `TIER_1` | `291` |
-| `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `216` |
+| `MOD-03` | `LSA-INV-02` | `shared/sovereignty` | `TIER_2` | `234` |
 | `MOD-04` | `LSA-INV-03` | `shared/contracts` | `TIER_1` | `256` |
 | `MOD-05` | `LSA-INV-03` | `nexus_state_bus/scanner` | `TIER_1` | `284` |
 | `MOD-06` | `LSA-INV-05` | `shared/instructions` | `TIER_1` | `200` |
@@ -57,10 +57,10 @@
   - Anchor Crypto available cash and total equity strictly on SQLite getTradeStats plus computeCryptoCashLedger.
 - **1-Hop Signposts:** `AUDITED_BY -> MOD-07` (Conditional boundary-doc parity, quarantine, & 4-Vector cross-model audit) | `BOUNDED_BY -> MOD-03` (Sovereignty tiers, Always-Free caps, & out-of-band secrets)
 
-### `[MOD-03]` Sovereignty Tiers, Pre-Flight Model & Risk Gate, Mobile Gate, & Out-of-Band Secrets (`LSA-INV-02` | `scope: shared/sovereignty` | `216` tokens)
+### `[MOD-03]` Sovereignty Tiers, Pre-Flight Model & Risk Gate, Mobile Gate, & Out-of-Band Secrets (`LSA-INV-02` | `scope: shared/sovereignty` | `234` tokens)
 
 - Prioritize operator-assigned directives strictly ahead of autonomous spare-cycle R&D.
-- Enforce universal repo-agnostic [PREFLIGHT_GATE] on every task and run: cap reads at <=2 entry-point files and emit a 3-line Scope, MODEL_TIER_FAST/WORKHORSE/REASONING + dedicated-model effort (upgrade/downgrade), and Risk summary.
+- Enforce universal repo-agnostic [PREFLIGHT_GATE] on every task and run (including pasted prompts): cap reads at <=2 files, resolve active provider models dynamically (no static IDs), emit 3-line Scope/Model/Risk, and pause on ANY model/effort mismatch (incl. downgrades on simple tasks) or Risk Tier-1/2.
 - Stay strictly within OCI Always-Free ceilings (4 OCPUs, 24 GB RAM on THE-HIVE) and run deterministic checks before LLM calls.
 - Restrict [AGY_MOBILE] (alias [AGY_THIN]) strictly to read-only telemetry, log triage, and PENDING_REVIEW tickets.
 - Store API keys, TOTP recovery codes, and tokens exclusively in out-of-band local .env vaults on THE-HIVE; [UNBLOCKED] clears Keep human gates.

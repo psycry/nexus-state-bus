@@ -65,8 +65,8 @@
         "/opt/hive/bootloader.md",
         "/home/psycry/Projects/nexus-state-bus/bootloader.md"
       ],
-      "sha256": "64d9f2409f0a201f03fa9a5138b33a06d178f706c15f35d260b5b4f864f8a2cd",
-      "bytes": 2956
+      "sha256": "d96a9324a2a71a5eaeb7373dd704988c3b617c2061e4c560d8a5840c896b98b7",
+      "bytes": 2886
     },
     {
       "logical_id": "hive_soul_charter",
@@ -82,6 +82,20 @@
       ],
       "sha256": "143bff3c1731721f394996f4b3a31d28d5583f2ce1508190761b19a425919b9c",
       "bytes": 4319
+    },
+    {
+      "logical_id": "canonical_base_bindings",
+      "paths": [
+        "/home/psycry/Projects/agent_smith/binding.md",
+        "/opt/agent_smith/binding.md",
+        "/home/psycry/Projects/phronarch/binding.md",
+        "/root/phronarch/binding.md",
+        "/home/psycry/Projects/hive/binding.md",
+        "/opt/hive/binding.md",
+        "/home/psycry/Projects/nexus-state-bus/binding.md"
+      ],
+      "sha256": "e882933b6bbc06b67b67a44f637fe9796e6ded6bba91c303ea2f105f09b23653",
+      "bytes": 6750
     }
   ],
   "heuristic_layer_bounds": {
