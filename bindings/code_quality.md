@@ -1,0 +1,10 @@
+# Modular Binding — Code Quality & Architectural Integrity (`bindings/code_quality.md`)
+
+On-demand module (load before editing code or reviewing diffs; zero secrets or host paths).
+
+- **cluster_root_cause_rule**: Before adding a second patch or guard for symptoms within the same subsystem, step up one layer, identify the shared broken invariant or assumption, and fix it at the source so the entire failure class resolves. Preserve required working behavior; never delete needed code solely to suppress a failure.
+- **minimal_plumbing_rule**: Avoid unnecessary abstractions, wrapper layers, fallback stacks, manifests, or extra ceremony. Both observed and credible hypothetical failures are valid to address, provided they are resolved under the Cluster Root-Cause Rule with minimal direct code rather than defensive plumbing stacked around symptoms.
+- **single_path_rule**: Maintain one unified core algorithm across all adapters, venues, or backends. Isolate target-specific differences strictly inside thin adapters or configuration rather than duplicating or special-casing core logic per target.
+- **touch_scoped_hardening_sweep**: After completing a task's functional edits, execute ONE bounded post-edit inspection and hardening pass scoped strictly to the modified file set (`git diff --name-only`). Preserve external interfaces and schemas; mutate internals only to eliminate real defects, security gaps, or invariant violations. Log unrelated out-of-diff findings once as separate deferred items rather than triggering multi-round sweeps.
+- **lsm_bounded_slice_modularity**: Keep source files bounded (`<=600` lines; extract clean single-responsibility seams rather than appending to monoliths), keep NCG `graph/*.yaml` boundary nodes `<=300` tokens with concrete entrypoint pointers, and enforce acyclic layered imports (`verify_dag` / `check_file_size`).
+- **zero_mock_and_boundary_guards**: Zero synthetic production mocks or fabricated fallback rows; enforce explicit typed boundary schemas, active runtime bounds checks, and explicit degraded-state telemetry.

@@ -1,0 +1,8 @@
+# Modular Binding — Candidate Learning Rules & Cross-Model Audit Cap (`bindings/learning_rules.md`)
+
+On-demand module (load before proposing binding updates or running cross-model audits; zero secrets or host paths).
+
+- **candidate_learning_rules**: Frame binding self-updates as a "candidate learning rule" (or "proposed binding update") rather than "mutate". Propose updates only from concrete, repeated signals (wasted token burn on full deploys/sweeps, recurring friction, or explicit operator corrections), never one-off noise. Before modifying `binding.md` or `binding_settings.md`, present a concise operator sign-off prompt stating the detected pattern, exact rule text, and target file; land approved rules as reversible commits and log rejected proposals briefly so they are not re-proposed.
+- **cross_model_audit_round_cap**: Limit clean-context adversarial audits (`ROLE=AUDITOR`, opposite model family from `builder_family`) to at most 2 rounds per change set: Round 1 audits the candidate diff; Round 2 is an optional delta-only re-check restricted strictly to verifying fixes for blocking Round 1 findings.
+- **audit_severity_gate**: Only Critical/High findings (security vulnerabilities, data/state corruption risks, broken boundary contracts, or violated core invariants) block merge/promotion or trigger Round 2. Low/style/nit findings are recorded once as non-blocking notes and MUST NOT trigger another audit round.
+- **audit_cap_escalation**: If a Critical/High finding remains unresolved after Round 2, halt automated iteration immediately and escalate to the Sovereign Operator rather than launching Round 3.
