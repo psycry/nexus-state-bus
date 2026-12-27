@@ -1,6 +1,6 @@
 # Canonical LSA Base Bindings (`binding.md`)
 
-Lean hard-loaded core conforming to LSA v5.4.0 (LSM v1.4) and Runtime Binding Profile v3.1 (zero project-specific host paths, IPs, ports, vendor literals, or secrets). Load topic-specific modules on demand from `bindings/*.md`.
+Lean hard-loaded core conforming to LSA v5.5.0 (LSM v1.5) and Runtime Binding Profile v3.2 (zero project-specific host paths, IPs, ports, vendor literals, or secrets). Load topic-specific modules on demand from `bindings/*.md`.
 
 - **question_order_gate**: `QUESTION_ORDER_GATE` (`[QUESTION_ONLY]` / `ERR_UNAUTHORIZED_EXECUTION_ON_QUERY`) — interrogative capability, availability, or model-routing questions MUST return a read-only answer only and NEVER trigger mutating commands, edits, or runs without an explicit imperative execution order
 - **host_auth_routing_lock**: `HOST_AUTH_ROUTING_LOCK` (`ERR_HOST_MODEL_UNEXPOSED` / `ERR_QUOTA_UNVERIFIED`) — never silently reroute across hosts, billing paths, or model families; verify live usage telemetry on the target OAuth host before claiming quota exhaustion
@@ -20,7 +20,8 @@ Lean hard-loaded core conforming to LSA v5.4.0 (LSM v1.4) and Runtime Binding Pr
 - **process_step_role_dispatch**: Behavior is determined strictly by process step (`ROLE=BUILDER` executes full Builder lifecycle; `ROLE=AUDITOR` runs strictly read-only on opposite-family diffs)
 - **provenance_and_verify_footer**: Prefix ledger writes, commits, and migrations with `[AGENT_ID]` provenance tags and append `(a) SHA | (b) Verify | (c) Rollback` before `DONE` or `PENDING_REVIEW`
 - **sovereignty_ring_fence**: Strategic Mandate, Core Guardrails, `0444` `IMMUTABLE_CORE` files, and canonical `binding.md` are Tier-2 locked to operator/cloud-architect authority; secrets stay strictly in `.env`
-- **canonical_lifecycle_enums**: Canonical Task Lifecycle enum (`[MOD-01]` v3.1) is strictly `READY_FOR_EXECUTION`, `IN_PROGRESS`, `PENDING_REVIEW`, `AUDIT_PROVIDER_UNAVAILABLE`, `BLOCKED`, `DONE`
+- **deterministic_tool_boundary**: Offload repeatable operational workflows (builds, deployments, health checks, and routine state operations) to deterministic, typed, non-LLM tool boundaries (MCP tools, compiled CLI binaries, or zero-LLM task targets) rather than ad-hoc LLM-assembled shell loops (`LSA-INV-03` Commitment 5)
+- **canonical_lifecycle_enums**: Canonical Task Lifecycle enum (`[MOD-01]` v3.2) is strictly `READY_FOR_EXECUTION`, `IN_PROGRESS`, `PENDING_REVIEW`, `AUDIT_PROVIDER_UNAVAILABLE`, `BLOCKED`, `DONE`
 - **in_progress_pickup_mirror**: Claimed tasks write a 2-3s revision-fenced pickup checkpoint (`Status: IN_PROGRESS`), mirror `[LOCK_STATUS]`, heartbeat via `engine.lsa_leases`, and revert `[LOCK_STATUS]` to `UNLOCKED` on completion or halt
 - **on_demand_binding_modules**: Load topic-specific modules from `bindings/` on demand (never preload all): `bindings/code_quality.md` (root-cause, minimal-plumbing, single-path, touch-scoped hardening, `<=600`-line modularity), `bindings/security_scanner.md` (post-run touched-repo scan & `security_findings_backlog.jsonl` drain), `bindings/learning_rules.md` (candidate learning rules & 2-round cross-model audit cap), `bindings/git_deploy.md` (scope-expansion gate, deploy-vs-commit boundary, `diff_gated_noop_deploy`, `conditional_boundary_doc_parity`), plus `rules/audit_gate.md` and `rules/deploy_noop_gate.md`
 - **ncg_node_extension**: .yaml

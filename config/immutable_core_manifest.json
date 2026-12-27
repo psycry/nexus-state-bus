@@ -24,8 +24,8 @@
         "/home/psycry/Projects/hive/GEMINI.md",
         "/opt/hive/GEMINI.md"
       ],
-      "sha256": "0ddc70098f94ceaf6ffa7b3a9ef7af527684a8e444aa4e827f546a4467fcaca8",
-      "bytes": 15
+      "sha256": "a981c889eae53e608641305d80d8b25aed344fb0c3e7b2f4d10efde84b4f2ff3",
+      "bytes": 111
     },
     {
       "logical_id": "repo_agents_vendor_shims",
@@ -37,22 +37,29 @@
         "/home/psycry/Projects/hive/AGENTS.md",
         "/opt/hive/AGENTS.md"
       ],
-      "sha256": "0ddc70098f94ceaf6ffa7b3a9ef7af527684a8e444aa4e827f546a4467fcaca8",
-      "bytes": 15
+      "sha256": "a981c889eae53e608641305d80d8b25aed344fb0c3e7b2f4d10efde84b4f2ff3",
+      "bytes": 111
     },
     {
       "logical_id": "repo_claude_vendor_shims",
       "paths": [
         "/home/psycry/Projects/agent_smith/CLAUDE.md",
         "/opt/agent_smith/CLAUDE.md",
-        "/home/psycry/Projects/phronarch/CLAUDE.md",
-        "/root/phronarch/CLAUDE.md",
         "/home/psycry/Projects/hive/CLAUDE.md",
         "/opt/hive/CLAUDE.md",
         "/home/psycry/Projects/nexus-state-bus/CLAUDE.md"
       ],
-      "sha256": "0ddc70098f94ceaf6ffa7b3a9ef7af527684a8e444aa4e827f546a4467fcaca8",
-      "bytes": 15
+      "sha256": "a981c889eae53e608641305d80d8b25aed344fb0c3e7b2f4d10efde84b4f2ff3",
+      "bytes": 111
+    },
+    {
+      "logical_id": "phronarch_claude_shim",
+      "paths": [
+        "/home/psycry/Projects/phronarch/CLAUDE.md",
+        "/root/phronarch/CLAUDE.md"
+      ],
+      "sha256": "e4152bc702d960db4342af9241fa02c0ceaf15d7e369b04453109b8c92d0ab4e",
+      "bytes": 675
     },
     {
       "logical_id": "repo_bootloader_shims",
@@ -86,16 +93,23 @@
     {
       "logical_id": "canonical_base_bindings",
       "paths": [
+        "/home/psycry/Projects/hive/binding.md",
+        "/opt/hive/binding.md"
+      ],
+      "sha256": "7424e65a1ff257d45b4ebcb0588e8f3cfb9a3649ec7540b8bd25eee2ad65e59d",
+      "bytes": 7954
+    },
+    {
+      "logical_id": "repo_base_bindings",
+      "paths": [
         "/home/psycry/Projects/agent_smith/binding.md",
         "/opt/agent_smith/binding.md",
         "/home/psycry/Projects/phronarch/binding.md",
         "/root/phronarch/binding.md",
-        "/home/psycry/Projects/hive/binding.md",
-        "/opt/hive/binding.md",
         "/home/psycry/Projects/nexus-state-bus/binding.md"
       ],
-      "sha256": "e882933b6bbc06b67b67a44f637fe9796e6ded6bba91c303ea2f105f09b23653",
-      "bytes": 6750
+      "sha256": "ad5927b59bec30b9dc4ef056ee0df1f08ac08132f7f7612d6447cfead11a25ed",
+      "bytes": 7076
     }
   ],
   "heuristic_layer_bounds": {
