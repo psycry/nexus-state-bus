@@ -19,7 +19,7 @@
 - **master_ledger_doc_id**: 1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs
 - **inbox_folder_id**: 1E4hwzS2-U6gecXd5XKwppDPFvWGFZ3vw
 - **archives_folder_id**: 1-YhtW4gy5MfS4hNL24neusUi2aTn6oSr
-- **deterministic_tool_boundaries**: Offload repeatable state-bus workflows to deterministic, typed, non-LLM boundaries (`LSA-INV-03` Commitment 5): Master Ledger sync & archive rotation via `agent_smith` `engine.gdoc_ledger`, Inbox draining via compiled `directive_scanner --drain-inbox`, NCG validation via `engine.ncg_compiler --verify`, and Git State Bus publication via `agent_smith/scripts/push_state_bus.sh`
+- **deterministic_tool_boundaries**: Offload repeatable workflows to deterministic, typed, non-LLM boundaries (`LSA-INV-03` Commitment 5) — builders MUST prefer typed `claw-mcp-server` operational MCP tools (`ops_repo_mirror_sync`, `ops_build_typecheck`, `ops_paper_deploy`, `ops_health_check`) over raw shell or SSH deploy loops, alongside Master Ledger sync & archive rotation via `agent_smith` `engine.gdoc_ledger`, Inbox draining via compiled `directive_scanner --drain-inbox`, NCG validation via `engine.ncg_compiler --verify`, and Git State Bus publication via `agent_smith/scripts/push_state_bus.sh`
 - **max_ram_pct**: 75
 - **max_disk_pct**: 80
 - **role_dispatch_default**: Ledger/task execution runs are `ROLE=BUILDER` and clean-context 4-Vector passes are `ROLE=AUDITOR` regardless of model family (no vendor-to-role lock); runners stamp `builder_family` + `builder_model` on every high-consequence commit logged to `audits/pending_audit_backlog.jsonl`
