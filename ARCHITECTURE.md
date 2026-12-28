@@ -88,6 +88,7 @@ When running autonomous background coding tasks on the server (`hive-agent.servi
 1. Every task passes through `router.route()` + `worker.check_safety()`. Anything hitting `financial` or `infrastructure` HITL gates immediately records `HITL_HOLD` and stops.
 2. Code edits are strictly isolated to dedicated git branches (`hive/auto-<task_id>`), **never** `main`/`master`.
 3. Every change must pass automated verification (`worker.run_verification()`) before opening a review summary or requesting human sign-off (`handoff.py`).
+4. Each independent `READY_FOR_EXECUTION` task executes in its own isolated fresh context window (`worker.validate_worker_task_grouping()` / `agent_smith` `engine.fresh_task_runner`); multiple tasks share a worker strictly when explicitly coupled via `DEPENDS_ON`, while tasks touching the same target repository serialize across sequential fresh workers under the 4-tier configuration hierarchy (`binding.md` → `binding_settings.md` → topic config → module config).
 
 ### 6.1 Agent Smith (`it/its`) Recursive Self-Improvement & Meta-Prompt Loop (`hive/self_improve.py`, `config/prompts.json`, `engine/hive_bridge.py`)
 1. **Triad Ownership (`SOUL.md` §1.1):** **Antigravity (`he/him`)** architects & hardens, **Gemini (`she/her`)** synthesizes cloud strategy & mobile directives, and **Agent Smith (`it/its`)** operates the local control plane & recursive self-evolution loop while preserving the ring-fence around `SOUL.md`, `config/routing.json` (`hitl_gates`), `hive/router.py`, `hive/worker.py`, and `phronarch.db`.
