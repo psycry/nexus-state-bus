@@ -1,6 +1,6 @@
 # CONTEXT_CAPSULE.md — The Hive Rolling Recovery Snapshot
 
-- **Generated UTC:** `2026-12-29T09:41:40Z` | **Node:** `the-hive-a1` | **WAL Events:** `200635`
+- **Generated UTC:** `2026-12-29T10:18:57Z` | **Node:** `the-hive-a1` | **WAL Events:** `200744`
 - **Sovereign Triad:** **Argon/Antigravity (`he/him`)** · **Gemini (`she/her`)** · **Agent Smith (`it/its`)**
 - **Boot Contract (Read In Full):** `SOUL.md` (persona/rules) + `ARCHITECTURE.md` (design) + `CONTEXT_CAPSULE.md` + `HIVE_LEDGER.md`
 - **Public State Bus Mirror:** `psycry/nexus-state-bus` (`main`) — `SOUL.md`, `ARCHITECTURE.md`, `CONTEXT_CAPSULE.md`, `HIVE_LEDGER.md`
@@ -16,20 +16,21 @@
 
 | ID | UTC | Node | Type | Masked Payload Summary |
 |---:|---|---|---|---|
-| 200635 | 2026-12-29T09:41:40Z | `local_worker` | `PROMPT_OPT` | `{"agent": "agent_smith", "candidate_updated": false, "metrics": {"generate": {"calls": 5, "fail":...` |
-| 200634 | 2026-12-29T09:41:40Z | `local_worker` | `PROVIDER_GENERATE` | `{"fallback_used": false, "latency_ms": 19653, "model": "qwen2.5-coder:1.5b", "ok": true, "prefer"...` |
-| 200633 | 2026-12-29T09:41:20Z | `local_worker` | `PERSONA_REJECTED_SANITY` | `{"anchors": [], "gen_ok": false, "length": 0, "max_word_freq": 1.0, "model": "", "ok": false, "pr...` |
-| 200632 | 2026-12-29T09:41:20Z | `local_worker` | `PROVIDER_GENERATE` | `{"error": "ollama:qwen2.5:0.5b: HTTP Error 404: Not Found", "latency_ms": 45055, "ok": false, "pr...` |
-| 200631 | 2026-12-29T09:40:35Z | `local_worker` | `WORKTREE_TEST` | `{"branch": "hive/auto-wt-check", "ok": true, "repo": "hive"}` |
-| 200630 | 2026-12-29T09:40:35Z | `local_worker` | `WORKER_VERIFY` | `{"cmd": "/bin/python3.9 -m py_compile hive/__init__.py hive/adversarial_audit.py hive/audit_helpe...` |
-| 200629 | 2026-12-29T09:40:35Z | `local_worker` | `SELF_IMPROVE_ITER` | `{"agent": "agent_smith", "branch": "read_only_audit", "diff_hash": "e06cbaa94d3db2a9", "hotspots_...` |
-| 200628 | 2026-12-29T09:40:35Z | `local_worker` | `PROVIDER_GENERATE` | `{"error": "ollama:qwen2.5:0.5b: HTTP Error 404: Not Found", "latency_ms": 45046, "ok": false, "pr...` |
-| 200627 | 2026-12-29T09:39:50Z | `local_worker` | `WORKER_VERIFY` | `{"cmd": "/bin/python3.9 -m py_compile sync_ledger.py engine/__init__.py engine/adversarial_audit....` |
-| 200626 | 2026-12-29T09:39:50Z | `local_worker` | `WORKER_VERIFY` | `{"cmd": "/bin/python3.9 -m py_compile hive/__init__.py hive/adversarial_audit.py hive/audit_helpe...` |
+| 200744 | 2026-12-29T10:18:57Z | `control_plane` | `PERPETUAL_START` | `{"interval_s": 60}` |
+| 200743 | 2026-12-29T10:17:57Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` |
+| 200742 | 2026-12-29T10:17:57Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` |
+| 200741 | 2026-12-29T10:17:57Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` |
+| 200740 | 2026-12-29T10:16:57Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` |
+| 200739 | 2026-12-29T10:16:57Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` |
+| 200738 | 2026-12-29T10:16:57Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` |
+| 200737 | 2026-12-29T10:15:56Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` |
+| 200736 | 2026-12-29T10:15:56Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` |
+| 200735 | 2026-12-29T10:15:56Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` |
 
 ## 3. Open Checklist & Active Milestones
 - [ ] [AGENT_SMITH] **REMINDER — Configure GitHub push credentials on THE-HIVE & flip Master Ledger (`2026-11-24`):**
 - Nexus State Bus — Master Ledger Status Overview • [LOCK_STATUS]: UNLOCKED • [LSA_SPEC_VERSION]: v5.5.0 (LSM v1.5 | Binding Profile v3.2 | NC
+- Latest Milestone Flip:** `T-054` $\rightarrow$ **`DONE`** (Completed: `T-001, T-002, T-003, T-004, T-005, T-006, T-007, T-008, T-009, T-010,
 
 ## 4. Offline / Provider-Switch Boot Commands
 ```bash
