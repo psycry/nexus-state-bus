@@ -12,8 +12,8 @@ Our ecosystem splits cleanly into three decoupled systems:
 1. **The Hive (`/opt/hive` on cloud A1 / `~/Projects/hive` on dev):**
    - Zero-dependency Python 3 control plane, append-only SQLite WAL event ledger (`ledger.db`), JSON-RPC 2.0 gateway (`127.0.0.1:8799`), Tier 0–3 provider-agnostic router (`local_router.py` + `providers.py`), heartbeat watchdog (`watchdog.py`), financial dry-run circuit breaker (`financial.py`), and 2-way cloud state-bus daemon (`perpetual.py`).
 2. **Phronarch (`/root/phronarch` on cloud A1 / `~/Projects/phronarch` on dev — OpSec codename `Module-P4`):**
-   - Multi-service algorithmic intelligence & market observer (`redis`, Go `scout` ingesting real RSS/Reddit feeds, Node/TS `execution` engine in `OBSERVER` mode with L2 orderbook slippage guard & round-trip fee accounting, and opt-in `dashboard` Vite UI).
-   - Stores trading/market state strictly in its own SQLite DB (`data/phronarch.db` `trades` table).
+   - Multi-service algorithmic trading & telemetry engine (`redis`, Go `scout`, Python `filings_intel`, Node/TS `execution` engine in paper mode `armed_live=0` with unified live/paper coin order management in `execution/src/crypto_orders.ts`, decoupled continuous equity exit loop `runAlpacaExitLoop`, learned per-loop `/health` heartbeats `ALPACA_EXITS`/`ALPACA_SCAN`/`MONITOR_3S`, and Vite UI).
+   - Stores trading/market state strictly in its own SQLite WAL DB (`/mnt/phronarch-data/phronarch-db/phronarch.db`).
 3. **Agent Smith & Nexus State Bus (`~/Projects/agent_smith` + `psycry/nexus-state-bus`):**
    - Local Garuda workstation PostgreSQL 16 + `pgvector` lead/grant pipeline, tactical dashboard (`127.0.0.1:8787`), and sanitized public Git synchronization bus (`psycry/nexus-state-bus`) bridging Antigravity, Gemini, and A1.
 
@@ -88,13 +88,28 @@ When running autonomous background coding tasks on the server (`hive-agent.servi
 1. Every task passes through `router.route()` + `worker.check_safety()`. Anything hitting `financial` or `infrastructure` HITL gates immediately records `HITL_HOLD` and stops.
 2. Code edits are strictly isolated to dedicated git branches (`hive/auto-<task_id>`), **never** `main`/`master`.
 3. Every change must pass automated verification (`worker.run_verification()`) before opening a review summary or requesting human sign-off (`handoff.py`).
-4. Each independent `READY_FOR_EXECUTION` task executes in its own isolated fresh context window (`worker.validate_worker_task_grouping()` / `agent_smith` `engine.fresh_task_runner`); multiple tasks share a worker strictly when explicitly coupled via `DEPENDS_ON`, while tasks touching the same target repository serialize across sequential fresh workers under the 4-tier configuration hierarchy (`binding.md` → `binding_settings.md` → topic config → module config).
+4. Tasks touching overlapping files batch into one worker (`T-1493` override in `binding_settings.md`, single `verify:fast` + deploy at the end), while unrelated subsystems, repos, or model splits dispatch sequentially in fresh workers under the 4-tier configuration hierarchy (`binding.md` → `binding_settings.md` → topic config → module config).
 
-### 6.1 Agent Smith (`it/its`) Recursive Self-Improvement & Meta-Prompt Loop (`hive/self_improve.py`, `config/prompts.json`, `engine/hive_bridge.py`)
-1. **Triad Ownership (`SOUL.md` §1.1):** **Antigravity (`he/him`)** architects & hardens, **Gemini (`she/her`)** synthesizes cloud strategy & mobile directives, and **Agent Smith (`it/its`)** operates the local control plane & recursive self-evolution loop while preserving the ring-fence around `SOUL.md`, `config/routing.json` (`hitl_gates`), `hive/router.py`, `hive/worker.py`, and `phronarch.db`.
-2. **Code Analysis & Throttled Verification:** `hive/self_improve.py` inspects Python ASTs (`hive`, `agent_smith/engine`) and Rust modules (`claw-mcp-server/src`) for complexity/timeout/bare-except hotspots plus recent `ledger.db` errors, verifies syntax/build health (`python3 -m py_compile` and opt-in `nice -n 19 cargo check --quiet` with `CARGO_BUILD_JOBS=2` so A1 never starves `hive-ollama` or `Module-P4`), generates minimal candidate patch guidance via `providers.generate()`, and appends an immutable SHA-256 `diff_hash` + pass/fail `SELF_IMPROVE_ITER` record to `ledger.db`.
-3. **Meta-Prompt Optimization Without Persona Drift:** Rather than mutating `SOUL.md`, operational prompt templates live in `config/prompts.json` (`intent_classify`, `code_bottleneck_scan`, `meta_prompt_refiner`). `optimize_prompts()` computes empirical call counts, fallback rates, and mean latency from `ledger.db` and writes candidate prompt refinements (`PROMPT_OPT`) for gated promotion.
-4. **Workstation Semantic Memory Bridge (`agent_smith/engine/hive_bridge.py`) & Unified `Makefile`:** On the Garuda rig, `engine/hive_bridge.py` mirrors `SELF_IMPROVE_ITER` and `PROMPT_OPT` records from `ledger.db` into PostgreSQL `nomad_nexus_grid` (`agent_memories`, namespace `'self_improvement'`) so Agent Smith (`it`) recalls past iterations semantically, while root `Makefile`s in both repos provide one-command bootstrap (`make boot`, `make status`, `make test`, `make self-improve`, `make prompt-opt`, `make sync-bus`).
+### 6.1 Agent Smith (`it/its`) On-Demand Self-Improvement (`hive/self_improve.py`, `hive/perpetual.py`)
+1. **Disabled in Background Loop (`T-1501`, `hive@5cf8373`):** `hive/perpetual.py` gates automatic periodic `self_improve` behind `HIVE_AUTO_SELF_IMPROVE=1` (default `0`, off). Manual `--self-improve` CLI and explicit operator-triggered invocations remain available, ring-fenced against `SOUL.md`, `binding.md`, `config/routing.json`, `hive/router.py`, `hive/worker.py`, and `phronarch.db`.
+
+---
+
+## 7. Verified Live HEAD Status (2026-12-29)
+
+| Status | Item | Verified Evidence in Live HEAD |
+|---|---|---|
+| **BUILT & DEPLOYED** | Unified live/paper coin order path (`989aac98`) | `phronarch/execution/src/crypto_orders.ts` + `account_mode_lines.json` gate in `verify_gate.ts` |
+| **BUILT & DEPLOYED** | Decision-time clock, later-spread grading, decoupled stock exits, learned heartbeats, heap eviction, dynamic `sync_ledger.py` fees (`742ab381`) | `alpaca_venue_runtime.ts` (`runAlpacaExitLoop`, `[ALPACA_TIMINGS]`), `exit_way.ts` (`laterHalfSpreadBps`), `ops_governance.ts` (`ALPACA_EXITS`/`ALPACA_SCAN`/`MONITOR_3S` + `logHeapTelemetryIfDue`), `kept.ts`/`stored_candles.ts`/`learner_store.ts`/`last_hour.ts`, `sync_ledger.py` |
+| **BUILT & DEPLOYED** | Persistent BITI/SETH inverse-crypto paper toggle (`T-1508`, `a8649164`) | `phronarch/config/runtime_toggles.json` + `execution/src/alpaca.ts` (`/health` `inverse_crypto_etfs_enabled: true`) |
+| **BUILT & DEPLOYED** | `terse_response_rule` (`T-1526`) & `T-1493` batching override | `0444` `binding.md` across all 4 repos (`hive@5cf8373`, `agent_smith@a07e1bf`, `nexus-state-bus@258458d9`, `phronarch@a8649164`) + `phronarch/binding_settings.md` |
+| **BUILT & DEPLOYED** | Automated Qwen `self_improve` disabled (`T-1501`) | `hive/hive/perpetual.py` (`HIVE_AUTO_SELF_IMPROVE=0` default, `hive-perpetual.service` restarted on `a1`) |
+| **BUILT & DEPLOYED** | Dynamic `agy` model-tier dispatcher spec | `nexus-state-bus/bindings/lsa_runtime_binding_profile.md` `[MOD-05]` + `binding_settings.md` |
+| **PLANNED (NOT BUILT)** | Standalone market-data daemon (`T-1507`) | Queued in Master Ledger; feeds still run inside `phronarch-execution` |
+| **PLANNED (NOT BUILT)** | Stop-risk pool modules (`T-1509` / `T-1510..T-1516`) | Queued (`clear_of_stop`, `stop_fits_edge`, `stop_risk_parity`, `ev_scaled_stop`) |
+| **PLANNED (NOT BUILT)** | Remaining `T-NEXT-5..9` (`T-1520..T-1524`) & 2,461 `number_lines.json` review | Queued in Master Ledger |
+| **PLANNED / OPEN AUDIT** | 4-Tier Binding Hygiene Audit (`T-1494`, `[FOR:CLAUDE]`) | Queued read-only Claude audit |
+| **BLOCKED / PLANNED** | `-2x` Inverse Crypto (`T-072`), Public SaaS/mTLS (`T-181`), Pre-Public Auth Recheck (`T-1455`) | Blocked behind operator gates |
 
 ---
 

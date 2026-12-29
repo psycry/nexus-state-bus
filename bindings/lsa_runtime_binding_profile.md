@@ -88,6 +88,12 @@
 - Scan queues line-by-line via compiled cursors halting at standalone === CYCLE_CUT === when set, or running to EOF by default when un-cut.
 - Trigger universal repo-agnostic [PREFLIGHT_GATE] unconditionally on every task under a zero-sweep <=2-file read cap before multi-file reads, shell commands, or edits.
 - Halt autonomous loops after 2 zero-delta cycles and rotate >20,000-char Master Ledger backups into Nexus State Bus Archives by Drive ID.
+- **Dynamic `agy` CLI Model-Tier Dispatcher (`"run the ledger"` vs `"run the ledger thorough"`):**
+  - Default `"run the ledger"`: main thread acts as dispatcher; if `command -v agy` is available locally, query live available models from `agy` first (zero hardcoded model IDs), map each `T-xxx` batch's tier (`MODEL_TIER_WORKHORSE` / `MODEL_TIER_REASONING`) to a live model, group overlapping-file tasks per the `T-1493` batching rule, and spawn one headless `agy` worker per batch with output `tee`'d to a timestamped log file.
+  - Tiny-task fast path: skip spawning overhead for trivial single-file or one-step tasks when running inline is clearly cheaper.
+  - Portable fallback: if `agy` is absent (non-Garuda or cloud context), fall back cleanly to running in the current session (or ask the operator to switch models) instead of failing.
+  - Interactive override (`"run the ledger thorough"`): skip headless `agy` spawning and run interactively in the main thread while still matching the right model tier per task.
+  - Single-writer & failure safety: only the main dispatcher thread edits the Master Ledger or holds `[LOCK_STATUS]` (workers return concise summaries only; zero concurrent Ledger writes); on quota exhaustion or model failure, stop and report cleanly (zero blind retry loops).
 - **Attached Node-Scoped Heuristics (`LSA-INV-05`):**
   - Strip gdocs markdown escapes and empty |---|---| rows before PLACEMENT/[EOF_READY], matching === CYCLE_CUT === standalone only.
   - Rewrite leading T-NEXT-<n> and DEPENDS_ON: T-NEXT-<n> atomically without assuming My Drive root parenthood.

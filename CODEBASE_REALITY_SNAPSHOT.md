@@ -1,55 +1,32 @@
-# Agent Smith & Hive — Grounded Codebase & Capability Snapshot
+# Agent Smith, Hive & Phronarch — Grounded Codebase & Capability Snapshot
 
-- **Generated At:** `2026-12-22T17:49:45Z` (auto-refreshed by `engine/reality_snapshot.py`)
-- **Purpose:** Give Gemini (Cloud Architect) an accurate, zero-hype inventory of what actually exists in `psycry/agent_smith` and `psycry/hive`, what is running right now, and what is **not** implemented.
-- **Rule:** Never assume a staged or R&D item in the Google Doc Master Ledger is implemented in code unless it appears under **Implemented & Running** below.
-
----
-
-## 1. Live Operational Posture (`THE-HIVE`)
-
-- `nexus-state-bus.service`: `active`
-- `agent-smith-dashboard.service`: `active`
-- `agent-smith-sweep.timer`: `active`
-- `agent-smith-watchdog.timer`: `active`
-- **OCI Budget Guard:** scale_mode=`CONSERVE_LOCAL_FIRST`, cloud_burst_allowed=`True`, zero_overage_compliant=`True`
-
-**What Agent Smith is NOT doing autonomously:**
-- It is **not** autonomously reading Master Ledger milestones and writing/deploying arbitrary code on its own.
-- `hive.self_improve` (`hive/self_improve.py`) is **on-demand only**, runs symbolic AST/Rust complexity scans first, tests edits in an isolated `git worktree` (`py_compile` / `cargo check`), and is ring-fenced against modifying core safety/constitutional files.
-- Financial/trading/order actions are blocked behind `HITL_HOLD` (human-in-the-loop required).
-- Contracted revenue is currently **`$0.00`** (`$405,000.00` unsubmitted federal SBIR ceilings + `$20,500.00` uncontracted SOW placeholders).
+- **Verified At:** `2026-12-29` against live HEAD (`phronarch@a8649164`, `hive@5cf8373`, `agent_smith@a07e1bf`, `nexus-state-bus@258458d9`)
+- **Purpose:** Give all agents an accurate, zero-hype inventory of what is verified **BUILT & DEPLOYED** vs. **PLANNED / BLOCKED**.
+- **Rule:** Never assume a queued item in the Google Doc Master Ledger is implemented in code unless it appears under **Verified Built & Deployed** below.
 
 ---
 
-## 2. Verified Codebase Footprint (Scanned on Disk)
+## 1. Verified Built & Deployed (`THE-HIVE` / `a1`)
 
-| Component | Language | Files | Lines of Code | Role |
-| :--- | :--- | ---: | ---: | :--- |
-| `agent_smith/claw-mcp-server/src` | Rust | 33 | 10,641 | MCP server (`v0.2.0`), `TaskRouter`, HumSynth DSP (`audio/`), Discord/CLI C2, sandboxing |
-| `agent_smith/engine` | Python | 49 | 18,093 | Lead ingestion, 768-dim `pgvector` scoring, KEOV, dossiers, QA, ledger sync, dashboard API |
-| `hive/hive` | Python | 19 | 4,806 | Provider adapters, `self_improve` worktree runner, `CONTEXT_CAPSULE.md`, IPC |
-
-## 2b. Recently Implemented Master Ledger Modules
-
-- **KEOV (`engine/keov.py`)**: Implemented (deterministic operator intent vectors in `agent_memories` `namespace='keov_operator_intent'`, offline JSONL checkpoint buffer `submissions/keov_offline_buffer.jsonl`, and `align_task_with_operator_vector()`).
-- **Vocode-MIDI / HumSynth DSP Core (`claw-mcp-server/src/audio/`)**: Implemented in Rust (`src/audio/ingest.rs` zero-allocation ring buffer, `src/audio/pitch.rs` streaming YIN pitch detector, `src/audio/midi_mapper.rs` MIDI note/pitch-bend/CC & contour-to-prompt mapper).
-
----
-
-## 3. Staged / Aspirational Items NOT Yet Implemented in Code
-
-Do **not** assume Agent Smith can currently execute these:
-- **Zero-Knowledge Proofs (ZKPs)** in Phronarch execution pipeline (R&D concept only).
-- **Dynamic Self-Healing Agent Topologies & Decentralized Consensus State Sync** (R&D concepts only; current sync is single-master Git + Google Doc `INSTANT_TXT`).
-- **Autonomous Proposal/PR Submission without Human Review** (packages and patch bundles are staged in `submissions/`, not auto-submitted to portals or upstream repos without operator review).
-- **Full-Autonomy Multi-Step Code Generation from Ledger** (Agent Smith stays in deterministic monitoring/ingestion/budget-guard mode; complex architectural coding is handled by Antigravity or explicit human-triggered workflows).
+- **Services running on `a1`:** `phronarch-execution` (`127.0.0.1:3000`, `armed_live=0`, `engineRunning=true`, `inverse_crypto_etfs_enabled=true`), `phronarch-scout`, `phronarch-redis`, `hive-perpetual.service`, `hive-gateway.service` (`127.0.0.1:8799`), `agent-smith-telemetry.service`, `hive-cf-api.service`, `hive-cf-ssh.service`.
+- **Phronarch (`phronarch@a8649164`, built on `989aac98` + `742ab381`):**
+  - Unified live/paper coin order engine in `execution/src/crypto_orders.ts` (`account_mode_lines.json` enforced by `verify:gate`).
+  - Per-symbol decision-time clock (`Date.now()`), pre-order `isQuoteFresh` re-check, EXIT `quoteAgeMs`, `laterHalfSpreadBps` grading in `exit_way.ts` + `scan_scoring.ts`, decoupled continuous `runAlpacaExitLoop` + `[ALPACA_TIMINGS]` in `alpaca_venue_runtime.ts`.
+  - Learned exponential-tail per-loop `/health` heartbeats (`ALPACA_EXITS`, `ALPACA_SCAN`, `MONITOR_3S`) and `logHeapTelemetryIfDue` in `ops_governance.ts`, plus reader-driven eviction in `kept.ts`, `learner_store.ts`, `stored_candles.ts`, `last_hour.ts`.
+  - Persistent BITI/SETH inverse-crypto paper toggle in `config/runtime_toggles.json` + SQLite `settings` (`execution/src/alpaca.ts`), dynamic live-API fees in `sync_ledger.py`, zero `*.test.ts`/`*.spec.ts` files (`8` `SAFETY_SCRIPTS` + `verify_dag.ts` only).
+- **Hive & Bindings (`hive@5cf8373`, `agent_smith@a07e1bf`, `nexus-state-bus@258458d9`):**
+  - Automatic background `self_improve` disabled in `hive/hive/perpetual.py` (`HIVE_AUTO_SELF_IMPROVE=0` default; manual `--self-improve` preserved).
+  - `terse_response_rule` repinned in `0444` `binding.md` across all 4 repos; `T-1493` shared-file batching override in `phronarch/binding_settings.md`; dynamic `agy` model-tier dispatcher documented in `bindings/lsa_runtime_binding_profile.md` `[MOD-05]`.
+- **KEOV (`agent_smith/engine/keov.py`)** & **Vocode-MIDI / HumSynth DSP (`claw-mcp-server/src/audio/`)**: Implemented.
 
 ---
 
-## 4. Routing & Model Guidance
+## 2. Planned / Queued — NOT Yet Built in Code
 
-- **Deterministic / Zero-Token Path:** Status checks, ledger reads, OCI budget checks, lead scoring, and AST scans run symbolically without LLM tokens (`engine/router_bridge.py`).
-- **Fast / Local Execution (`qwen2.5-coder:1.5b` / fast cloud models):** Day-to-day routing, lightweight classification, and bounded checks.
-- **Daily Multi-Step Orchestration (`Orchestrator (Neon)` / `Gemini 4 Neon`):** Preferred for daily multi-step orchestration and coding bursts (daily-resetting quota), conserving weekly **`Orchestrator (Argon)`** quota for heavy architectural reviews.
-- **Complex Architectural / Coding Work:** Escalate to Antigravity (local IDE agent) or an explicit top-level orchestrator (`Orchestrator (Argon)` for heavy architectural reviews) rather than expecting Agent Smith's background daemon to implement multi-file features from the ledger.
+Do **not** treat these as built:
+- **`T-1507` (PLANNED):** Split market-data aggregator / feed reader into standalone daemon.
+- **`T-1509` / `T-1510..T-1516` (PLANNED):** Stop-risk pool modules (`clear_of_stop`, `stop_fits_edge`, `stop_risk_parity`, `ev_scaled_stop`).
+- **`T-1520..T-1524` (PLANNED):** Remaining `T-NEXT-5..9` items + 2,461 unreviewed lines in `execution/scripts/number_lines.json`.
+- **`T-1494` (PLANNED `[FOR:CLAUDE]`):** 4-Tier instruction hierarchy & agnostic binding hygiene read-only audit.
+- **`T-072`, `T-181`, `T-1455` (BLOCKED / PLANNED):** `-2x` inverse crypto (`SBIT`/`ETHD`), Aikido/mTLS/public SaaS cutover, pre-public auth recheck.
+- **R&D concepts (NOT BUILT):** ZKPs in Phronarch, decentralized consensus state sync, autonomous unreviewed proposal/PR submission.
