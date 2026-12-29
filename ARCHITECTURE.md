@@ -12,7 +12,7 @@ Our ecosystem splits cleanly into three decoupled systems:
 1. **The Hive (`/opt/hive` on cloud A1 / `~/Projects/hive` on dev):**
    - Zero-dependency Python 3 control plane, append-only SQLite WAL event ledger (`ledger.db`), JSON-RPC 2.0 gateway (`127.0.0.1:8799`), Tier 0–3 provider-agnostic router (`local_router.py` + `providers.py`), heartbeat watchdog (`watchdog.py`), financial dry-run circuit breaker (`financial.py`), and 2-way cloud state-bus daemon (`perpetual.py`).
 2. **Phronarch (`/root/phronarch` on cloud A1 / `~/Projects/phronarch` on dev — OpSec codename `Module-P4`):**
-   - Multi-service algorithmic trading & telemetry engine (`redis`, Go `scout`, Python `filings_intel`, Node/TS `execution` engine in paper mode `armed_live=0` with unified live/paper coin order management in `execution/src/crypto_orders.ts`, decoupled continuous equity exit loop `runAlpacaExitLoop`, learned per-loop `/health` heartbeats `ALPACA_EXITS`/`ALPACA_SCAN`/`MONITOR_3S`, and Vite UI).
+   - Multi-service algorithmic trading & telemetry engine (`redis`, Go `scout`, Python `filings_intel`, Node/TS `phronarch-market-data` feed daemon, Node/TS `execution` engine in paper mode `armed_live=0` with unified live/paper coin order management in `execution/src/crypto_orders.ts`, decoupled continuous equity exit loop `runAlpacaExitLoop`, learned per-loop `/health` heartbeats `ALPACA_EXITS`/`ALPACA_SCAN`/`MONITOR_3S`, and Vite UI).
    - Stores trading/market state strictly in its own SQLite WAL DB (`/mnt/phronarch-data/phronarch-db/phronarch.db`).
 3. **Agent Smith & Nexus State Bus (`~/Projects/agent_smith` + `psycry/nexus-state-bus`):**
    - Local Garuda workstation PostgreSQL 16 + `pgvector` lead/grant pipeline, tactical dashboard (`127.0.0.1:8787`), and sanitized public Git synchronization bus (`psycry/nexus-state-bus`) bridging Antigravity, Gemini, and A1.
@@ -24,7 +24,7 @@ Our ecosystem splits cleanly into three decoupled systems:
 | Database | Path | Table(s) | Purpose | Never Put Here |
 |---|---|---|---|---|
 | **The Hive Ledger** | `/opt/hive/ledger.db` (SQLite WAL, `no_update`/`no_delete` triggers) | `events(id, ts, node, type, payload, hash)` | Immutable control-plane events: `HEARTBEAT`, `HIVE_PING`/`HIVE_PONG`, `TASK_QUEUED`, `HITL_HOLD`, `PROVIDER_GENERATE`, `WORKER_VERIFY` | Market ticks or exchange keys |
-| **Phronarch Ledger** | `/root/phronarch/data/phronarch.db` | `trades`, headlines, market state | Paper/`OBSERVER` & market execution history for `Module-P4` | Synthetic `$0.00` ping/test rows (`HELLO_HIVE_BUS_CHECK`) — breaks PnL/stop math |
+| **Phronarch Ledger** | `/mnt/phronarch-data/phronarch-db/phronarch.db` (`/root/phronarch/data` links there) | `trades`, headlines, market state | Paper trades & market history for `Module-P4` | Synthetic `$0.00` ping/test rows (`HELLO_HIVE_BUS_CHECK`) — breaks PnL/stop math |
 
 ---
 
@@ -45,7 +45,7 @@ Public/campus/library networks frequently run Layer-7 DPI that kills outbound SS
   /opt/hive/ledger.db (SQLite WAL append-only SHA-256 hashed row)
           │  OpSec-masked + regex-scrubbed (zero IPs, keys, OCIDs)
           ▼
-  Exports `HIVE_LEDGER.md` + `CONTEXT_CAPSULE.md` + `SOUL.md` + `ARCHITECTURE.md`
+  Exports `HIVE_LEDGER.md` + `CONTEXT_CAPSULE.md` + `SOUL.md` + `SMITH_PERSONA.md` + `ARCHITECTURE.md`
           │  `git pull --rebase --autostash && git push origin main`
           ▼
   https://github.com/psycry/nexus-state-bus (readable anywhere over HTTPS)
@@ -88,14 +88,12 @@ When running autonomous background coding tasks on the server (`hive-agent.servi
 1. Every task passes through `router.route()` + `worker.check_safety()`. Anything hitting `financial` or `infrastructure` HITL gates immediately records `HITL_HOLD` and stops.
 2. Code edits are strictly isolated to dedicated git branches (`hive/auto-<task_id>`), **never** `main`/`master`.
 3. Every change must pass automated verification (`worker.run_verification()`) before opening a review summary or requesting human sign-off (`handoff.py`).
-4. Tasks touching overlapping files batch into one worker (`T-1493` override in `binding_settings.md`, single `verify:fast` + deploy at the end), while unrelated subsystems, repos, or model splits dispatch sequentially in fresh workers under the 4-tier configuration hierarchy (`binding.md` → `binding_settings.md` → topic config → module config).
+4. Tasks touching overlapping files batch into one worker (`T-1493` override in `phronarch/binding_settings.md`, single `verify:fast` + deploy at the end), while unrelated subsystems, repos, or model splits dispatch sequentially in fresh workers under the 4-tier configuration hierarchy (`binding.md` → `binding_settings.md` → topic config → module config).
 
 ### 6.1 Agent Smith (`it/its`) On-Demand Self-Improvement (`hive/self_improve.py`, `hive/perpetual.py`)
 1. **Disabled in Background Loop (`T-1501`, `hive@5cf8373`):** `hive/perpetual.py` gates automatic periodic `self_improve` behind `HIVE_AUTO_SELF_IMPROVE=1` (default `0`, off). Manual `--self-improve` CLI and explicit operator-triggered invocations remain available, ring-fenced against `SOUL.md`, `binding.md`, `config/routing.json`, `hive/router.py`, `hive/worker.py`, and `phronarch.db`.
 
----
-
-## 7. Verified Live HEAD Status (2026-12-29)
+### 6.2 Verified Live HEAD Status (2026-12-29)
 
 | Status | Item | Verified Evidence in Live HEAD |
 |---|---|---|
@@ -105,10 +103,10 @@ When running autonomous background coding tasks on the server (`hive-agent.servi
 | **BUILT & DEPLOYED** | `terse_response_rule` (`T-1526`) & `T-1493` batching override | `0444` `binding.md` across all 4 repos (`hive@5cf8373`, `agent_smith@a07e1bf`, `nexus-state-bus@258458d9`, `phronarch@a8649164`) + `phronarch/binding_settings.md` |
 | **BUILT & DEPLOYED** | Automated Qwen `self_improve` disabled (`T-1501`) | `hive/hive/perpetual.py` (`HIVE_AUTO_SELF_IMPROVE=0` default, `hive-perpetual.service` restarted on `a1`) |
 | **BUILT & DEPLOYED** | Dynamic `agy` model-tier dispatcher spec | `nexus-state-bus/bindings/lsa_runtime_binding_profile.md` `[MOD-05]` + `binding_settings.md` |
-| **PLANNED (NOT BUILT)** | Standalone market-data daemon (`T-1507`) | Queued in Master Ledger; feeds still run inside `phronarch-execution` |
-| **PLANNED (NOT BUILT)** | Stop-risk pool modules (`T-1509` / `T-1510..T-1516`) | Queued (`clear_of_stop`, `stop_fits_edge`, `stop_risk_parity`, `ev_scaled_stop`) |
-| **PLANNED (NOT BUILT)** | Remaining `T-NEXT-5..9` (`T-1520..T-1524`) & 2,461 `number_lines.json` review | Queued in Master Ledger |
-| **PLANNED / OPEN AUDIT** | 4-Tier Binding Hygiene Audit (`T-1494`, `[FOR:CLAUDE]`) | Queued read-only Claude audit |
+| **BUILT & DEPLOYED** | Standalone market-data daemon (`T-1507`, `11a60c15`) | Container `phronarch-market-data` (`execution/src/market_data_daemon.ts`); `/health` `marketDataBus.externalFeedActive: true`. Daemon-down fallback not yet exercised live |
+| **PLANNED (NOT BUILT)** | Stop-risk pool modules (`T-1509..T-1516`) | Queued (`clear_of_stop`, `stop_fits_edge`, `stop_risk_parity`, `ev_scaled_stop`) |
+| **PLANNED (NOT BUILT)** | Remaining `T-NEXT-5..9` (`T-1520..T-1524`) & review of the 2,460 lines in `number_lines.json` | Queued in Master Ledger |
+| **AUDITED, FIXES PLANNED** | 4-Tier Binding Hygiene (`T-1494`) | Read-only audit done; its migration map waits on operator approval |
 | **BLOCKED / PLANNED** | `-2x` Inverse Crypto (`T-072`), Public SaaS/mTLS (`T-181`), Pre-Public Auth Recheck (`T-1455`) | Blocked behind operator gates |
 
 ---

@@ -2,12 +2,12 @@
 
 Sanitized architectural state and closed-loop milestone synchronization bus between **Antigravity** and **Gemini**.
 
-- **Binding Methodology — Living Systems Architecture (LSA v5.3.3 | LSM v1.3 | Binding Profile v1.5 | NCG):** [Living Systems Architecture (LSA): Autopoietic Engineering Beyond Agile, TDD, and Batch CI/CD](https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit)
-- **Living Systems Methodology (LSM v1.3):** [Living Systems Methodology (LSM) — Philosophy & Principles](https://docs.google.com/document/d/1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ/edit)
+- **Binding Methodology — Living Systems Architecture (LSA v5.5.0 | LSM v1.5 | Binding Profile v3.2 | NCG):** [Living Systems Architecture (LSA): Autopoietic Engineering Beyond Agile, TDD, and Batch CI/CD](https://docs.google.com/document/d/1bvQEN_YN7degVN4cM-bNTQA0U1rctXinjHyB70mBKgE/edit)
+- **Living Systems Methodology (LSM v1.5):** [Living Systems Methodology (LSM) — Philosophy & Principles](https://docs.google.com/document/d/1OoDgFW-cU2QOBXqrQd3cceFP4zGa3GtC1qaDdQ12RmQ/edit)
 - **LSM & LSA Documents Folder (Drive):** [LSM & LSA Documents](https://drive.google.com/drive/folders/1vYonpIa_An-D_rYQVrS8HRWV56A8evrT) (`Living Systems Methodology (LSM)` · `Living Systems Architecture (LSA)` · `LSM/LSA Runtime Binding` · `Commercial Strategy & GTM`)
-- **LSA Runtime Binding Profile (v2.5 — Generated from NCG):** [`bindings/lsa_runtime_binding_profile.md`](./bindings/lsa_runtime_binding_profile.md) | [Google Doc](https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit)
+- **LSA Runtime Binding Profile (generated from NCG):** [`bindings/lsa_runtime_binding_profile.md`](./bindings/lsa_runtime_binding_profile.md) | [Google Doc](https://docs.google.com/document/d/1ennvP6iytno5SzIsV7lQ2Z0qOJ6eTPlL0lOUjShteWA/edit)
 - **Nexus Context Graph (NCG) & Universal Bootstrap:** [`BOOTSTRAP.md`](./BOOTSTRAP.md) | [`graph/`](./graph/) | [`skills/`](./skills/)
-- **LSA Conformance Config (`v5.3.3`):** [`config/lsa_state_bus.json`](./config/lsa_state_bus.json) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/config/lsa_state_bus.json`)
+- **LSA Conformance Config (`v5.5.0`):** [`config/lsa_state_bus.json`](./config/lsa_state_bus.json) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/config/lsa_state_bus.json`)
 - **Phronarch & State Bus Drive Hierarchy (`/Phronarch/Nexus State Bus & Ledgers`):** [Phronarch](https://drive.google.com/drive/folders/1trij1I7eEO8susYDhhr3aGqxqXlm37Y_) / [Nexus State Bus & Ledgers](https://drive.google.com/drive/folders/1dwXJi-2oZeacoFszeLb8mr_3CDh3YIqE)
 - **Canonical Master Ledger (Google Doc):** [Nexus State Bus — Master Ledger](https://docs.google.com/document/d/1WHt9j9CvMB2kSUgJRuQPahVKM0rFwT-7VwKTXkK5DOs/edit)
 - **State File:** [`BUSINESS_ENGINE_STATE.md`](./BUSINESS_ENGINE_STATE.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/BUSINESS_ENGINE_STATE.md`)
