@@ -66,7 +66,17 @@ interface Doctor {
   resources: { ram_pct: number | null; ram_cap_pct: number; disk_pct: number; disk_free_gb: number; disk_cap_pct: number; ram_over_cap: boolean; disk_over_cap: boolean };
   key_presence: { label: string; file: string; groups: { keys: string[]; status: string }[] }[];
   secret_files: { label: string; status: string; mode?: string }[];
-  sha_parity?: { repo: string; origin_head: string; disk_head: string; running_sha: string; origin_relation: string; drift: string[] }[];
+  sha_parity?: {
+    repo: string;
+    origin_head: string;
+    disk_head: string;
+    running_sha: string;
+    origin_relation: string;
+    drift: string[];
+    sha_drift_kind?: "IN_SYNC" | "DOCS_ONLY" | "CODE_DRIFT" | "N/A";
+    sha_drift_label?: string;
+    sha_drift_tooltip?: string;
+  }[];
   problems: string[];
 }
 
@@ -197,19 +207,31 @@ export const DoctorPanel: React.FC = () => {
             {data.key_presence.map((k) => ` · ${k.label} (${k.file}): ${k.groups.map((g) => `${g.keys.join("|")}=${g.status}`).join(", ")}`).join("")}
           </div>
           {data.sha_parity && (
-            <table style={{ width: "100%", marginTop: 10, fontSize: 12 }}>
-              <thead>
-                <tr><th align="left">repo</th><th align="left">origin</th><th align="left">disk</th><th align="left">running</th><th align="left">status</th></tr>
-              </thead>
-              <tbody>
-                {data.sha_parity.map((r) => (
-                  <tr key={r.repo}>
-                    <td>{r.repo}</td><td><code>{r.origin_head}</code></td><td><code>{r.disk_head}</code></td><td><code>{r.running_sha}</code></td>
-                    <td><span className={`badge ${r.drift.length ? "danger" : statusClass(r.origin_relation)}`}>{r.drift.length ? r.drift.join(",") : r.origin_relation}</span></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="table-wrap" style={{ marginTop: 10 }}>
+              <table style={{ width: "100%", fontSize: 12 }}>
+                <thead>
+                  <tr><th align="left">repo</th><th align="left">origin</th><th align="left">disk SHA</th><th align="left">running SHA</th><th align="left">status</th></tr>
+                </thead>
+                <tbody>
+                  {data.sha_parity.map((r) => {
+                    const isDocsOnly = r.sha_drift_kind === "DOCS_ONLY";
+                    const hasRealDrift = r.drift.length > 0;
+                    const badgeCls = hasRealDrift ? "danger" : isDocsOnly ? "warn" : statusClass(r.origin_relation);
+                    const label = hasRealDrift
+                      ? (r.sha_drift_label || r.drift.join(","))
+                      : isDocsOnly
+                        ? (r.sha_drift_label || `DOCS_ONLY (run ${r.running_sha.slice(0, 7)} ≠ disk ${r.disk_head.slice(0, 7)})`)
+                        : r.origin_relation;
+                    return (
+                      <tr key={r.repo}>
+                        <td>{r.repo}</td><td><code>{r.origin_head}</code></td><td><code>{r.disk_head}</code></td><td><code>{r.running_sha}</code></td>
+                        <td><span className={`badge ${badgeCls}`} title={r.sha_drift_tooltip || undefined}>{label}</span></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           )}
         </>
       )}

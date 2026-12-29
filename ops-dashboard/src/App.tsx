@@ -13,12 +13,16 @@ interface LeaseRecord {
 interface TaskRecord {
   id: string;
   title: string;
+  summary?: string;
   status: string;
   horizon: string;
+  batch?: string;
   scope?: string;
   domain?: string;
   gate?: string;
   priority?: string;
+  tier?: string;
+  owners?: string[];
   objective?: string;
   operator_required: boolean;
   lease?: LeaseRecord | null;
@@ -68,6 +72,7 @@ export default function App() {
   const [busyId, setBusyId] = useState<string | null>(null);
   const [operatorId, setOperatorId] = useState("OPERATOR_PSYCRY");
   const [filter, setFilter] = useState<FilterMode>("ALL");
+  const [groupByScopeTier, setGroupByScopeTier] = useState(true);
   const [feedback, setFeedback] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [completingTask, setCompletingTask] = useState<string | null>(null);
   const [commitSha, setCommitSha] = useState("");
@@ -276,23 +281,57 @@ export default function App() {
                 {mode}
               </button>
             ))}
+            <button
+              type="button"
+              className={groupByScopeTier ? "primary" : ""}
+              onClick={() => setGroupByScopeTier((v) => !v)}
+            >
+              {groupByScopeTier ? "Grouped: Scope & Tier" : "View: Flat"}
+            </button>
           </div>
 
           <div className="task-list">
-            {visibleTasks.map((t, idx) => {
-              const prev = idx > 0 ? visibleTasks[idx - 1] : null;
+            {(groupByScopeTier
+              ? [...visibleTasks].sort((a, b) => {
+                  const sa = (a.scope || a.batch || a.horizon || "UNSCOPED").toUpperCase();
+                  const sb = (b.scope || b.batch || b.horizon || "UNSCOPED").toUpperCase();
+                  if (sa !== sb) return sa.localeCompare(sb);
+                  const ta = (a.tier || "UNSPECIFIED").toUpperCase();
+                  const tb = (b.tier || "UNSPECIFIED").toUpperCase();
+                  return ta.localeCompare(tb);
+                })
+              : visibleTasks
+            ).map((t, idx, arr) => {
+              const prev = idx > 0 ? arr[idx - 1] : null;
+              const curScope = (t.scope || t.batch || t.horizon || "UNSCOPED").toUpperCase();
+              const prevScope = prev ? (prev.scope || prev.batch || prev.horizon || "UNSCOPED").toUpperCase() : "";
+              const curTier = (t.tier || "UNSPECIFIED").toUpperCase();
+              const prevTier = prev ? (prev.tier || "UNSPECIFIED").toUpperCase() : "";
+              const showGroupHdr = groupByScopeTier && (curScope !== prevScope || curTier !== prevTier);
               const showCut =
+                !groupByScopeTier &&
                 filter === "ALL" &&
                 state?.cycle_cut_present &&
                 prev?.horizon === "ACTIVE_RUN" &&
                 t.horizon === "BACKLOG";
               return (
                 <React.Fragment key={t.id}>
+                  {showGroupHdr && (
+                    <div className="group-hdr">
+                      <span>{curScope}</span>
+                      <span className="badge">{curTier}</span>
+                    </div>
+                  )}
                   {showCut && <div className="task-item cut">=== CYCLE_CUT === (Backlog Below)</div>}
                   <div className="task-item">
                     <div className="header" style={{ marginBottom: 6 }}>
                       <div className="row">
                         <strong className="mono">{t.id}</strong>
+                        {(t.owners ?? []).map((o) => (
+                          <span key={o} className="badge warn">[FOR:{o}]</span>
+                        ))}
+                        {t.tier && <span className="badge">{t.tier}</span>}
+                        {t.priority && <span className="badge ok">{t.priority}</span>}
                         {t.scope && <span className="badge">{t.scope}</span>}
                         {t.domain && <span className="badge">{t.domain}</span>}
                         {t.gate && (
@@ -332,7 +371,7 @@ export default function App() {
                         </button>
                       </div>
                     </div>
-                    <div style={{ fontWeight: 600, marginBottom: 4 }}>{t.title}</div>
+                    <div style={{ fontWeight: 600, marginBottom: 4 }}>{t.summary || t.title}</div>
                     {t.objective && <div className="sub">{t.objective}</div>}
 
                     {completingTask === t.id && (

@@ -58,7 +58,14 @@ input, textarea {
 .task-item { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
 .task-item.cut { border-style: dashed; border-color: var(--warn); text-align: center; color: var(--warn); font-weight: 700; padding: 8px; }
 .two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.group-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 10px; border-radius: 6px; background: var(--panel-alt); border-left: 3px solid var(--accent); font-size: 12px; font-weight: 700; color: var(--accent); }
 @media (max-width: 920px) { .two-col { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .shell { padding: 12px; }
+  .grid { grid-template-columns: 1fr; }
+  .task-item { padding: 10px; }
+}
 .banner { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; border: 1px solid var(--border); background: var(--panel); }
 .banner.err { border-color: var(--danger); color: var(--danger); }
 .banner.ok { border-color: var(--ok); color: var(--ok); }
