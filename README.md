@@ -14,6 +14,7 @@ Sanitized architectural state and closed-loop milestone synchronization bus betw
 - **Latest Sync Packet:** [`sync_packet.md`](./sync_packet.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/sync_packet.md`)
 - **Codebase & Capability Reality Snapshot (Ground Truth for Gemini):** [`CODEBASE_REALITY_SNAPSHOT.md`](./CODEBASE_REALITY_SNAPSHOT.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/CODEBASE_REALITY_SNAPSHOT.md`)
 - **Shared Ledger & Telemetry Inbox:** [`gemini_inbox.md`](./gemini_inbox.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/gemini_inbox.md`)
+- **Canonical AI Message Bus Handoff Format (`T-1565` — `deploy_ts` + `last_deploy_ts` + `git_sha`; old ad-hoc format RETIRED):** [`docs/AI_MESSAGE_BUS_FORMAT.md`](./docs/AI_MESSAGE_BUS_FORMAT.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/docs/AI_MESSAGE_BUS_FORMAT.md`)
 - **The Hive Portable Identity & Operating Contract:** [`SOUL.md`](./SOUL.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/SOUL.md`)
 - **Agent Smith (`it/its`) Living Self-Evolving Persona:** [`SMITH_PERSONA.md`](./SMITH_PERSONA.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/SMITH_PERSONA.md`)
 - **The Hive System Architecture & Recovery Runbook:** [`ARCHITECTURE.md`](./ARCHITECTURE.md) (`https://raw.githubusercontent.com/psycry/nexus-state-bus/main/ARCHITECTURE.md`)
