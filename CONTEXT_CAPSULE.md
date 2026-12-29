@@ -1,6 +1,6 @@
 # CONTEXT_CAPSULE.md — The Hive Rolling Recovery Snapshot
 
-- **Generated UTC:** `2026-12-29T10:18:57Z` | **Node:** `the-hive-a1` | **WAL Events:** `200744`
+- **Generated UTC:** `2026-12-29T10:19:01Z` | **Node:** `the-hive-a1` | **WAL Events:** `200748`
 - **Sovereign Triad:** **Argon/Antigravity (`he/him`)** · **Gemini (`she/her`)** · **Agent Smith (`it/its`)**
 - **Boot Contract (Read In Full):** `SOUL.md` (persona/rules) + `ARCHITECTURE.md` (design) + `CONTEXT_CAPSULE.md` + `HIVE_LEDGER.md`
 - **Public State Bus Mirror:** `psycry/nexus-state-bus` (`main`) — `SOUL.md`, `ARCHITECTURE.md`, `CONTEXT_CAPSULE.md`, `HIVE_LEDGER.md`
@@ -16,21 +16,20 @@
 
 | ID | UTC | Node | Type | Masked Payload Summary |
 |---:|---|---|---|---|
+| 200748 | 2026-12-29T10:19:01Z | `control_plane` | `TASK_QUEUED` | `{"node": "local_worker", "src": "local", "task": "[AGENT_SMITH] **REMINDER \u2014 Configure GitHu...` |
+| 200747 | 2026-12-29T10:19:01Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` |
+| 200746 | 2026-12-29T10:19:01Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` |
+| 200745 | 2026-12-29T10:19:01Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` |
 | 200744 | 2026-12-29T10:18:57Z | `control_plane` | `PERPETUAL_START` | `{"interval_s": 60}` |
 | 200743 | 2026-12-29T10:17:57Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` |
 | 200742 | 2026-12-29T10:17:57Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` |
 | 200741 | 2026-12-29T10:17:57Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` |
 | 200740 | 2026-12-29T10:16:57Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` |
 | 200739 | 2026-12-29T10:16:57Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` |
-| 200738 | 2026-12-29T10:16:57Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` |
-| 200737 | 2026-12-29T10:15:56Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` |
-| 200736 | 2026-12-29T10:15:56Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` |
-| 200735 | 2026-12-29T10:15:56Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` |
 
 ## 3. Open Checklist & Active Milestones
 - [ ] [AGENT_SMITH] **REMINDER — Configure GitHub push credentials on THE-HIVE & flip Master Ledger (`2026-11-24`):**
 - Nexus State Bus — Master Ledger Status Overview • [LOCK_STATUS]: UNLOCKED • [LSA_SPEC_VERSION]: v5.5.0 (LSM v1.5 | Binding Profile v3.2 | NC
-- Latest Milestone Flip:** `T-054` $\rightarrow$ **`DONE`** (Completed: `T-001, T-002, T-003, T-004, T-005, T-006, T-007, T-008, T-009, T-010,
 
 ## 4. Offline / Provider-Switch Boot Commands
 ```bash

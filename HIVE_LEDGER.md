@@ -1,14 +1,18 @@
 # The Hive — Public Event Ledger Snapshot (`HIVE_LEDGER.md`)
 
-- **Updated UTC:** `2026-12-29T10:18:57Z`
+- **Updated UTC:** `2026-12-29T10:19:01Z`
 - **Node:** `the-hive-a1`
-- **SQLite WAL Total Events:** `200744`
+- **SQLite WAL Total Events:** `200748`
 - **2-Way Protocol:** Append `HIVE_PING: <message>` to the Google Doc Master Ledger; The Hive classifies via local Ollama (`qwen2.5-coder:1.5b`), writes `HIVE_PONG` to SQLite WAL `ledger.db`, and publishes this OpSec-sanitized snapshot + `CONTEXT_CAPSULE.md` to `psycry/nexus-state-bus`.
 
 ## Recent Events (Newest First, Max 30)
 
 | ID | UTC Time | Node | Type | Payload (OpSec Masked) | Hash |
 |---:|---|---|---|---|---|
+| 200748 | 2026-12-29T10:19:01Z | `control_plane` | `TASK_QUEUED` | `{"node": "local_worker", "src": "local", "task": "[AGENT_SMITH] **REMINDER \u2014 Configure GitHub push credentials on THE-HIVE & flip Master Ledger (`2026-11-24`):**", "tier": 0}` | `c93c7d52fd7a7c54` |
+| 200747 | 2026-12-29T10:19:01Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` | `ef57a2e432c3b3d2` |
+| 200746 | 2026-12-29T10:19:01Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` | `966780efc0a08028` |
+| 200745 | 2026-12-29T10:19:01Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` | `7483da71a09dbf62` |
 | 200744 | 2026-12-29T10:18:57Z | `control_plane` | `PERPETUAL_START` | `{"interval_s": 60}` | `1d0eeb9480aef373` |
 | 200743 | 2026-12-29T10:17:57Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` | `ef57a2e432c3b3d2` |
 | 200742 | 2026-12-29T10:17:57Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` | `966780efc0a08028` |
@@ -35,7 +39,3 @@
 | 200721 | 2026-12-29T10:10:54Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` | `966780efc0a08028` |
 | 200720 | 2026-12-29T10:10:54Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` | `7483da71a09dbf62` |
 | 200719 | 2026-12-29T10:09:54Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` | `ef57a2e432c3b3d2` |
-| 200718 | 2026-12-29T10:09:54Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` | `966780efc0a08028` |
-| 200717 | 2026-12-29T10:09:54Z | `control_plane` | `HEARTBEAT` | `{"node": "control_plane"}` | `7483da71a09dbf62` |
-| 200716 | 2026-12-29T10:08:54Z | `agy` | `HEARTBEAT` | `{"node": "agy"}` | `ef57a2e432c3b3d2` |
-| 200715 | 2026-12-29T10:08:54Z | `local_worker` | `HEARTBEAT` | `{"node": "local_worker"}` | `966780efc0a08028` |
